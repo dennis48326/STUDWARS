@@ -1852,3 +1852,7 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
 - Part 569 (2026-12-15): GoToLocator (800820DC) with a missing locator (+0xB4 0) is done at once (first and later
   runs); the port never finished it. Kamino_A's Kaminoan (Kamino.scp GoToLocator "broken_pole"; the level has BROKENPOLE)
   stalled there and never walked to the bridge after walkway1 finished.
+- Part 570 (2026-12-15): 800E8B1C's velocity chain (LAB_800E940C) completed: state 0xC (droid at a panel) is pulled to
+  the lock spline's point 0 at 3 x the distance (the stick moved R2 off panels), 0x19 / 0x13 / 0x10 / vent 0x12 stage 1 /
+  swing 5 / knock-back 0x26, still in 0x1B / 0x1E / 0x24 / 0x20 without a gripper and the listed states (0xA, 0xB, 0x1A,
+  0x11, 0x17, 0x18, ...), blocking 0xD / 0x1C by the stick with a bolt coming. These fell to the stick speed before.

@@ -1930,43 +1930,13 @@ void move_on_foot(Creature& c, float dt) {
   } else if (own != 0.0f) {
     c.tvel[0] = NuSin(c.yaw_want) * own;
     c.tvel[2] = NuCos(c.yaw_want) * own;
-  } else if (ai.state == 0x20 && ai.x678) {
-    // Held by the grip (800F5504): away from the gripper's centre at 2.5 (DAT_80409728).
-    const std::uint16_t a = std::uint16_t(gc::fn_8000ABDC(c.mid[0] - ai.x678->mid[0], c.mid[2] - ai.x678->mid[2]));
-    c.tvel[0] = NuSin(a) * 2.5f;
-    c.tvel[2] = NuCos(a) * 2.5f;
   } else if (state_flags(ai.state) & 2) {
+    // (LAB_800E940C's chain, in the original's order.) The states with flag 2: still.
     c.tvel[0] = c.tvel[2] = 0.0f;
-  } else if (ai.state == 0x28) {
-    // Pushed back: backward along +0x1068 at 1.2 (DAT_80409738).
+  } else if (ai.state == 0x26 || ai.state == 0x28) {
+    // Knocked back (0x26) / pushed back (0x28): backward along +0x1068 at 1.2 (DAT_80409730 / 9738).
     c.tvel[0] = -NuSin(c.yaw_want) * 1.2f;
     c.tvel[2] = -NuCos(c.yaw_want) * 1.2f;
-  } else if (ai.state == 1 || ai.state == 2 || ai.state == 3 || ai.state == 4 || ai.state == 0xE ||
-             ai.state == 0xF || ai.state == 0x1D || (ai.state == 0 && ai.x7be == 4)) {
-    // The landings (and the states listed with them; LAB_800E9A14): along +0x1068 at the travel speed of
-    // anim 0xC in state 2 (80095688), else (and when 0) still.
-    const float v = ai.state == 2 ? anim_travel(c, 0xC) : 0.0f;
-    c.tvel[0] = NuSin(c.yaw_want) * v;
-    c.tvel[2] = NuCos(c.yaw_want) * v;
-  } else if (ai.state == 0 && ai.x7be == 2) {
-    // The back / front flip (kind 2): along +0x1068 at info +0x18, backward when +0x7BF is 1.
-    const float v = ai.x7bf ? -info_f(c, 0x18) : info_f(c, 0x18);
-    c.tvel[0] = NuSin(c.yaw_want) * v;
-    c.tvel[2] = NuCos(c.yaw_want) * v;
-  } else if (ai.state == 0 && ai.x7be == 6) {
-    // Off a zip-up: across at +0x6F0 along +0x1068.
-    c.tvel[0] = NuSin(c.yaw_want) * ai.x6f0;
-    c.tvel[2] = NuCos(c.yaw_want) * ai.x6f0;
-  } else if (ai.state == 0x14) {
-    // In a zip-up: toward its point 1 at 2 (DAT_801A8F2C; 8000EDF8, 8000CB74, 8000CA1C), all three axes.
-    const std::vector<Zipup>& zs = Zipups();
-    if (ai.zipup >= 0 && std::size_t(ai.zipup) < zs.size()) {
-      float p1[3];
-      zs[std::size_t(ai.zipup)].spline->point(1, p1);
-      float d[3] = {p1[0] - c.pos[0], p1[1] - c.pos[1], p1[2] - c.pos[2]};
-      const float l = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
-      for (int k = 0; k < 3; ++k) c.tvel[k] = l > 0.0f ? d[k] / l * 2.0f : 0.0f;
-    }
   } else if (ai.state == 0 && ai.x7be == 3) {
     // The lunge: within 3 radii (DAT_801A8F24, x / z) of its Force object, back along +0x1068 by distance / 3r;
     // else along +0x1068 at info +0x54.
@@ -1981,9 +1951,107 @@ void move_on_foot(Creature& c, float dt) {
     c.tvel[0] = NuSin(c.yaw_want) * v;
     c.tvel[2] = NuCos(c.yaw_want) * v;
   } else if (ai.state == 0xD || ai.state == 0x1C) {
-    // Blocking / the attack: by the stick at info +0x18 only with a target (+0x684, not kept): still.
+    // Blocking / dodging: with a bolt heading at it (+0x684), the stick moving (pad +0x28 > 0), the pad's flag 0x4000
+    // off and (blocking) past the first wait (+0x7C1 0): along the stick's direction at info +0x18; else still.
+    if (!ai.x684 || g.speed <= 0.0f || (g.flags & 0x4000) || (ai.state != 0x1C && ai.x7c1)) {
+      c.tvel[0] = c.tvel[2] = 0.0f;
+    } else {
+      c.tvel[0] = NuSin(std::uint16_t(want)) * info_f(c, 0x18);
+      c.tvel[2] = NuCos(std::uint16_t(want)) * info_f(c, 0x18);
+    }
+  } else if (ai.state == 0x1B || ai.state == 0x1E || ai.state == 0x24) {
     c.tvel[0] = c.tvel[2] = 0.0f;
-    c.tvel[0] = c.tvel[2] = 0.0f;
+  } else if (ai.state == 0x20) {
+    // Held by the grip (800F5504): away from the gripper's centre at 2.5 (DAT_80409728); no gripper: still.
+    if (ai.x678) {
+      const std::uint16_t a = std::uint16_t(gc::fn_8000ABDC(c.mid[0] - ai.x678->mid[0], c.mid[2] - ai.x678->mid[2]));
+      c.tvel[0] = NuSin(a) * 2.5f;
+      c.tvel[2] = NuCos(a) * 2.5f;
+    } else {
+      c.tvel[0] = c.tvel[2] = 0.0f;
+    }
+  } else if (ai.state == 0x1D || ai.state == 1 || ai.state == 2 || ai.state == 3 || ai.state == 4 ||
+             ai.state == 0xE || ai.state == 0xF || ai.state == 0xA || (ai.state == 0xB && c.type != 0x1F) ||
+             ai.state == 0x1A || ai.state == 0x21 || ai.state == 0x1F || ai.state == 0x16 || ai.state == 9 ||
+             ai.state == 0x11 || (ai.state == 0x17 && c.type != 0xF) || ai.state == 0x18 ||
+             (ai.state == 0 && ai.x7be == 4)) {
+    // The landings and the states listed with them (LAB_800E9A14): along +0x1068 at the travel speed of the shot's
+    // anim (+0x79C) in state 0xB, of anim 0xC in state 2 (80095688), else (and when 0) still.
+    const float v = ai.state == 0xB ? anim_travel(c, ai.x79c) : ai.state == 2 ? anim_travel(c, 0xC) : 0.0f;
+    c.tvel[0] = NuSin(c.yaw_want) * v;
+    c.tvel[2] = NuCos(c.yaw_want) * v;
+  } else if (ai.state == 5) {
+    // The swing: after its window / its event 1 (+0x7B6, +0x7B8, +0x7CD) still, the velocity (+0x78 / +0x80) too;
+    // else within 3 radii of the Force object (+0x640) back by distance / 3r (as the lunge), else along +0x1068 at
+    // the swing anim's (+0x798) travel speed.
+    if (ai.x7b6 || ai.x7b8 || ai.x7cd) {
+      c.vel[0] = c.vel[2] = 0.0f;
+      c.tvel[0] = c.tvel[2] = 0.0f;
+    } else {
+      float v = anim_travel(c, ai.x798);
+      if (ai.x640 >= 0 && std::size_t(ai.x640) < ForceObjects().size()) {
+        const float* o = ForceObjects()[std::size_t(ai.x640)].cur;
+        const float dx = c.mid[0] - o[0], dz = c.mid[2] - o[2];
+        const float d2 = dx * dx + dz * dz;  // 8000CDFC
+        const float r3 = c.radius * 3.0f;
+        if (d2 < r3 * r3) v = -(float(gc::fn_8000ECA4(d2)) / r3);
+      }
+      c.tvel[0] = NuSin(c.yaw_want) * v;
+      c.tvel[2] = NuCos(c.yaw_want) * v;
+    }
+  } else if (ai.state == 0 && ai.x7be == 2) {
+    // The back / front flip (kind 2): along +0x1068 at info +0x18, backward when +0x7BF is 1.
+    const float v = ai.x7bf ? -info_f(c, 0x18) : info_f(c, 0x18);
+    c.tvel[0] = NuSin(c.yaw_want) * v;
+    c.tvel[2] = NuCos(c.yaw_want) * v;
+  } else if (ai.state == 0 && ai.x7be == 6) {
+    // Off a zip-up: across at +0x6F0 along +0x1068.
+    c.tvel[0] = NuSin(c.yaw_want) * ai.x6f0;
+    c.tvel[2] = NuCos(c.yaw_want) * ai.x6f0;
+  } else if (ai.state == 0x19) {
+    // Along +0x1068 at the state's anim's (+0x7A6) travel speed (80095688).
+    const float v = anim_travel(c, ai.x7a6);
+    c.tvel[0] = NuSin(c.yaw_want) * v;
+    c.tvel[2] = NuCos(c.yaw_want) * v;
+  } else if (ai.state == 0xC) {
+    // At a panel (800FAB34): pulled to its lock spline's point 0 at 3 x the x / z distance (DAT_801A8F24); no panel:
+    // still. The stick doesn't move it.
+    if (const Obstacle* o = ai.x68c; o && o->lock) {
+      float p0[3];
+      o->lock->point(0, p0);
+      c.tvel[0] = (p0[0] - c.pos[0]) * 3.0f;
+      c.tvel[2] = (p0[2] - c.pos[2]) * 3.0f;
+    } else {
+      c.tvel[0] = c.tvel[2] = 0.0f;
+    }
+  } else if (ai.state == 0x12) {
+    // A vent's first stage (+0x7CA 1): pulled to the end entered (+0x7C9: point 3, else 0) at 5 x the x / z distance
+    // (DAT_801A8F28); the other stages leave the aim as it was (vent_crawl places the creature).
+    if (ai.x7ca == 1 && ai.x628 && ai.x628->spline) {
+      float p[3];
+      ai.x628->spline->point(ai.x7c9 ? 3 : 0, p);
+      c.tvel[0] = (p[0] - c.pos[0]) * 5.0f;
+      c.tvel[2] = (p[2] - c.pos[2]) * 5.0f;
+    }
+  } else if (ai.state == 0x14) {
+    // In a zip-up: toward its point 1 at 2 (DAT_801A8F2C; 8000EDF8, 8000CB74, 8000CA1C), all three axes.
+    const std::vector<Zipup>& zs = Zipups();
+    if (ai.zipup >= 0 && std::size_t(ai.zipup) < zs.size()) {
+      float p1[3];
+      zs[std::size_t(ai.zipup)].spline->point(1, p1);
+      float d[3] = {p1[0] - c.pos[0], p1[1] - c.pos[1], p1[2] - c.pos[2]};
+      const float l = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+      for (int k = 0; k < 3; ++k) c.tvel[k] = l > 0.0f ? d[k] / l * 2.0f : 0.0f;
+    }
+  } else if (ai.state == 0x13) {
+    // Along +0x1068 at anim 0x2D's travel speed while +0x7A6 is 0x2D, else at info +0x18.
+    const float v = ai.x7a6 == 0x2D ? anim_travel(c, 0x2D) : info_f(c, 0x18);
+    c.tvel[0] = NuSin(c.yaw_want) * v;
+    c.tvel[2] = NuCos(c.yaw_want) * v;
+  } else if (ai.state == 0x10 && (c.f20c & 0x1000000u)) {
+    // A player in state 0x10: along +0x1068 at info +0x18.
+    c.tvel[0] = NuSin(c.yaw_want) * info_f(c, 0x18);
+    c.tvel[2] = NuCos(c.yaw_want) * info_f(c, 0x18);
   } else if (g.flags & 0x4000) {
     c.tvel[0] = c.tvel[2] = 0.0f;
   } else if (g.speed <= 0.0f) {

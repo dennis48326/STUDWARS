@@ -20694,3 +20694,35 @@ locator: never done"): the Kaminoan's script never left GoToBrokenPole. Fixed (a
 Check: Kamino_A with LSW_GADGET_START=walkway1 and LSW_TRACE_SCRIPTS: GoToBrokenPole's GoToLocator is done at once,
 WaitByBrokenPole -> WaitBeforeGoToBridge (ObstacleFinished) -> Idle -> GoToBridge. Boot check 5 passed. The change
 reaches every script naming a missing locator.
+
+## Stage 6 part 570: the on-foot mover's velocity chain (800E8B1C) (2026-12-15)
+
+Report (user): R2-D2 doesn't stay at an R2 panel while using it; the stick moves him before he finishes.
+
+800FAB34 (the panel) sets state 0xC and does not touch the movement; R2's control 800FE5B0 doesn't either. The lock is
+in the on-foot mover 800E8B1C. After the push and the anims with their own travel speed (+0x20), LAB_800E940C picks
+the aimed velocity (+0xF3C / +0xF44) by state, in this order:
+- state flag 2 (table 801DE6D5): still;
+- 0x26 / 0x28: backward along +0x1068 at 1.2 (DAT_80409730 / 9738);
+- state 0 kind 3 (the lunge);
+- 0xD / 0x1C: with a bolt heading at it (+0x684), the stick moving, pad flag 0x4000 off and (0xD) +0x7C1 0: along
+  the stick's direction at info +0x18, else still;
+- 0x1B / 0x1E / 0x24: still; 0x20: away from the gripper at 2.5, none: still;
+- 0x1D, 1-4, 0xE, 0xF, 0xA, 0xB (not type 0x1F), 0x1A, 0x21, 0x1F, 0x16, 9, 0x11, 0x17 (not type 0xF), 0x18, state 0
+  kind 4: along +0x1068 at anim +0x79C's travel (0xB) / anim 0xC's (2), else still;
+- 5 (a swing): after its window (+0x7B6 / +0x7B8 / +0x7CD) still, +0x78 / +0x80 zeroed too; else back from the
+  Force object within 3 radii, else along +0x1068 at the swing anim's (+0x798) travel;
+- state 0 kinds 2 / 6 (flip, off a zip-up);
+- 0x19: along +0x1068 at anim +0x7A6's travel;
+- 0xC: (lock spline point 0 - position) x 3 (DAT_801A8F24) in x / z; no panel: still;
+- 0x12 with +0x7CA 1: (vent end point (3 if +0x7C9, else 0) - position) x 5 (DAT_801A8F28); other stages unchanged;
+- 0x14 (zip-up), 0x13 (anim 0x2D's travel while +0x7A6 is 0x2D, else info +0x18), 0x10 for a player (info +0x18),
+  pad flag 0x4000 (still), then the stick speed.
+
+The port had only flag 2, 0x28, the landings (1-4, 0xE, 0xF, 0x1D, kind 4), 0x20 with a gripper, kinds 2 / 3 / 6,
+0x14 and a still 0xD / 0x1C: every other state fell through to the stick speed. So a droid at a panel (0xC), a
+zapping R2 (0x1A) and others could be steered. creature.cpp now follows the chain above.
+
+Check: Kamino_A with LSW_PLAYER1=2C at r4_pan1, X at read 200, the stick held from 210 to 330: before, R4 drifted
+1.6 away during the 2.77 s panel; now it slides onto the lock spline's point 0 and stays there until the door opens.
+Boot check 5 passed.
