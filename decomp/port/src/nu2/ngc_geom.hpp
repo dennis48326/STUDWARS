@@ -1,0 +1,52 @@
+// nu2api nu3d/ngc: geometry on GX (GEOMCALL 8002EC3C, MTXLOAD 80030A64). Port, see ngc_geom.cpp.
+#pragma once
+#include <dolphin/mtx.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+namespace lsw {
+
+// 80030A64: the MTXLOAD command; payload + 4 is the 3x4 model-view (big-endian floats; written each
+// frame by the display-list manager, 8002C324, from the world matrix at payload + 0x34).
+void NuDlMtxLoad(const std::uint8_t* payload);
+// Port helper: a native model-view (a dynamic TRANSFORM_REF command's matrix).
+void NuGeomLoadMatrix(const Mtx mv);
+// 80030A34 / 8003776C: the per-list reset of the cached state (8002BFC0's start).
+void NuGeomResetState();
+// A skinned geometry copy (8002BB60's 0x54-byte copy): the source geometry with its position array
+// replaced by the skinned one (+0x10, same format) and, for PNMTXIDX geometry with rigid vertices, its
+// matrices (+0x20: (+0x40) + 1 GX 3x4 matrices, the palette transposed).
+struct NuGeomSkin {
+  const std::uint8_t* geom = nullptr;  // the source geometry (file)
+  const std::uint8_t* pos = nullptr;   // the skinned positions (big-endian, the source's format)
+  std::uint32_t pos_size = 0;
+  const Mtx* mtx = nullptr;            // null when the source has no rigid vertices (+0x38 = 0)
+  int mtx_count = 0;
+};
+// 8002BB60: the skinned copy of a geometry for this frame, from a palette of Nu matrices (row vectors;
+// palette[i] = inverse bind x joint). morph: the morph weights (800303D8 / 80030210; not ported).
+// Positions: 8002FDEC (f32), 8002F220 (s16 frac 10), 8002F744 (s16 + flag 0x20000: = 8002F220;
+// its skinned normals are discarded). Cached per
+// source position array (8021FBA8, 8 entries) until NuGeomSkinCacheClear.
+// 8002B978: the copy an instance's geometry is drawn from (null: the geometry itself). More than one position
+// array: a blend of two by DAT_803403E4 (never written: array 0); else flag 0x8000 (water): y + the wave table
+// (8003083C from the material's +0xDC speed / +0xE8 height) by each vertex's byte at +0x3C.
+const NuGeomSkin* NuGeomInstanceCopy(const std::uint8_t* geom, const std::uint8_t* mtl_src);
+// 80030A0C + 80030A20 (once a frame): the wave clock += 0.1 x dt / (1/60) unless paused.
+void NuGeomWaveClock(float dt, bool paused);
+const NuGeomSkin* NuGeomSkinCopy(const std::uint8_t* geom, const float (*palette)[4][4], const float* morph);
+// 80030A70: the skin cache is cleared (80024F68, once per object drawn).
+void NuGeomSkinCacheClear();
+// Port helper: this frame's copies go (their commands have run; from NuDlEndFrame).
+void NuGeomSkinFrameEnd();
+// 8002EC3C: the GEOMCALL command with the current material. False when its display list doesn't parse.
+// skin: a skinned copy (the 0x98 command 800119C8 makes for flag 2 instances).
+bool NuGeomDraw(const std::uint8_t* geom, const NuGeomSkin* skin = nullptr);
+// Port helper: forget the measurements of geometry inside [base, base + size) (the memory is going).
+void NuGeomForget(const std::uint8_t* base, std::size_t size);
+// Port helper: the positions the geometry's display list uses (model space), appended as x, y, z.
+bool NuGeomPositions(const std::uint8_t* geom, std::vector<float>& xyz);
+
+}  // namespace lsw

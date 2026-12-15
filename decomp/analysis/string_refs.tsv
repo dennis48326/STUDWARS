@@ -1,0 +1,3261 @@
+function	at	addr	string
+80003100	800031F8	801E1990	<< libsn version %d >>\n
+80003100	80003210	801E1970	Waiting for SN Debugger...\n
+800034A0	800034C8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800034A0	800034DC	8018CBE0	Too Many Devices - increase NUFILE_MAXDEVICES
+800035F0	80003784	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800035F0	8000379C	8018CC6C	!!!!!!!!!!!!!!!!!!! opening file %s failed!!!!!!!!!!!!!!!!!!!!1
+800035F0	800037B8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800035F0	800037D8	8018CCAC	opening file %s ok!(%d)
+800035F0	8000387C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800035F0	8000388C	8018CCC4	NuFileOpen - size seek failed - retrying
+800035F0	800038E4	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800035F0	800038F4	8018CCF0	NuFileOpen - size seek restore failed - retrying
+800039BC	800039FC	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800039BC	80003A14	8018CD4C	NuFilePos - seek failed %d
+800039BC	80003A9C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800039BC	80003AAC	8018CD68	NuFilePos - seek failed %d - retrying
+80003C34	80003D1C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003C34	80003D30	8018CD24	NuFileClose - close failed, retrying
+80003C34	80003D3C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003C34	80003D4C	8018CD24	NuFileClose - close failed, retrying
+80003DBC	80003F38	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003DBC	80003F44	8018CD90	NuFileLoadBuffer - recoverable read failure - retrying
+80003DBC	80003F5C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003DBC	80003F6C	8018CDC8	NuFileLoadBuffer - recoverable seek failure - retrying
+80003DBC	80004004	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003DBC	80004018	8018CD24	NuFileClose - close failed, retrying
+80003DBC	80004024	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003DBC	80004034	8018CD24	NuFileClose - close failed, retrying
+80003DBC	80004094	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80003DBC	800040AC	8018CE00	NuFileLoadBuffer "%s" to %08x size %08x
+80004390	80004468	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004390	8000447C	8018CE28	NuFileBeginBlkRead : Block header mismatch!
+800044A8	8000455C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800044A8	80004574	8018CF60	NuDatFileLoadBuffer - LSN Reading Packed file %s (%d->%d)
+800044A8	800045B8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800044A8	800045D0	8018CF9C	NuDatFileLoadBuffer - LSN Reading file %s (%d)
+800044A8	800045E8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800044A8	80004600	8018CFCC	NuDatFileLoadBuffer - not 64 byte aligned
+80004630	80004684	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	8000469C	8018CFF8	NuDatFileLoadBuffer "%s"- LSN Buffer Overrun - falling back to HFS
+80004630	80004764	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	8000477C	8018D03C	NuDatFileLoadBuffer - recoverable read error, retrying
+80004630	8000478C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	8000479C	8018D074	NuDatFileLoadBuffer - recoverable seek error, retrying
+80004630	80004858	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	8000486C	8018CD24	NuFileClose - close failed, retrying
+80004630	80004878	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004888	8018CD24	NuFileClose - close failed, retrying
+80004630	800048E4	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	800048FC	8018D0AC	NuDatFileLoadBuffer "%s" - Unpacking
+80004630	80004944	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004958	8018D03C	NuDatFileLoadBuffer - recoverable read error, retrying
+80004630	80004970	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004984	8018D074	NuDatFileLoadBuffer - recoverable seek error, retrying
+80004630	80004A3C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004A50	8018CD24	NuFileClose - close failed, retrying
+80004630	80004A5C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004A6C	8018CD24	NuFileClose - close failed, retrying
+80004630	80004B00	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004B14	8018CD24	NuFileClose - close failed, retrying
+80004630	80004B20	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004630	80004B30	8018CD24	NuFileClose - close failed, retrying
+80004CF8	80004E68	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004CF8	80004E78	8018D0D4	NuDatFileOpen - recoverable seek error - retrying
+80004CF8	80004EA0	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004CF8	80004EC4	8018D108	NuDatFileOpen - opened %s
+80004CF8	80004EF8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004CF8	80004F10	8018D124	NuDatFileOpen - File %s not found in datfile
+80004CF8	80004F30	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004CF8	80004F48	8018D154	NuDatFileOpen - No free dat handles
+80004F6C	8000500C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	80005018	8018D178	NuDatOpenEx - recoverable read error, retrying
+80004F6C	80005030	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	80005040	8018D1A8	NuDatOpenEx - recoverable seek error, retrying
+80004F6C	800050CC	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	800050DC	8018D1A8	NuDatOpenEx - recoverable seek error, retrying
+80004F6C	800051AC	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	800051F8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	80005204	8018D178	NuDatOpenEx - recoverable read error, retrying
+80004F6C	8000521C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	8000522C	8018D1A8	NuDatOpenEx - recoverable seek error, retrying
+80004F6C	8000545C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	80005470	8018CD24	NuFileClose - close failed, retrying
+80004F6C	8000547C	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80004F6C	8000548C	8018CD24	NuFileClose - close failed, retrying
+800055EC	80005688	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+800055EC	8000569C	8018CC48	Current directory set to: 
+800055EC	800056A8	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80005764	800057B4	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80005764	800057C8	8018CD24	NuFileClose - close failed, retrying
+80005764	800057D4	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80005764	800057E4	8018CD24	NuFileClose - close failed, retrying
+80005B1C	80005B74	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80005B1C	80005B88	8018CE54	NuFileendBlockRead : read past end of block
+80005BC0	80005C70	8018CB9C	../nu2api.legogc/nucore/ngc_obj/../nufile.c
+80005BC0	80005C80	8018CBC8	\\..\\ without prior \\
+80006B14	80006B64	8018D224	../nu2api.legogc/nucore/ngc_obj/../nufpar.c
+80006B14	80006B78	8018D320	Could not allocate fpar array
+80006B14	80006BA0	8018D224	../nu2api.legogc/nucore/ngc_obj/../nufpar.c
+80006B14	80006BB4	8018D340	Could not allocate fpar buffers
+80006B14	80006C3C	8018D224	../nu2api.legogc/nucore/ngc_obj/../nufpar.c
+80006B14	80006C54	8018D360	Too many File Parsers open at once - maximum = %d
+80006F74	80006F9C	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80006F74	80006FB4	8018D45C	Alloc failed %d requested at : %s (%d)
+80006F74	80007018	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80006F74	80007030	8018D484	External memory alloc of %d bytes failed at: %s (%d).
+80006F74	800070D8	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80006F74	800070F4	8018D45C	Alloc failed %d requested at : %s (%d)
+80006F74	80007108	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80006F74	80007118	8018D45C	Alloc failed %d requested at : %s (%d)
+80006F74	8000715C	801B0640	MEMBLKHEADER
+80006F74	80007170	801B0650	MEMBLKTAIL01
+80006F74	8000722C	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80006F74	80007244	8018D43C	Warning - alloc > 32MB %d @ %d
+8000726C	8000729C	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+8000726C	800072B0	8018D4BC	cannot free while memexternal active
+8000726C	800072CC	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+8000726C	800072E4	8018D4E4	Invalid Free attempted at : %s (%d)
+8000726C	80007304	801B0650	MEMBLKTAIL01
+8000726C	80007324	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+8000726C	8000733C	8018D508	Mem Block tail overwritten %s (%d)
+8000726C	80007354	801B0640	MEMBLKHEADER
+8000726C	80007370	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+8000726C	80007388	8018D52C	Mem Block header overwritten %s (%d)
+8000726C	800073B8	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+8000726C	800073D0	8018D554	Attempted to free already free memory %s (%d)
+80007468	800074B0	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80007468	800074C0	8018D5DC	Mem block not released %s(%d)[CNT:%d] ->%d bytes
+80007468	800074F0	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80007468	80007500	8018D610	Next memlist pointer is duff
+80007468	80007528	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80007468	80007538	8018D630	Next but one memlist pointer is duff
+80007468	8000755C	8018D3E8	../nu2api.legogc/nucore/ngc_obj/../numem.c
+80007468	80007574	8018D658	Total allocated memory %d
+80007900	80007AFC	8018D88C	../nu2api.legogc/nucore/ngc_obj/../nustring.c
+80007900	80007B10	8018DA50	String buff overrun.
+80007F58	80007FA8	8018D88C	../nu2api.legogc/nucore/ngc_obj/../nustring.c
+80007F58	80007FB4	8018D8BC	NuHexStringToI: Invalid character
+800081CC	8000826C	8018D88C	../nu2api.legogc/nucore/ngc_obj/../nustring.c
+800081CC	80008280	8018D910	UTF8 character out of unicode range
+800082A4	800082D0	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	800082E0	8018DD90	NuPPLoadBuffer1 - recoverable seek failure, retrying
+800082A4	80008320	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008330	8018DDC8	NuPPLoadBuffer2 - recoverable read failure, retrying
+800082A4	800083C8	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	800083D8	8018DE00	Seeking
+800082A4	800083EC	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	800083FC	8018DE08	NuPPLoadBuffer3 - recoverable seek failure, retrying
+800082A4	80008428	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008434	8018DE40	Reading
+800082A4	80008464	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008474	8018DE48	NuPPLoadBuffer4 - recoverable read failure, retrying (err%d)
+800082A4	8000849C	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	800084B4	8018DE88	Loaded %d bytes and unpacked to %d bytes in %d ticks
+800082A4	800084EC	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008504	8018DEC0	given buffer (%d) too small for (%d)
+800082A4	80008524	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008534	8018DEE8	NuPPLoadBuffer5 - recoverable seek failure, retrying
+800082A4	80008574	8018DD64	../nu2api.legogc/nucore/ngc_obj/../rnc.c
+800082A4	80008584	8018DF20	NuPPLoadBuffer6 - recoverable read failure, retrying
+80008B38	80008B6C	8018DFA4	../nu2api.legogc/nucore/ngc_obj/../nuheap.c
+80008B38	80008B80	8018DFD0	NuHeap: Out of memory\n
+80008E78	80008EB4	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80008EC8	8018E064	alignment granularity exceeds FILEPAK_MAX_ALIGN
+80008E78	80008F2C	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80008F40	8018E094	fpk file Size mismatch - should not be possible
+80008E78	80008FD0	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80008FE4	8018E0C4	Checksum failed
+80008E78	80009030	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80009044	8018E0C4	Checksum failed
+80008E78	80009074	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80009088	8018E0D4	no key supplied but file is encrypted
+80008E78	8000912C	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80009140	8018E0FC	Key Mismatch
+80008E78	8000915C	8018E034	../nu2api.legogc/nucore/ngc_obj/../nufilepak.c
+80008E78	80009174	8018E10C	unsupported fpk file type version %d
+80009564	800095E4	8018E180	NuError - %s Line %d : 
+8000965C	800096DC	8018E19C	NuWarning - %s Line %d : 
+80009748	800097E8	8018E1B8	NuDebugMsg - %s(%d) :
+80009858	800098D4	8018E1B8	NuDebugMsg - %s(%d) :
+800099A0	800099B8	8018E27C	../nu2api.legogc/nucore/ngc/ngc_obj/../nuerror_ngc.c
+80009A28	80009AC4	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+80009A28	80009AD8	8018E338	Error: Unsupported file access mode.\n
+80009A28	80009B4C	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+80009A28	80009B60	8018E360	Error: Too many files open.\n
+80009A28	80009BB0	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+80009A28	80009BC8	8018E380	Error: Failed to open file %s\n
+80009C00	80009CD4	8018E3A0	Waiting for close\n
+80009E94	80009FB4	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+80009E94	80009FCC	8018E3B4	Error: Failed to read %d bytes from file\n
+80009E94	8000A008	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+80009E94	8000A020	8018E3B4	Error: Failed to read %d bytes from file\n
+8000A40C	8000A468	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+8000A40C	8000A47C	8018E40C	Error: Too many directories open.\n
+8000A40C	8000A4BC	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+8000A40C	8000A4D4	8018E430	Error: Failed to open directory %s\n
+8000A604	8000A618	8018E304	../nu2api.legogc/nucore/ngc/ngc_obj/../nufile_ngc.c
+8000A604	8000A62C	8018E3E0	Error: Illegal attempt to write a file!\n
+8000A788	8000A7FC	8018E518	../nu2api.legogc/nucore/ngc/ngc_obj/../nuthread.c
+8000A788	8000A810	8018E54C	Not enough semaphores\n
+80010120	800106E8	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80010120	80010700	8018F464	No free slot for dynamic mayerial\n
+80010120	8001076C	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80010120	80010784	8018F488	No free buffer slot for dynamic mayerial\n
+80010120	80010A38	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80010120	80010A50	8018F4B4	Max number of available sort priorities exceeded.
+80010EF8	80010F30	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80010EF8	80010F44	8018F50C	Display list manager overflow - must destroy display lists when freed from memory.
+80011070	800110F4	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80011070	80011108	8018F560	Display scene has already been destroyed.
+80011864	8001188C	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80011864	800118A0	8018F59C	Cannot render a display scene twice in a frame.
+80011EC4	80011F08	8018F5D4	<font color = "#00a000">
+80011EC4	80011F20	8018F5F0	<font color = "#0000a0">
+80011EC4	80011F34	8018F60C	%d: 
+80011EC4	80012064	8018F614	DUMMY            
+80011EC4	8001207C	8018F628	MTL              
+80011EC4	80012094	8018F63C	TXTRLOAD         
+80011EC4	800120AC	8018F650	GEOMCALL         
+80011EC4	800120C4	8018F664	GEOMCALL2D       
+80011EC4	800120DC	8018F678	LINECALL2D       
+80011EC4	800120F4	8018F68C	LINEBUFFER       
+80011EC4	8001210C	8018F6A0	FACEON           
+80011EC4	80012124	8018F6B4	MTXLOAD          
+80011EC4	8001213C	8018F6C8	FACEON_TRANSFORM 
+80011EC4	80012154	8018F6DC	TERMINATE        
+80011EC4	8001216C	8018F6F0	MTL_CLIP         
+80011EC4	80012184	8018F704	CLUT             
+80011EC4	8001219C	8018F718	DLIST            
+80011EC4	800121B4	8018F72C	TRANSFORM_REF    
+80011EC4	800121CC	8018F740	NEXT             
+80011EC4	800121E4	8018F754	DYNAMIC GEOMETRY 
+80011EC4	800121FC	8018F768	LIGHTS           
+80011EC4	80012214	8018F77C	CAMERA           
+80011EC4	8001222C	8018F790	DEBUG GEOMCALL   
+80011EC4	80012244	8018F7A4	FX SCREEN COPY   
+80011EC4	8001225C	8018F7B8	FX SUN FLARE     
+80011EC4	80012274	8018F7CC	FX SCREEN FILTER 
+80011EC4	8001228C	8018F7E0	FX SPEED BLUR    
+80011EC4	800122A4	8018F7F4	GEOM CLIPPED     
+80011EC4	800122BC	8018F808	END ITEM         
+80011EC4	800122E8	8018F81C	ERROR: Unknown item.
+80011EC4	80012310	8018F834	(%x)
+80011EC4	800123A8	8018F83C	</br>\n
+80011EC4	800123C4	8018F844	<font color = "#000000">
+80011EC4	800123DC	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80012420	80012460	8018F87C	Display Scene : %s (sort: %d)
+80012420	80012478	8018F89C	Display Scene : UNKNOWN (sort: %d)
+80012420	8001248C	8018F860	<font face=courier new>\n
+80012AB4	80012AEC	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80012AB4	80012B00	8018F40C	Out of space for insertion of dynamic mtl\n
+80012B44	80012BE4	8018F3E0	../nu2api.legogc/nu3d/ngc_obj/../nudlist.c
+80012B44	80012BF8	8018F438	Out of space for deletion of dynamic mtl\n
+80012D00	80012DAC	8018F914	../nu2api.legogc/nu3d/ngc_obj/../nuspecial.c
+80012D00	80012DC4	8018F954	NuSpecialFind: Unable to find special object <%s>
+80012D00	80012E48	8018F914	../nu2api.legogc/nu3d/ngc_obj/../nuspecial.c
+80012D00	80012E60	8018F954	NuSpecialFind: Unable to find special object <%s>
+80012E94	80012F48	8018F914	../nu2api.legogc/nu3d/ngc_obj/../nuspecial.c
+80012E94	80012F60	8018F954	NuSpecialFind: Unable to find special object <%s>
+80012E94	80012F7C	8018F914	../nu2api.legogc/nu3d/ngc_obj/../nuspecial.c
+80012E94	80012F90	8018F988	NuSpecialFindMulti scene is NULL
+80012E94	80013034	8018F914	../nu2api.legogc/nu3d/ngc_obj/../nuspecial.c
+80012E94	8001304C	8018F954	NuSpecialFind: Unable to find special object <%s>
+80013CDC	80013EE0	8018FBB4	0x%x
+800146AC	80014738	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800146AC	8001474C	8018FCB8	Tex Anim Assembler Fatal Error: too many global labels
+800147CC	80014858	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800147CC	8001486C	8018FC88	Tex Anim Assembler Fatal Error: too many labels
+800148F4	80014980	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800148F4	80014994	8018FCB8	Tex Anim Assembler Fatal Error: too many global labels
+80014A1C	80014AE0	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014A1C	80014AFC	8018FC64	unknown condition '%s' at line %d
+80014A1C	80014B90	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014A1C	80014BA4	8018FC88	Tex Anim Assembler Fatal Error: too many labels
+80014C5C	80014CE8	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014C5C	80014CFC	8018FC88	Tex Anim Assembler Fatal Error: too many labels
+80014D84	80014E28	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014D84	80014E40	8018FC64	unknown condition '%s' at line %d
+80014EC0	80014F00	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014EC0	80014F74	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014EC0	80014F8C	8018FDB0	TexAnimBuffer overflow while reading %s - you're gonna need a bigger buffer!
+80014EC0	800150BC	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014EC0	800150D4	8018FC88	Tex Anim Assembler Fatal Error: too many labels
+80014EC0	80015134	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80014EC0	8001514C	8018FDB0	TexAnimBuffer overflow while reading %s - you're gonna need a bigger buffer!
+800151CC	80015718	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	80015730	8018FC48	unknown condition code %d
+800151CC	80015778	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	80015790	8018FE00	TexAnim Processor Alert: Call Stack Overflow at (%d)
+800151CC	800157E4	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	800157FC	8018FE38	TexAnim Processor Alert: Call Stack Underflow at (%d)
+800151CC	80015838	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	80015850	8018FE70	TexAnim Processor Alert: Too Many Nested Repeat Loops at (%d)
+800151CC	80015904	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	8001591C	8018FEB0	TexAnim Processor Alert: REPEND without REPEAT at (%d)
+800151CC	80015964	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	8001597C	8018FEE8	TexAnim Processor Alert: UNTILTEX without REPEAT at (%d)
+800151CC	80015A44	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+800151CC	80015A5C	8018FC48	unknown condition code %d
+80015C88	80015CCC	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80015D60	80015D94	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+80015D60	80015DB0	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+8001619C	80016228	8018FC1C	../nu2api.legogc/nu3d/ngc_obj/../nutexanm.c
+8001619C	8001623C	8018FC88	Tex Anim Assembler Fatal Error: too many labels
+800163F4	80016430	8018FF7C	../nu2api.legogc/nu3d/ngc_obj/../nutimebar.c
+80016E28	80016FDC	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80016E28	80016FF0	80190218	NuAnimCurve2CalcVal: should have already evaluated NUANIMKEYTYPE_NONE
+80016E28	800174F0	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80016E28	80017504	80190260	NuAnimCurve2CalcVal: should have already evaluated NUANIMKEYTYPE_BOOLEAN
+80018AF4	80018B10	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018B58	80018B7C	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018B58	80018BA4	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018B58	80018BC8	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018C04	80018C1C	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018C04	80018C48	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018C84	80018CAC	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018C84	80018CBC	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018D00	80018D6C	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018D00	80018D84	8019017C	******** MISSING ANIMATION %s ***********\n
+80018DA8	80018DFC	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018DA8	80018E10	801901A8	NuAnimDataLoadBuff: Is in old format, expecting new format.
+80018EF8	80018F10	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+80018EF8	80018F3C	80190074	../nu2api.legogc/nu3d/ngc_obj/../nuanim.c
+8001C00C	8001C088	80407C40	unknown
+8001C110	8001C18C	80407C40	unknown
+8001C110	8001C198	8019063C	<table width=100%c bgcolor=#CFCFE5><tr><td><font face=arial size=+3> 
+8001C110	8001C1EC	80190684	</font></table>\n
+8001DCEC	8001DD30	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001DCEC	8001DD44	801909A4	Portal frustrum stack overflow.
+8001DCEC	8001DD7C	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001DCEC	8001DD90	801909A4	Portal frustrum stack overflow.
+8001DCEC	8001DDD4	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001DCEC	8001DDE8	801909C4	Portal max frustra exceeded.
+8001E430	8001E540	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001E430	8001E550	80190A08	Overlapping portal rooms.
+8001E430	8001E57C	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001E430	8001E58C	80190A08	Overlapping portal rooms.
+8001E430	8001E5B0	80190974	../nu2api.legogc/nu3d/ngc_obj/../nuportal_gen.c
+8001E430	8001E5C0	80190A08	Overlapping portal rooms.
+8001FD98	80020068	80190AD4	../nu2api.legogc/nu3d/ngc_obj/../nuqfnt.c
+8001FD98	8002007C	80190B00	Wordbuff overflow
+8001FD98	80020194	80190AD4	../nu2api.legogc/nu3d/ngc_obj/../nuqfnt.c
+8001FD98	800201A8	80190B00	Wordbuff overflow
+80023CD0	80023CE8	80190DE4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nucamera.c
+8002452C	80024574	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+8002452C	80024590	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+8002452C	800245AC	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+8002452C	800245BC	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+8002452C	800245F4	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+8002452C	80024650	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	8002472C	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	80024774	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	80024790	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	800247A0	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	800247CC	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024704	800247DC	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+800247FC	80024824	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+800247FC	80024834	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024854	80024880	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024854	8002489C	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024854	800248AC	80191200	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugobj.c
+80024A34	80024B64	801912C4	../nu2api.legogc/nu3d/ngc/ngc_obj/../numtl.c
+80024A34	80024B78	801912F4	Too many materials taken from matpool
+80024D58	80024D7C	801912C4	../nu2api.legogc/nu3d/ngc/ngc_obj/../numtl.c
+80024D58	80024D90	80191330	NuMtlSetCurrentRenderPlane out of range
+80024DC8	80024E2C	801913BC	../nu2api.legogc/nu3d/ngc/ngc_obj/../nutex.c
+80024DC8	80024E44	801913EC	NuTexRead cant find file %s.
+800256E4	8002584C	80190018	mplemented!
+80025A70	80025BC4	8019145C	../nu2api.legogc/nu3d/nudlist_gen.h
+80025A70	80025BD8	80191480	Display list buffer overflow.
+80025FA0	8002600C	801B0001	een made to 'malloc'\nCalling function address: 0x%X\nPlease See the ProDG manual\n
+80027378	800273CC	801914A0	../nu2api.legogc/nu3d/ngc/ngc_obj/../nurndr.c
+80027378	800273E0	80191510	No free blend shape deformer weights
+80027D54	80027D94	801914A0	../nu2api.legogc/nu3d/ngc/ngc_obj/../nurndr.c
+80027D54	80027DA8	80191510	No free blend shape deformer weights
+80027FAC	80027FD8	801917D0	%s.cft
+80027FAC	800280F8	8019167C	../nu2api.legogc/nu3d/ngc/ngc_obj/../nufont_ngc.c
+80027FAC	80028110	801917D8	unable to create font %s
+80028138	8002817C	8019177C	fonts\\ariel16
+80028138	800281A0	8019178C	c:\\projects\\nu2api\\nuview\\fonts\\ariel16
+80028138	800281C0	801917B4	fonts\\ariel32
+800282E8	80028344	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+800282E8	80028358	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+80028444	80028464	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80028444	80028478	80191968	Reading Animated texture set...
+80028444	800285FC	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80028444	80028614	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+800286B4	80028820	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+800286B4	80028834	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+80028B88	80028BAC	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80028B88	80028BC4	80191990	Reading Portal set...
+80028DAC	80028E18	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80028DAC	80028E2C	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+80028DAC	80028F50	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80028DAC	80028F64	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+800294C8	80029534	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+800294C8	80029548	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+80029EC8	80029F34	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80029EC8	80029F48	80191930	NuGScnBufferAllocAligned failed, scene buffer overrun. 
+80029EC8	80029FC8	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80029EC8	80029FE0	80191A18	Scene file out of date. Reconvert %s.
+80029EC8	8002A004	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80029EC8	8002A018	80191A40	Rebuild code. Executable out of date for scene %s.
+80029EC8	8002A144	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80029EC8	8002A158	801919E4	Reading Display Scene ...
+80029EC8	8002A194	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+80029EC8	8002A1AC	80191A00	Reading Bounds set...
+8002A3A8	8002A43C	801918E8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nugscn.c
+8002A3A8	8002A458	801919A8	Removed %d scene materials
+8002A5DC	8002A624	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A63C	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A678	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A6A0	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A6BC	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A6E0	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A700	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A71C	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A738	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A754	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A7D8	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A828	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A88C	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A8A8	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A8C4	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A8E0	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A8FC	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A918	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A5DC	8002A928	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002A9CC	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002A9E4	80191B04	Scene file out of date. Reconvert %s.
+8002A948	8002AA08	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002AA1C	80191B2C	Rebuild code. Executable out of date for scene %s.
+8002A948	8002AA34	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002AA54	80191B60	Reading %s
+8002A948	8002B2D4	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002B2F8	80191B6C	Read %s Used %d bytes
+8002A948	8002B360	80191AC4	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuhgobj.c
+8002A948	8002B37C	80191B84	NuGHGReadEx - buffer overflow by %d bytes
+8002B978	8002BB1C	80191C4C	../nu2api.legogc/nu3d/ngc/ngc_obj/../nudlistngc.c
+8002B978	8002BB20	80191CB4	Water cannot be in this format!
+8002BFC0	8002BFDC	80191CA4	RNDR
+8002C460	8002C494	80191D74	%s.cqf
+8002C460	8002C604	80191D80	../nu2api.legogc/nu3d/ngc/ngc_obj/../nuqfnt_ngc.c
+8002C460	8002C61C	80191DB4	unable to create QFont %s
+8002CEF4	8002CF60	80191EE8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nustream.c
+8002CEF4	8002CF74	80191F18	Render stream buffer overflow.
+8002CFF8	8002D01C	80191EE8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nustream.c
+8002CFF8	8002D028	80191EE8	../nu2api.legogc/nu3d/ngc/ngc_obj/../nustream.c
+8002F220	8002F2BC	80192160	SKIN
+8002F744	8002F7EC	80192160	SKIN
+8002FDEC	8002FE9C	80192160	SKIN
+80032CB4	80032D94	80192290	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_mtl.c
+80032CB4	80032DA8	80192310	Misaligned texture image data
+80032CB4	80032F74	80192290	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_mtl.c
+80032CB4	80032F88	80192330	Misaligned texture palette data
+80032CB4	800332F8	80192290	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_mtl.c
+80032CB4	8003330C	80192350	Invalid alpha mode
+80033F30	80033F80	80192290	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_mtl.c
+80033F30	80033F84	801923B4	No textures left\n
+800350B8	800351DC	8019253C	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_video.c
+80035470	80035520	8019253C	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_video.c
+80035470	80035534	80192584	Invalid TV format\n
+80035470	800355BC	8019253C	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_video.c
+80035470	80035648	8019253C	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_video.c
+80037188	800371E0	80192664	FIXUP
+80037228	800372A0	8019253C	../nu2api.legogc/nu3d/ngc/ngc_obj/../ngc_video.c
+80037228	800372B4	80192678	NgcVideo_GetCurrentRetraceRate: Unsupported video mode
+80037E1C	80037E50	80192B44	stuff\\nintendo
+80038058	8003808C	80192B44	stuff\\nintendo
+80038628	80038988	80192CA8	../nu2api.legogc/nungc/ngc_obj/../ngcapi.c
+80038628	800389B0	80192CD4	MEM: MAX-BUFFER-SIZE  = %u (%fMB)\n
+80038628	800389DC	80192CA8	../nu2api.legogc/nungc/ngc_obj/../ngcapi.c
+80038628	80038A00	80192CF8	MEM: HEAP-BUFFER-SIZE = %u (%fMB)\n
+80038628	80038A28	80192CA8	../nu2api.legogc/nungc/ngc_obj/../ngcapi.c
+80038628	80038A48	80192D1C	MEM: GAME-BUFFER-SIZE = %u (%fMB)\n
+80038A98	80039578	80192CA8	../nu2api.legogc/nungc/ngc_obj/../ngcapi.c
+80038A98	8003958C	80192D4C	NuInitHardware : Insufficient buffer space
+80039DB4	80039DE4	80192E0C	../nu2api.legogc/nungc/ngc_obj/../ps2dma.c
+80039DB4	80039DF8	80192E38	Attempted to DmaTag_End without Begin or Add
+80039DB4	80039E2C	80192E0C	../nu2api.legogc/nungc/ngc_obj/../ps2dma.c
+80039DB4	80039E40	80192E68	Warning - dma packet exceeds 1MB
+8003A244	8003A504	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003A244	8003A51C	801930E4	Out of date version of cutscene <%s>, you have version <%d>
+8003A244	8003A830	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003A244	8003A848	801930BC	Cutscene %s buffer overrun by %d bytes
+8003B5F8	8003B6D8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B5F8	8003B6F4	801931F8	Load buffer locked streaming cutscene %s
+8003B5F8	8003B714	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B5F8	8003B750	80193224	Loading streaming cutscene %s to %x
+8003B5F8	8003B760	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B5F8	8003B780	80193248	Loading streaming cutscene %s
+8003B5F8	8003B7A4	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B5F8	8003B7C4	80193268	Load complete streaming cutscene %s
+8003B874	8003B8FC	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B874	8003B918	801932BC	Trying to swap buffers before loaded in streaming cutscene %s
+8003B874	8003B934	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B874	8003B950	801932FC	Trying to swap buffers before buffer locked in streaming cutscene %s
+8003B874	8003B998	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003B874	8003B9B4	80193344	Swapped buffers for streaming cutscene %s
+8003BA5C	8003C088	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003BA5C	8003C0A0	80193370	Streaming cutscene %s could not load in time, use bigger chunks.
+8003BA5C	8003C130	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003BA5C	8003C14C	801932BC	Trying to swap buffers before loaded in streaming cutscene %s
+8003BA5C	8003C168	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003BA5C	8003C184	801932FC	Trying to swap buffers before buffer locked in streaming cutscene %s
+8003BA5C	8003C1D0	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003BA5C	8003C1EC	80193344	Swapped buffers for streaming cutscene %s
+8003BA5C	8003C284	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003BA5C	8003C2A0	80193370	Streaming cutscene %s could not load in time, use bigger chunks.
+8003C924	8003CB64	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003C924	8003CB78	801933C8	instNuGCutCamSysUpdate: internal error
+8003D378	8003D4A8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003D378	8003D4C0	80193400	NuGCutLocatorSysFixUp: cannot fixup locator <%s> in cutscene
+8003D654	8003D6C0	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003D654	8003D6DC	8019344C	instNuGCutDebrisLocatorUpdate: Can no longer see debris effect %s
+8003DA04	8003DB84	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003DA04	8003DB9C	801934F0	instNuCGutRigidSysCreate: cannot reference rigid object <%s>, object was not fixed up
+8003FC1C	8003FCB8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003FC1C	8003FCC8	801934B0	NuGCutRigidSysFixUp: cannot fixup rigid object <%s> in cutscene
+8003FD38	8003FDD8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+8003FD38	8003FDE8	801934B0	NuGCutRigidSysFixUp: cannot fixup rigid object <%s> in cutscene
+80040568	800405F8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+80040568	80040608	80193598	NuGCutTriggerSysFixUp: Unable to find trigger <%s>
+800407F4	800408D4	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+800407F4	800408E4	801935D0	StateAnimEvaluate problem, see Glyn
+80040974	800409A4	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+80040974	800409BC	801932BC	Trying to swap buffers before loaded in streaming cutscene %s
+80040974	800409D8	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+80040974	800409F0	801932FC	Trying to swap buffers before buffer locked in streaming cutscene %s
+80040974	80040A40	8019308C	../nu2api.legogc/gamelib/ngc_obj/../gcutscn.c
+80040974	80040A58	80193344	Swapped buffers for streaming cutscene %s
+80040E48	80040F60	8019389C	NGCCARD_STATE_NULL
+80040E48	80040F6C	801938B0	NGCCARD_STATE_MOUNT
+80040E48	80040F78	801938C4	NGCCARD_STATE_WAITMOUNT
+80040E48	80040F84	801938DC	NGCCARD_STATE_CHECK
+80040E48	80040F90	801938F0	NGCCARD_STATE_WAITCHECK
+80040E48	80040F9C	80193908	NGCCARD_STATE_OPENFILE
+80040E48	80040FA8	80193920	NGCCARD_STATE_READFILE
+80040E48	80040FB4	80193938	NGCCARD_STATE_WAITREADFILE
+80040E48	80040FC0	80193954	NGCCARD_STATE_CREATE
+80040E48	80040FCC	8019396C	NGCCARD_STATE_WAITCREATE
+80040E48	80040FD8	80193988	NGCCARD_STATE_READY
+80040E48	80040FE4	8019399C	NGCCARD_STATE_LOAD
+80040E48	80040FF0	801939B0	NGCCARD_STATE_SAVE
+80040E48	80040FFC	801939C4	NGCCARD_STATE_WAITSAVE
+80040E48	80041008	801939DC	NGCCARD_STATE_SAVESTATUS
+80040E48	80041014	801939F8	NGCCARD_STATE_WAITSAVESTATUS
+80040E48	80041020	80193A18	NGCCARD_STATE_FORMAT
+80040E48	8004102C	80193A30	NGCCARD_STATE_WAITFORMAT
+80040E48	80041038	80193A4C	NGCCARD_STATE_DELETE
+80040E48	80041044	80193A64	NGCCARD_STATE_WAITDELETE
+80040E48	80041050	80193A80	NGCCARD_STATE_FATALERROR
+80040E48	8004105C	80193A9C	NGCCARD_STATE_NOCARD
+80040E48	80041068	80193AB4	NGCCARD_STATE_BROKEN
+80040E48	80041074	80193ACC	NGCCARD_STATE_IOERROR
+80040E48	80041080	80193AE4	NGCCARD_STATE_WRONGDEVICE
+80040E48	8004108C	80193B00	NGCCARD_STATE_ENCODING
+800417CC	80041858	80193B70	FILE_V6
+80041914	800419B4	80193B70	FILE_V6
+80041A74	80041AFC	80193B70	FILE_V6
+80042E6C	80042E88	80193B1C	../nu2api.legogc/gamelib/ngc/ngc_obj/../saveload.c
+80042E6C	80042E9C	80193B78	Save data too large\n
+80042EE0	80042EFC	80193B1C	../nu2api.legogc/gamelib/ngc/ngc_obj/../saveload.c
+80042EE0	80042F10	80193B78	Save data too large\n
+80043FA0	80044008	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80043FA0	8004401C	80193F60	NuSoundInitV called
+80043FA0	80044038	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80043FA0	8004404C	80193F74	NuSoundInitV: Multiple initialisations\n
+8004425C	8004427C	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	80044290	80193F9C	NuSoundSetRequestTable called
+8004425C	800442B0	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	800442C4	80193FBC	************************************WARNING***************************************
+8004425C	800442D4	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	800442E4	80193FBC	************************************WARNING***************************************
+8004425C	800442F4	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	80044304	80193FBC	************************************WARNING***************************************
+8004425C	80044314	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	80044328	80194010	NuSoundSetRequestTable - tablesize x 16 exceeds max samples passed to NuSoundInitV
+8004425C	80044334	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	80044360	80194064	truncating from %d to %d
+8004425C	80044374	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	80044384	80193FBC	************************************WARNING***************************************
+8004425C	80044394	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	800443A4	80193FBC	************************************WARNING***************************************
+8004425C	800443B4	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+8004425C	800443C0	80193FBC	************************************WARNING***************************************
+80044400	800444B4	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80044400	800444C8	80194090	Too many SFX for sort\n
+80044400	8004459C	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80044400	800445B0	80194080	Aborting load\n
+80044668	800449E8	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80044668	800449FC	801940B4	unhandled case
+80044C78	80044CDC	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80044C78	80044CF0	801940C4	Unknown music state.
+80045004	80045018	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+80045004	8004502C	801940DC	\n**NuSoundSetReverb
+800450C0	800450E8	80193F2C	../nu2api.legogc/nusound3/ngc/ngc_obj/../nusound.c
+800450C0	800450FC	80194080	Aborting load\n
+800457D4	80045810	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+800457D4	80045824	8019422C	Not enough space for SFX\n
+800457D4	80045878	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+800457D4	80045890	80194248	Missing PAK file entry <%s>\n
+800457D4	8004599C	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+800457D4	800459B4	80194268	WARNING! File size is less than zero <%s>\n
+80045E40	80045E7C	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045E40	80045E94	801942B0	NGCAUDIO -> sampleid <%i> is not initialized, sound will be ignored
+80045E40	80045EA4	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045E40	80045EB8	801942F4	NGCAUDIO -> Failed to acquire voice, sound will be ignored
+80045E40	80045F34	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045E40	80045F4C	80194330	NGCAUDIO -> No more sound instances, sound will be ignored
+80045F70	80045FB8	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045F70	80045FCC	801941C0	VOICE %d DROPPED\n
+80045F70	80045FE8	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045F70	80045FF8	801941D4	 DROPPED MORE THAN ONE VOICE INSTANCE !
+80045F70	80046028	8019416C	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCSound.c
+80045F70	8004603C	801941FC	DROPPED VOICE NOT FOUND - THIS IS VERY BAD.\n
+80046264	8004632C	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80046264	8004635C	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80046264	800463EC	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80046264	8004641C	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80046500	80046670	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80046500	80046684	80194408	VOICE0 DROPPED FROM STOP\n
+800466E4	80046968	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+800466E4	8004697C	80194424	Unable to accquire voice!
+800466E4	80047044	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+800466E4	80047058	80194440	unknown state
+80047078	80047158	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+80047078	8004716C	80194470	unable to create music thread
+8004730C	80047328	801943BC	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming.c
+8004730C	8004733C	801943F8	VOICE0 DROPPED\n
+800476DC	800477A4	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+800476DC	800477D4	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+800476DC	80047864	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+800476DC	80047894	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+80047978	80047BFC	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+80047978	80047C10	80194524	Unable to accquire B_voice!
+80047978	80048314	801944E4	../nu2api.legogc/nusound3/ngc/ngc_obj/../NGCStreaming2.c
+80047978	80048328	80194540	unknown state
+8004876C	800487D8	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004876C	800487EC	80194658	NuFmvNgc_Alloc: Buffer not big enough\n
+8004876C	800488A0	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004876C	800488D4	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004876C	80048908	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004876C	8004890C	80194680	asend_null alloc error !\n
+80048E48	80048EC0	801947BC	movies/ntsc/test.h4m
+8004901C	800493D0	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	800493E8	80194708	*** Clearing space for FMV ***\n
+8004901C	800493F8	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	80049410	80194728	Transferred %u bytes from %x to ARAM at %x\n
+8004901C	80049450	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	80049468	80194754	Memory checksum = %u\n
+8004901C	80049498	801947DC	movies\\ntsc\\intro01.h4m
+8004901C	800494B8	801947F4	movies\\ntsc\\intro02.h4m
+8004901C	800494D0	8019480C	movies\\ntsc\\intro03.h4m
+8004901C	800494E8	80194824	movies\\ntsc\\intro04.h4m
+8004901C	80049500	8019483C	movies\\ntsc\\intro05.h4m
+8004901C	80049518	80194854	movies\\ntsc\\intro06.h4m
+8004901C	80049530	8019486C	movies\\ntsc\\intro07.h4m
+8004901C	80049548	80194884	movies\\ntsc\\intro08.h4m
+8004901C	80049560	8019489C	movies\\ntsc\\intro09.h4m
+8004901C	80049578	801948B4	movies\\ntsc\\intro10.h4m
+8004901C	80049590	801948CC	movies\\ntsc\\intro11.h4m
+8004901C	800495A8	801948E4	movies\\ntsc\\intro12.h4m
+8004901C	800495C0	801948FC	movies\\ntsc\\intro13.h4m
+8004901C	800495D8	80194914	movies\\ntsc\\intro14.h4m
+8004901C	800495F0	8019492C	movies\\ntsc\\intro15.h4m
+8004901C	80049608	80194944	movies\\ntsc\\midtro09.h4m
+8004901C	80049620	80194960	movies\\ntsc\\outro01.h4m
+8004901C	80049638	80194978	movies\\ntsc\\outro02.h4m
+8004901C	80049650	80194990	movies\\ntsc\\outro03.h4m
+8004901C	80049668	801949A8	movies\\ntsc\\outro04.h4m
+8004901C	80049680	801949C0	movies\\ntsc\\outro05.h4m
+8004901C	80049698	801949D8	movies\\ntsc\\outro06.h4m
+8004901C	800496B0	801949F0	movies\\ntsc\\outro07.h4m
+8004901C	800496C8	80194A08	movies\\ntsc\\outro08.h4m
+8004901C	800496E0	80194A20	movies\\ntsc\\outro09.h4m
+8004901C	800496F8	80194A38	movies\\ntsc\\outro10.h4m
+8004901C	80049710	80194A50	movies\\ntsc\\outro11.h4m
+8004901C	80049728	80194A68	movies\\ntsc\\outro12.h4m
+8004901C	80049740	80194A80	movies\\ntsc\\outro13.h4m
+8004901C	80049758	80194A98	movies\\ntsc\\outro14.h4m
+8004901C	80049770	80194AB0	movies\\ntsc\\outro15.h4m
+8004901C	80049788	80194AC8	movies\\ntsc\\wardrobe.h4m
+8004901C	80049838	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	80049850	80194AE4	Failed to create movie mtl %s\n
+8004901C	800498DC	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	800498F4	8019476C	*** Restoring space after FMV ***\n
+8004901C	80049904	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	8004991C	80194790	Transferred %u bytes to %x from ARAM at %x\n
+8004901C	8004995C	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004901C	80049974	80194754	Memory checksum = %u\n
+8004999C	800499D8	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+8004999C	800499EC	80194658	NuFmvNgc_Alloc: Buffer not big enough\n
+80049A14	80049A78	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+80049A14	80049A8C	801946B0	no sound data !\n
+80049A14	80049AA4	80194624	../nu2api.legogc/nufmv/ngc/ngc_obj/../nufmvmtl.c
+80049A14	80049ABC	801946C4	audio samples/sec error ! %d\n
+80049C5C	80049CD0	80194B5C	../nu2api.legogc/nufmv/ngc/ngc_obj/../HVQM4PlayerEx.c
+80049C5C	80049CD4	80194B94	decv_open(), buff[0].bufv set error !\n
+80049C5C	80049CFC	80194B5C	../nu2api.legogc/nufmv/ngc/ngc_obj/../HVQM4PlayerEx.c
+80049C5C	80049D00	80194BBC	decv_open(), buff[1].bufv set error !\n
+80049C5C	80049D8C	80194B5C	../nu2api.legogc/nufmv/ngc/ngc_obj/../HVQM4PlayerEx.c
+80049C5C	80049D90	80194BE4	decv_open(), buff[2].bufv set error !\n
+8004A6A4	8004A830	801FB640	HVQM4 1.5
+8004A6A4	8004A840	801FB640	HVQM4 1.5
+8004AF88	8004AFD0	80194C0C	HVQM4 bufa alloc error !\n
+8004B2B0	8004B2F8	80194C28	HVQM4 bufv alloc error !\n
+8004C118	8004C148	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C118	8004C168	80194CC4	store adv (%d)
+8004C118	8004C188	80194CD4	.ctr
+8004C118	8004C1AC	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C118	8004C1BC	80194CDC	Terrain Try %s %d
+8004C118	8004C1EC	80194CF0	.ter
+8004C118	8004C210	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C118	8004C220	80194CDC	Terrain Try %s %d
+8004C118	8004C27C	80190034	gogc/numath/ngc/VuMath.h
+8004C118	8004C28C	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C118	8004C29C	80194CF8	Found 458 in scene %s!!!!!!!!!!!!!!***********************!!!!!!!!!!!!!!!!!!!!!!!!*****************************!!!!!!!!!!!!!!!!!!!!!!!!
+8004C538	8004C588	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C59C	80194DA8	maxterlist is smaller than maxter it should be at least as big
+8004C538	8004C5F4	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C61C	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C644	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C668	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C6F4	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C708	80194DE8	Buffer too small
+8004C538	8004C8D8	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004C8EC	80194DFC	Terrain buffer overflow
+8004C538	8004D404	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004D414	80194E14	out of range instance for platform availble for scene  %s!!!!!!!!!!!!!******
+8004C538	8004D430	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004D448	80194E64	no graphical scene to go with platforms availble for scene  %s!!!!!!!!!!!!!******
+8004C538	8004D460	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8004C538	8004D478	80194EB8	insuffecient platforms availble for scene  %s!!!!!!!!!!!!!******
+80059300	800593F8	80190018	mplemented!
+8005A338	8005A3C8	80194C94	../gameapi.legogc/gamelib/ngc_obj/../terrain.c
+8005A338	8005A3DC	80194D84	TerrTempMemory Buffer to TOO big
+8005CB34	8005CCE4	80195548	../gameapi.legogc/gamelib/ngc_obj/../debris.c
+8005CB34	8005CD00	80195578	DebrisTrashableSetup - trash buffer is too small by %d bytes
+8005CDF4	8005CFAC	801BAFC0	null
+800622F0	80062810	8019000C	 NOT fully implemented!
+800622F0	800629D8	80190018	mplemented!
+800634E8	8006365C	80190008	tRot NOT fully implemented!
+800634E8	800636C8	80190010	 fully implemented!
+8006BBA8	8006BBDC	801985B8	disable
+8006BBA8	8006BC20	801985C0	comment
+8006BBA8	8006BC5C	801985C8	name
+8006BBA8	8006BDB0	801985D0	fname
+8006BBA8	8006BDD0	801985D8	.wav
+8006BBA8	8006C034	801985E0	pitch
+8006BBA8	8006C128	801985F0	loop
+8006BBA8	8006C164	801985F8	pitch_rnd
+8006BBA8	8006C1C8	80198604	volume
+8006BBA8	8006C21C	8019860C	volume_rnd
+8006BBA8	8006C280	80198618	near
+8006BBA8	8006C348	80198624	global
+8006BBA8	8006C384	8019862C	rumble
+8006BBA8	8006C480	80198634	fcat
+8006C748	8006C870	801985D8	.wav
+8006DDC4	8006DE20	8019854C	../gameapi.legogc/gamelib/ngc_obj/../audio.c
+8006DDC4	8006DE38	8019857C	Sfx "%s" not found!
+800701F8	80070294	801990A8	../gameapi.legogc/rtl/ngc_obj/../rtl.c
+800701F8	800702AC	801990FC	Out of date light set V1 - %s - Please delete
+80071E0C	80071E54	801990A8	../gameapi.legogc/rtl/ngc_obj/../rtl.c
+80071E0C	80071E6C	801990D0	Buffer not big enough for %d dynamic lights
+80071E9C	80071F0C	80199A04	../gameapi.legogc/effects/objects/ngc_obj/../part.c
+80071E9C	80071F24	80199A38	InitParts - buffer is too small by %d bytes
+80074F48	8007511C	801BB51C	NULL instance
+80074F48	800751C4	801BB51C	NULL instance
+80074F48	8007529C	801BB51C	NULL instance
+80074F48	80075348	801BB51C	NULL instance
+80076DF0	80076EE0	8019B7C8	%s %i
+80078D08	80078DB0	8019B09C	Menus used: %d
+80078D08	80078DC4	8019B0AC	../gameapi.legogc/gui/gamemenu/ngc_obj/../apimenu.c
+8007ABA0	8007ABDC	8019BB3C	../gameapi.legogc/gui/gamemenu/ngc_obj/../apisave.c
+8007BFD8	8007C104	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C114	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007BFD8	8007C128	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C138	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007BFD8	8007C280	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C290	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007BFD8	8007C2A4	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C2B4	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007BFD8	8007C370	8019BD48	param
+8007BFD8	8007C418	8019BD50	goto
+8007BFD8	8007C494	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C4A4	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007BFD8	8007C4B8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007BFD8	8007C4C8	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C534	8007C648	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C658	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007C534	8007C66C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C67C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C534	8007C744	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C754	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007C534	8007C768	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C778	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C534	8007C818	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C828	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007C534	8007C83C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C534	8007C84C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C8A4	8007C91C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C8A4	8007C930	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007C8A4	8007C948	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C8A4	8007C95C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C8A4	8007C9F8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C8A4	8007CA0C	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007C8A4	8007CA24	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007C8A4	8007CA38	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007C8A4	8007CA5C	8019BD80	Base
+8007CAFC	8007CBA4	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CAFC	8007CBB8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007CAFC	8007CBD0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CAFC	8007CBE4	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007CC34	8007CCB4	8019BDAC	Script
+8007CC34	8007CD24	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CC34	8007CD3C	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007CC34	8007CD4C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CC34	8007CD64	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007CC34	8007CD90	8019BDB4	Source
+8007CC34	8007CDA8	8019BDBC	Global
+8007CC34	8007CDD0	8019BDC4	Level
+8007CE54	8007CECC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007CEE0	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007CE54	8007CEF8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007CF0C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007CE54	8007CF78	8019BDAC	Script
+8007CE54	8007CFE8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007CFF8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007CE54	8007D00C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007D01C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007CE54	8007D048	8019BDCC	ReturnState
+8007CE54	8007D0B8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007D0C8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007CE54	8007D0DC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007D0EC	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007CE54	8007D118	8019BD74	CONDITIONS
+8007CE54	8007D148	8019BDB4	Source
+8007CE54	8007D160	8019BDBC	Global
+8007CE54	8007D184	8019BDC4	Level
+8007CE54	8007D204	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007CE54	8007D218	8019BDD8	xRefScript
+8007D248	8007D280	8019BDE4	.scp
+8007D248	8007D2A0	8019BDEC	%s\\%s
+8007D248	8007D30C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D248	8007D320	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D248	8007D338	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D248	8007D34C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D248	8007D3D0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D248	8007D3E4	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D248	8007D3FC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D248	8007D410	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D5B4	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D5C8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D5E0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D5F4	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D66C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D680	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D698	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D6AC	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D734	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D744	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D758	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D768	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D810	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D820	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D834	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D844	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D8C8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D8D8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D8EC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D8FC	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007D9A0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D9B0	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007D9C4	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007D9D4	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DA28	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DA38	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DA4C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DA5C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DAF8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DB08	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DB1C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DB2C	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DBEC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DBFC	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DC10	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DC20	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DC8C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DC9C	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DCB0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DCC0	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DD34	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DD44	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DD58	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DD68	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DE0C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DE1C	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DE30	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DE40	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DEEC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DEFC	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DF10	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DF20	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007D550	8007DFA8	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DFB8	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007D550	8007DFCC	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007D550	8007DFDC	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007E064	8007E28C	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007E064	8007E29C	8019BCC8	AIScriptBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8007E064	8007E2B0	8019BC94	../gameapi.legogc/ai/aisys/ngc_obj/../aiscript.c
+8007E064	8007E2C0	8019BD00	AIScriptBufferAlloc: No buffer!!!!!
+8007E3CC	8007E410	8019BDF4	%s\\script.txt
+8007E3CC	8007E45C	8019BE04	%s.scp
+8007E550	8007E658	8019BD24	default
+8007E550	8007E858	8019BD24	default
+8007E97C	8007EA38	8019BD80	Base
+8007E97C	8007EB44	8019BD80	Base
+8007ECB8	8007EDA8	8019BD24	default
+8007ECB8	8007EF5C	8019BD80	Base
+8007F8A8	8007F90C	8019BE18	mintime
+8007F8A8	8007F930	8019BD48	param
+8007F8A8	8007F9D4	8019BE20	maxtime
+8007F8A8	8007F9F8	8019BD48	param
+8007F8A8	8007FAAC	8019BD48	param
+8007FC1C	8007FCB0	8019BD48	param
+8007FDBC	8007FE3C	8019BE34	face
+8007FDBC	8007FE78	8019BD48	param
+8007FF9C	80080048	8019BD48	param
+8008014C	800801E4	8019BE44	ANTICLOCKWISE
+8008014C	80080210	8019BE54	CLOCKWISE
+8008014C	8008023C	8019BE60	REVERSE
+8008014C	80080274	8019BE68	facing
+8008014C	800802B0	8019BD48	param
+800803CC	8008044C	8019BE44	ANTICLOCKWISE
+800803CC	80080478	8019BE54	CLOCKWISE
+800803CC	800804A4	8019BE60	REVERSE
+800803CC	800804DC	8019BE68	facing
+800803CC	80080518	8019BD48	param
+8008063C	800806C0	8019BE34	face
+8008063C	800806FC	8019BD48	param
+80080800	800808A0	8019BD48	param
+800809AC	80080A4C	8019BD48	param
+80080B50	80080BD4	8019BE18	mintime
+80080B50	80080BF8	8019BD48	param
+80080B50	80080C9C	8019BE20	maxtime
+80080B50	80080CC0	8019BD48	param
+80080B50	80080D64	8019BE8C	faceoffset
+80080B50	80080D88	8019BD48	param
+80080B50	80080E4C	8019BD48	param
+80081068	8008111C	8019BD24	default
+80081068	80081148	8019BD48	param
+8008120C	800812C0	8019BD24	default
+8008120C	800812EC	8019BD48	param
+800813B0	80081464	8019BD24	default
+800813B0	80081490	8019BD48	param
+80081554	80081608	8019BD24	default
+80081554	80081634	8019BD48	param
+800816F8	800817B8	8019BD48	param
+80081B7C	80081C7C	8019BD48	param
+80081E00	80081EA0	8019BEEC	name
+80081E00	80081EC4	8019BEF4	personal
+80081E00	80081EE8	8019BF00	indexed
+80081E00	80081F0C	8019BF08	random
+80081E00	80081F34	8019BD48	param
+80081E00	80082020	8019BF10	%s_%d
+80081E00	80082048	8019BF18	%s_%s
+80081E00	8008207C	8019BF10	%s_%d
+800820DC	800821C8	8019BEEC	name
+800820DC	800821E0	8019BF24	teleport
+800820DC	80082224	8019BF10	%s_%d
+800820DC	8008225C	8019BF18	%s_%s
+800820DC	80082290	8019BF10	%s_%d
+800820DC	800822D0	8019BF24	teleport
+800820DC	8008231C	8019BEF4	personal
+800820DC	8008233C	8019BF00	indexed
+800820DC	8008235C	8019BF08	random
+800820DC	8008237C	8019BD48	param
+800820DC	80082438	8019BF30	waittime
+800820DC	80082458	8019BD48	param
+800820DC	80082508	8019BE18	mintime
+800820DC	80082528	8019BD48	param
+800820DC	800825C8	8019BE20	maxtime
+800820DC	800825E8	8019BD48	param
+800820DC	80082688	8019BF3C	on_ground
+800820DC	800826AC	8019BF48	xz_rangecheck
+800820DC	800826DC	8019BD48	param
+8008296C	80082A28	8019BD48	param
+80082C18	80082C88	8019BF6C	from=All
+80082C18	80082CB0	8019BF78	from=
+80082C18	80082D2C	8019BD48	param
+80082E18	80082E88	8019BF88	from
+80082E18	80082EC0	8019BF94	bothways
+80082E18	80082EDC	8019BFA0	FALSE
+80083190	80083200	8019BF88	from
+80083190	80083248	8019BFA8	length
+80083190	80083270	8019BD48	param
+800833DC	80083448	8019BFBC	priority
+800833DC	8008346C	8019BD48	param
+800833DC	80083554	8019BD48	param
+800833DC	80083618	8019BFCC	state
+800833DC	8008363C	8019BFD4	time
+800833DC	80083660	8019BD48	param
+80083754	8008382C	8019BD24	default
+80083958	80083984	8019BD48	param
+80084D40	80084DA0	8019BD48	param
+80084EA8	80084EEC	8019BEA0	false
+80084F2C	80084F70	8019BEA0	false
+80084FB0	80085000	8019BEA0	false
+80085044	80085094	8019BEA0	false
+800850D8	80085128	8019BEA0	false
+8008516C	800851BC	8019BEA0	false
+80085200	80085250	8019BEA0	false
+80085294	800852E4	8019BEA0	false
+80085328	80085378	8019BEA0	false
+800853BC	80085400	8019BEA0	false
+80085440	80085490	8019BEA0	false
+800854D4	8008553C	8019BD24	default
+800854D4	80085568	8019BD48	param
+800856F8	8008574C	8019BF88	from
+800856F8	80085784	8019BFB4	open
+8008584C	8008588C	8019BFCC	state
+800858D8	80085934	8019BFE0	character
+800858D8	80085974	8019BFA0	FALSE
+800859BC	80085A0C	8019BEA0	false
+80085A50	80085AD0	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085AE4	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085AFC	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085B10	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80085B70	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085B84	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085B9C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085BB0	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80085C14	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085C28	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085C3C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085C50	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80085D08	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085D1C	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085D30	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085D44	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80085E70	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085E84	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085E98	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085EAC	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80085F30	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085F40	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80085F54	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80085F64	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	800860D4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800860E4	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	800860F8	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086108	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	800861E4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800861F8	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	8008620C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086220	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086290	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800862A0	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	800862B4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800862C4	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086358	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	8008636C	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80086380	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086394	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086418	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086428	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	8008643C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	8008644C	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	800864D4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800864E4	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	800864F8	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086508	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086560	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086570	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80086584	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086594	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	800865F0	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086600	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	80086614	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086624	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086698	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800866A8	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	800866BC	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	800866CC	8019C748	AISysBufferAlloc: No buffer!!!!!
+80085A50	80086748	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	80086758	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80085A50	8008676C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80085A50	8008677C	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086A5C	8019C788	levels\\%s\\%s\\%s.ai2
+80086A04	80086AAC	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086AC0	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	80086AD8	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086AEC	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086B5C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086B70	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	80086B88	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086B9C	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086C70	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086C84	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	80086C9C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086CB0	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086DC4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086DD8	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	80086DF0	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086E04	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086F30	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086F44	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	80086F5C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	80086F70	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80086FE0	8019C79C	default
+80086A04	800873AC	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	800873C0	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+80086A04	800873D8	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80086A04	800873EC	8019C748	AISysBufferAlloc: No buffer!!!!!
+80086A04	80087574	8019C7A4	levels\\%s\\%s
+8008794C	80087B64	8019C7D0	Initialise
+80088CD8	80088FBC	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+80088CD8	80088FD0	8019C828	Should never reach here
+8008A370	8008A510	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008A370	8008A528	8019C854	AIPathNodeDistanceToPathNode: Problem with special route <%s>. Check nodes %d and %d
+8008EE48	8008EEA4	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008EE48	8008EEB8	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+8008EE48	8008EED0	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008EE48	8008EEE4	8019C748	AISysBufferAlloc: No buffer!!!!!
+8008EE48	8008EF54	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008EE48	8008EF68	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+8008EE48	8008EF80	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008EE48	8008EF94	8019C748	AISysBufferAlloc: No buffer!!!!!
+8008F0C8	8008F11C	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008F0C8	8008F130	8019C70C	AISysBufferAlloc: Level buffer not big enough!!!!!!!!!!!!
+8008F0C8	8008F148	8019C6DC	../gameapi.legogc/ai/aisys/ngc_obj/../aisys.c
+8008F0C8	8008F15C	8019C748	AISysBufferAlloc: No buffer!!!!!
+80091FC0	80092000	8019DE8C	../gameapi.legogc/characters/apiobject/ngc_obj/../apiobject.c
+80091FC0	80092014	8019DECC	APICharacterSysInit: already been initialised.
+80092230	800923F4	8019DEFC	chars\\
+80092230	8009244C	8019DE8C	../gameapi.legogc/characters/apiobject/ngc_obj/../apiobject.c
+80092230	80092468	8019DF08	Model already loaded
+80092230	8009249C	8019DE8C	../gameapi.legogc/characters/apiobject/ngc_obj/../apiobject.c
+80092230	800924B0	8019DF20	Load new model
+80092230	80092584	8019DF30	.fpk
+80092230	80092594	8019DF38	.ghg
+80092230	80092690	8019DF40	.an3
+80092230	800926C0	8019DF48	.ani
+80092230	80092784	8019DF40	.an3
+80092230	800927B8	8019DF48	.ani
+80092230	80092910	8019DF40	.an3
+80092230	80092A04	8019DF50	.ca3
+80092230	80092B30	8019DF58	.can
+80092230	80092C7C	8019DF60	.cbs
+80095BA0	80095BE0	8019E0A0	../gameapi.legogc/camera/socksys/ngc_obj/../socksys.c
+80095BA0	80095BF4	8019E0D8	Not enough memory to create SOCK system. Eejit.
+80095BA0	80095C6C	8019E108	%.2i
+80095BA0	80095CAC	8019E110	%s%.2i
+80095BA0	80095CF4	8019E110	%s%.2i
+80095BA0	80095D30	8019E110	%s%.2i
+80095BA0	80095D6C	8019E110	%s%.2i
+80095BA0	80095DC0	8019E110	%s%.2i
+80095BA0	80095E08	8019E110	%s%.2i
+80095BA0	80095E48	8019E110	%s%.2i
+80095BA0	80095E88	8019E110	%s%.2i
+80095BA0	80095EC8	8019E110	%s%.2i
+80095BA0	80095F08	8019E110	%s%.2i
+80095BA0	80095F48	8019E110	%s%.2i
+80096824	800968DC	8019E0A0	../gameapi.legogc/camera/socksys/ngc_obj/../socksys.c
+80096824	800968F0	8019E12C	Buffer too small to generate SOCK information.
+80098D48	80098D90	8019E1A0	sock_start=
+80098D48	80098DA4	8019E1AC	sock_end
+80098D48	80098F54	8019E1B8	circuit
+80098D48	80098F74	8019E1C0	current_speed=
+80098D48	80099044	8019E1D0	mid_range_inner=
+80098D48	80099128	8019E1E4	mid_range_outer=
+80098D48	80099220	8019E1F8	mid_force_yscale=
+80098D48	80099300	8019E20C	mid_force=y
+80098D48	80099324	8019E218	mid_force=xz
+80098D48	80099348	8019E228	mid_force=xyz
+80098D48	80099370	8019E238	mid_force_down
+80098D48	80099394	8019E248	cam_scale_lateral
+80098D48	800993B8	8019E25C	cam_look_ratio=
+80098D48	800994C8	8019E26C	cam_look_ratio_y=
+80098D48	800995C8	8019E280	campos_seek=
+80098D48	8009969C	8019E290	camang_seek=
+80098D48	80099770	8019E2A0	cam_segments_ahead=
+80098D48	8009983C	8019E2B4	cam_lateral_ratio=
+80098D48	80099914	8019E2C8	cam_vertical_ratio=
+80098D48	800999E4	8019E2DC	cam_x_offset=
+80098D48	80099AB4	8019E2EC	cam_y_offset=
+80098D48	80099B84	8019E2FC	cam_z_offset=
+80098D48	80099C54	8019E30C	cam_rail_offset=
+80098D48	80099D24	8019E320	cam_arena_offset=
+80098D48	80099DF4	8019E334	offset_blend_ratio=
+80098D48	80099EF4	8019E348	offset_blend_x_ratio=
+80098D48	80099FD4	8019E360	offset_blend_y_ratio=
+80098D48	8009A0B4	8019E378	offset_blend_z_ratio=
+80098D48	8009A194	8019E390	cam_dist_to_target=
+80098D48	8009A264	8019E3A4	cam_dist_ratio=
+80098D48	8009A334	8019E3B4	ignore_socks=
+80098D48	8009A490	8019E3C4	y_limits
+80098D48	8009A4B4	8019E3D0	name="
+80098D48	8009A56C	8019E3D8	move_angle=
+80098D48	8009A674	8019E3E4	cam_behind_setting=
+80098D48	8009A760	8019E3F8	cam_blend_time=
+80098D48	8009A830	8019E408	cam_1player_zoom=
+80098D48	8009A910	8019E41C	cam_pullback_ratio=
+80098D48	8009A9E0	8019E430	player_drift
+80098D48	8009AA04	8019E440	cam_height_above_terrain=
+80098D48	8009AAE4	8019E45C	cam_shake=
+80098D48	8009ABB4	8019E468	burnout_threshold=
+80098D48	8009AC88	8019E47C	burnout_intensity=
+80098D48	8009AD5C	8019E490	burnout_flare=
+80098D48	8009AE44	8019E4A0	obj="
+8009CD4C	8009CD68	8019E608	[TAG]
+8009CD4C	8009CD80	8019E610	[TRIANGLE]
+8009CD4C	8009CDC0	8019E628	[ACTION]
+8009CD4C	8009CDD8	8019E634	[SQUARE]
+8009CD4C	8009CE18	8019E64C	[SPECIAL]
+8009CD4C	8009CE30	8019E658	[CIRCLE]
+8009CD4C	8009CE70	8019E670	[JUMP]
+8009CD4C	8009CE88	8019E678	[CROSS]
+8009CD4C	8009CEC8	8019E68C	[TOGGLELEFT]
+8009CD4C	8009CEF0	8019E6A0	[TOGGLERIGHT]
+8009D57C	8009D594	8019E714	chars\\charstxt.fpk
+8009D5D0	8009D720	8019E7D8	icons
+8009D5D0	8009D7D4	8019E7E0	crawl
+8009EC80	8009ED00	8019EABC	MenuSelect
+8009F224	8009F878	8019EAF0	SwChar
+8009F224	8009FA50	8019EACC	MenuBack
+800A0844	800A091C	8019EB34	Audio\\Audio.cfg
+800A0844	800A0BD8	8019E9B8	ngc_obj/../main.c
+800A0844	800A0BEC	8019EB44	NewLevel
+800A0844	800A0F10	8019E9B8	ngc_obj/../main.c
+800A0844	800A0F24	8019EB50	NewMode
+800A0844	800A10F8	8019EB58	WipeScreen
+800A0844	800A1360	8019EB64	frmtmr
+800A1C18	800A1C58	8019EACC	MenuBack
+800A1DF4	800A1E24	8019EAAC	%s.obj
+800A1E64	800A1E8C	8019EAB4	%s.anm
+800A1FF0	800A2058	8019E9B8	ngc_obj/../main.c
+800A1FF0	800A2068	8019E9CC	Unable to load animated texture script "%s"
+800A53DC	800A54D8	8019FBC8	InActive
+800A53DC	800A5514	8019FBC8	InActive
+800A55D4	800A57AC	8019FA30	ngc_obj/../creature.c
+800A55D4	800A57C0	8019FBE0	AddCreature: unable to allocator gamepad
+800A5DBC	800A6144	8019FC44	ToggleChar
+800AB7A0	800AB7C0	8019FA30	ngc_obj/../creature.c
+800AB7A0	800AB7D8	8019FA64	PERMANENT
+800AB7A0	800AB7E4	8019FA70	TEMPORARY
+800AB7A0	800AB7F0	8019FA48	GameLoadCharacterModels(%s)
+800AC248	800AC288	8019FD44	chars\\%s\\%s.gsc
+800B02F0	800B0370	801A00BC	%s %i
+800B05CC	800B06F8	801A00EC	MenuSelect
+800B05CC	800B0720	801A00EC	MenuSelect
+800B05CC	800B075C	801A00EC	MenuSelect
+800B05CC	800B079C	801A00EC	MenuSelect
+800B05CC	800B07A8	801A00F8	MenuBack
+800B05CC	800B0804	801A00F8	MenuBack
+800B08D8	800B09BC	801A0114	%s: %i/%i
+800B0B64	800B0BB0	801A00EC	MenuSelect
+800B0B64	800B0C30	801A0128	MenuNoEntry
+800B0B64	800B0C50	801A00F8	MenuBack
+800B0C70	800B0D28	801A0134	%s: %s
+800B0DB8	800B10CC	801A00EC	MenuSelect
+800B0DB8	800B1114	801A0150	StatusAward
+800B1318	800B147C	801A00EC	MenuSelect
+800B1318	800B1498	801A00F8	MenuBack
+800B178C	800B17D0	801A0194	Go To Scene
+800B178C	800B17FC	801A01A0	Go To Level
+800B178C	800B1810	801A01AC	Go To Door
+800B178C	800B1824	801A01B8	Restart
+800B178C	800B1838	801A01C0	Open All Doors
+800B178C	800B1854	801A01E4	FreePlay
+800B178C	800B1860	801A01F0	Story
+800B178C	800B1870	801A01D0	%s%s
+800B178C	800B1874	801A01D8	Game Mode: 
+800B178C	800B18C4	801A01D0	%s%s
+800B178C	800B18C8	801A01F8	Panel: 
+800B178C	800B1914	801A01D0	%s%s
+800B178C	800B1918	801A0208	Lift Player: 
+800B178C	800B1964	801A01D0	%s%s
+800B178C	800B1968	801A0218	FPS Display: 
+800B178C	800B1994	801A0228	Difficulty
+800B178C	800B19CC	801A01D0	%s%s
+800B178C	800B19D0	801A0234	Level Streaming: 
+800B178C	800B1A1C	801A01D0	%s%s
+800B178C	800B1A20	801A0248	Streaming display: 
+800B178C	800B1A4C	801A025C	Open All Levels
+800B178C	800B1A60	801A026C	Collect All Mini-Kits
+800B178C	800B1A74	801A0284	Collect All Super-Kit Pieces
+800B178C	800B1A88	801A02A4	Collect Story Characters
+800B178C	800B1A9C	801A02C0	Collect All Characters
+800B178C	800B1AB0	801A02D8	Unlock All Cheats
+800B178C	800B1B58	801A02EC	Buy All Shop Characters
+800B1CA4	800B1E58	801A0320	%s: %i: %s
+800B203C	800B23C4	801A0344	MenuMove
+800B2414	800B2438	801A00EC	MenuSelect
+800B2588	800B26A0	801A0354	LEGO Options
+800B299C	800B2A24	801A03A4	menuBack
+800B2BB4	800B2C70	801A0150	StatusAward
+800B30A0	800B30F4	801A00EC	MenuSelect
+800B30A0	800B3114	801A00F8	MenuBack
+800B326C	800B3328	801A00EC	MenuSelect
+800B326C	800B3358	801A00EC	MenuSelect
+800B3434	800B3460	801A037C	%s%d
+800B3434	800B3464	801A0384	Difficulty: 
+800B3774	800B388C	801A04A4	%i:%.2i:%.2i.%.2i
+800B3774	800B38B0	801A04B8	%i:%.2i:%.2i
+800B3774	800B38E4	801A04C8	%i:%.2i.%.2i
+800B3774	800B3908	801A04D8	%i:%.2i
+800B3774	800B3930	801A04E0	%i.%.2i
+800B44EC	800B46B0	801E15E8	Coin (Silver)
+800B4DF0	800B4E68	801A1680	Freeplay
+800B4DF0	800B4E88	801A1680	Freeplay
+800B4DF0	800B4F1C	801A168C	Droid
+800B4DF0	800B4F3C	801A1694	Jedi
+800B4DF0	800B4F54	801A169C	NonJedi
+800B4DF0	800B4F8C	801A16A4	party
+800B4DF0	800B4FAC	801A16A4	party
+800B4DF0	800B4FFC	801A16AC	InActive
+800B4DF0	800B5194	801A16B8	collapsing_mush
+800B4DF0	800B51B4	801A16C8	avalanche
+800B4DF0	800B51C8	801A16C8	avalanche
+800B4DF0	800B5210	801A16C8	avalanche
+800B4DF0	800B5228	801A16D4	lift_up
+800B4DF0	800B54D0	801A16DC	power_a1
+800B4DF0	800B54EC	801A16E8	power_b1
+800B4DF0	800B55E0	801A16F4	platter1
+800B4DF0	800B5614	801A1700	platter2
+800B4DF0	800B5648	801A170C	platter3
+800B4DF0	800B567C	801A1718	platter4
+800B4DF0	800B56B0	801A1724	platter5
+800B4DF0	800B56E4	801A1730	platter6
+800B4DF0	800B5718	801A173C	platter7
+800B4DF0	800B574C	801A1748	platter8
+800B4DF0	800B5790	801A1754	goblet8
+800B4DF0	800B57BC	801A175C	shutter3
+800B5F34	800B5F50	801A17AC	BlastHit
+800B6078	800B638C	801A17BC	SabDefBlas
+800B6078	800B6740	801A17AC	BlastHit
+800B6078	800B68E4	801A17C8	BlastRic
+800B6078	800B6950	801A17AC	BlastHit
+800B6078	800B69B0	801A17D4	Pod_TuskHit
+800B6BBC	800B6CEC	801A17AC	BlastHit
+800B6D94	800B6F14	801A181C	FighterLaser
+800B6D94	800B6F2C	801A182C	PodX_TuskenBlast
+800B6D94	800B6F44	801A1840	BDBlast
+800B6D94	800B6F58	801A1848	DDBlast
+800B6D94	800B6F6C	801A1850	AmiBlast
+800B6D94	800B6F84	801A185C	GSBlast
+800B6D94	800B6FA0	801A1864	Blaster
+800B6D94	800B6FE4	801A1864	Blaster
+800B6D94	800B6FF4	801A1850	AmiBlast
+800B6D94	800B7004	801A186C	StTrBlast
+800B6D94	800B70A4	801A1878	SBDBlast
+800B6D94	800B70B4	801A1884	ChewyBowc
+800B6D94	800B70CC	801A1890	JgBlast
+800B6D94	800B70E8	801A1898	GC_GunshipBlasterFire
+800B6D94	800B70F8	801A18B0	Kas_Walker_Fire
+800B6D94	800B7108	801A18C0	TrainDroidBlast
+800B6D94	800B7784	801A17AC	BlastHit
+800B6D94	800B77DC	801A17AC	BlastHit
+800B7870	800B7CDC	801A17AC	BlastHit
+800B7870	800B7D30	801A17AC	BlastHit
+800B7870	800B7E60	801A17AC	BlastHit
+800BA0EC	800BA108	801A161C	stuff\\starfield.gsc
+800BA0EC	800BA140	801A1630	ball1
+800BA0EC	800BA158	801A1638	ball2
+800BA0EC	800BA170	801A1640	ball3
+800BA0EC	800BA18C	801A1648	ball4
+800BB5A8	800BB5CC	801A1AC0	title
+800BB950	800BB968	801A1AEC	handle_lod4
+800BB950	800BB980	801A1AF8	handle_lod29
+800BB950	800BB9A0	801A1B08	handle_lod11
+800BB950	800BB9B8	801A1B18	handle_lod31
+800BB950	800BB9D0	801A1B28	handle_lod17
+800BB950	800BB9E8	801A1B38	handle_lod33
+800BB950	800BBA00	801A1B48	handle_lod36
+800BB950	800BBA18	801A1B58	handle_lod35
+800BB950	800BBA30	801A1B68	handle_lod38
+800BB950	800BBA48	801A1B78	handle_lod37
+800BB950	800BBA60	801A1B88	handle_lod40
+800BB950	800BBA78	801A1B98	handle_lod39
+800BB950	800BBA90	801A1BA8	coin_door
+800BBAE4	800BBDF0	801A1BB4	NegA_CoinMDoorUp
+800BC048	800BC060	801A1BF8	target_a1
+800BC048	800BC07C	801A1C04	trunk2_exp2
+800BC048	800BC0C8	801A1C10	origin_%d
+800BC048	800BC0E8	801A1C1C	target_%d
+800BC048	800BC154	801A1C28	branch1
+800BC048	800BC180	801A1C30	treebit_1a
+800BC1A8	800BC2DC	801A1C3C	Wildlife
+800BC1A8	800BC314	801A1C48	STAP
+800BC1A8	800BC348	801A1C50	Battledroid
+800BC1A8	800BC3EC	801A1C5C	GunA_TreeFall
+800BC1A8	800BC460	801A1C6C	GunA_TreeLift
+800BC678	800BC78C	801A1D04	ResX_MarbColLp
+800BC678	800BC890	801A1D14	ResX_PoleLift_Rise
+800BC678	800BC8E8	801A1D28	ResX_PoleLift_Lower
+800BC678	800BC9F4	801A1D14	ResX_PoleLift_Rise
+800BC678	800BCA4C	801A1D28	ResX_PoleLift_Lower
+800BCA74	800BCA88	801A1D90	statue
+800BCA74	800BCAB4	801A1D98	shutter2
+800BCA74	800BCAC4	801A1DA4	window_a14
+800BCA74	800BCAF4	801A1DB0	window_a15
+800BCA74	800BCB24	801A1DBC	window_a17
+800BCA74	800BCB54	801A1DC8	window_b14
+800BCA74	800BCB84	801A1DD4	window_b15
+800BCA74	800BCBB4	801A1DE0	window_b17
+800BCA74	800BCBE4	801A1DEC	window_e14
+800BCA74	800BCC14	801A1DF8	window_e15
+800BCA74	800BCC44	801A1E04	window_e17
+800BCA74	800BCC74	801A1E10	window_f14
+800BCA74	800BCCA4	801A1E1C	window_f15
+800BCA74	800BCCD4	801A1E28	window_f17
+800BCA74	800BCD04	801A1E34	window_g14
+800BCA74	800BCD34	801A1E40	window_g15
+800BCA74	800BCD64	801A1E4C	window_g17
+800BCED8	800BCF90	801A1D04	ResX_MarbColLp
+800BD1F4	800BD2D0	801A1EC4	ResX_PortCulLp
+800BD1F4	800BD314	801A1ED4	ResX_PortCulEnd
+800BD1F4	800BD39C	801A1EC4	ResX_PortCulLp
+800BD1F4	800BD3E0	801A1ED4	ResX_PortCulEnd
+800BD1F4	800BD468	801A1EC4	ResX_PortCulLp
+800BD1F4	800BD4AC	801A1ED4	ResX_PortCulEnd
+800BD1F4	800BD548	801A1EE4	Ep1_5_OutdoorPlatform
+800BD594	800BD614	801A1EE4	Ep1_5_OutdoorPlatform
+800BD594	800BD6CC	801A1EE4	Ep1_5_OutdoorPlatform
+800BD594	800BD760	801A1EC4	ResX_PortCulLp
+800BD594	800BD7A0	801A1ED4	ResX_PortCulEnd
+800BD7BC	800BD7D4	801A1F2C	platform1
+800BD7BC	800BD804	801A1F38	platform2
+800BD7BC	800BD834	801A1F44	platform3
+800BD7BC	800BD868	801A1F50	ray2a
+800BD7BC	800BD88C	801A1F50	ray2a
+800BD7BC	800BD8A8	801A1F58	ray3a
+800BD7BC	800BD8C4	801A1F58	ray3a
+800BD8E8	800BD918	801A1F60	right_droid_rack_b
+800BD8E8	800BD954	801A1F74	left_droid_rack_b
+800BD8E8	800BD974	801A1F88	starfighter_3b
+800BD8E8	800BD994	801A1F98	starfighter_3c
+800BD8E8	800BD9B4	801A1FA8	door_left6
+800BD8E8	800BD9D8	801A1FB4	door_right6
+800BD8E8	800BD9E8	801A1FC0	starfighter_1
+800BD8E8	800BDA00	801A1FD0	MaulOnTheRun
+800BD8E8	800BDA1C	801A1FE0	Hits
+800BDA3C	800BDB1C	801A1FE8	engine_1b
+800BDA3C	800BDB34	801A1FF4	engine_2b
+800BDA3C	800BDBFC	801A2000	Ep1_7_BDroidPlatf
+800BDA3C	800BDC70	801A2000	Ep1_7_BDroidPlatf
+800BDA3C	800BDD04	801A2014	Ep1_7_SFPowerUp
+800BDA3C	800BDD48	801A2024	Ep1_7_SFHoverLp
+800BDA3C	800BDDF4	801A2034	Ep1_7_BigDoubleDoor
+800BDA3C	800BDE28	801A2048	Ep1_7_BiDoubleDoor
+800BDA3C	800BDE88	801A205C	Ep1_7_SFTakeOff
+800BDA3C	800BDF40	801A2024	Ep1_7_SFHoverLp
+800BE118	800BE130	801A20AC	Stage
+800BE118	800BE148	801A20B4	ShowHearts
+800BE118	800BE16C	801A20C0	throw_object1
+800BE118	800BE18C	801A20D0	throw_object2
+800BE118	800BE1B0	801A20E0	throw_object3
+800BE118	800BE1C0	801A20F0	form_pipe_1_c_1
+800BE118	800BE1D8	801A2100	form_pipe_2_c_1
+800BE118	800BE1F8	801A2110	form_pipe_3_c_1
+800BE118	800BE21C	801A2120	form_pipe_1_b_1
+800BE118	800BE23C	801A2130	form_pipe_2_b_1
+800BE118	800BE25C	801A2140	form_pipe_3_b_1
+800BE284	800BE438	801A2150	Ep1_7_SteamPipeBend
+800BE284	800BE4B0	801A2150	Ep1_7_SteamPipeBend
+800BE284	800BE528	801A2150	Ep1_7_SteamPipeBend
+800BE284	800BE594	801A2164	LegoForm
+800BE284	800BE5CC	801A2170	LegoClicks
+800BE284	800BE610	801A2164	LegoForm
+800BE284	800BE648	801A2170	LegoClicks
+800BE284	800BE68C	801A2164	LegoForm
+800BE284	800BE6C4	801A2170	LegoClicks
+800BE6E4	800BE7C0	801A2194	Ep1_7_FloatPlatRise
+800BE7E0	800BE814	801A21A8	pot_shot
+800BE7E0	800BE82C	801A21B4	pot_shot8
+800BE7E0	800BE84C	801A21C0	pot_shot1
+800BE7E0	800BE864	801A21CC	pot_shot9
+800BE7E0	800BE87C	801A21D8	pot_shot2
+800BE7E0	800BE894	801A21E4	pot_shot10
+800BE7E0	800BE8AC	801A21F0	pot_shot3
+800BE7E0	800BE8C4	801A21FC	pot_shot11
+800BE8E8	800BE984	801A2208	Ep1_7_RedLaserGateLp
+800BEE34	800BEE94	801A226C	dot_off_0%d
+800BEE34	800BEEB0	801A2278	dot_off_%d
+800BEE34	800BEEFC	801A2284	dot_flash_0%d
+800BEE34	800BEF18	801A2294	dot_flash_%d
+800BEE34	800BEF64	801A22A4	dot_select_0%d
+800BEE34	800BEF80	801A22B4	dot_select_%d
+800BEE34	800BEFCC	801A22C4	dot_on_0%d
+800BEE34	800BEFE8	801A22D0	dot_on_%d
+800BEE34	800BF0B4	801A22DC	DISCO
+800BEE34	800BF0E0	801A22E4	fade_window
+800BEE34	800BF0F0	801A22F0	turret01
+800BEE34	800BF108	801A22FC	turret02
+800BEE34	800BF13C	801A2308	jangofield02
+800BF160	800BF228	801A2318	NextDiscoTile
+800BF160	800BF248	801A2328	DiscoComplete
+800BF160	800BF264	801A2338	disco_off
+800BF160	800BF278	801A2344	disco_on
+800BF2CC	800BF2F8	801A2318	NextDiscoTile
+800BF2CC	800BF30C	801A2328	DiscoComplete
+800BF2CC	800BF698	801A2354	Kam_DiscoFloorPanelOn
+800BF2CC	800BF8D4	801A236C	Kam_DiscoFloorPanelDone
+800BF2CC	800BFA88	801A2318	NextDiscoTile
+800BF2CC	800BFACC	801A2318	NextDiscoTile
+800BF2CC	800BFAF8	801A2328	DiscoComplete
+800BF2CC	800BFD18	801A2384	Kam_ForceFieldOff
+800BF2CC	800BFD80	801A2398	Kam_ForceFieldLp
+800BF2CC	800BFDB4	801A23AC	Kam_SparkLp
+800BF2CC	800BFDE0	801A23AC	Kam_SparkLp
+800BFDFC	800BFE14	801A23CC	lightlever_off_01
+800BFDFC	800BFE2C	801A23E0	lightlever_off_02
+800BFDFC	800BFE4C	801A23F4	lightlever_off_03
+800BFDFC	800BFE64	801A2408	lightlever_off_04
+800BFDFC	800BFE7C	801A241C	lightlever_off_05
+800BFDFC	800BFE94	801A2430	lightlever_off_06
+800BFDFC	800BFEB4	801A2444	InPods
+800BFDFC	800BFECC	801A244C	switch_lever_01b
+800BFDFC	800BFEE4	801A2460	close_vents
+800C0164	800C0198	801A2480	landing_pad
+800C0164	800C01B0	801A248C	slave1
+800C0164	800C0200	801A2494	turret%d
+800C0164	800C0238	801A24A0	ngc_obj/../levels.c
+800C0164	800C0248	801A24B4	KaminoEReset: cannot find turret %s
+800C0164	800C025C	801A24D8	R4_door_2%d
+800C0164	800C0288	801A24A0	ngc_obj/../levels.c
+800C0164	800C0298	801A24E4	KaminoEReset: cannot find door %s
+800C0164	800C02C4	801A2508	JangoFight
+800C0164	800C02EC	801A2514	Slave1CanFire
+800C0164	800C0304	801A2524	ResetTurrets
+800C0164	800C0320	801A20B4	ShowHearts
+800C0164	800C0338	801A2534	MiniCutStarted
+800C04C4	800C0690	801A2548	Kam_Slave1EngLp
+800C04C4	800C0704	801A2558	slave1_debris
+800C04C4	800C0DE0	801A2568	Kam_Slave1BlasterFire
+800C11AC	800C11CC	801A25D4	maze_a1
+800C11AC	800C11EC	801A25DC	maze_b1
+800C11AC	800C120C	801A25E4	maze_b2
+800C11AC	800C122C	801A25EC	maze_c1
+800C11AC	800C124C	801A25F4	maze_c2
+800C11AC	800C126C	801A25FC	maze_d1
+800C11AC	800C128C	801A2604	maze_d2
+800C11AC	800C12AC	801A260C	maze_e1
+800C12D0	800C1368	801A2614	Fac_LaserGateLoop
+800C12D0	800C13E0	801A2614	Fac_LaserGateLoop
+800C1400	800C1568	801A2654	AI_ObiWan
+800C1400	800C162C	801A2660	Fac_ObiRestraintLoop
+800C169C	800C1754	801A26CC	Fac_BucketGearUD
+800C169C	800C17A0	801A26E0	Fac_BucketArriveLock
+800C169C	800C184C	801A26CC	Fac_BucketGearUD
+800C169C	800C1890	801A26E0	Fac_BucketArriveLock
+800C169C	800C18EC	801A26F8	Fac_BucketLp
+800C169C	800C1930	801A2708	Fac_BucketOpens
+800C169C	800C1970	801A26E0	Fac_BucketArriveLock
+800C169C	800C19B4	801A26CC	Fac_BucketGearUD
+800C169C	800C19F4	801A26E0	Fac_BucketArriveLock
+800C169C	800C1AC4	801A26CC	Fac_BucketGearUD
+800C169C	800C1B94	801A26CC	Fac_BucketGearUD
+800C169C	800C1C2C	801A26CC	Fac_BucketGearUD
+800C169C	800C1C90	801A26F8	Fac_BucketLp
+800C169C	800C1D24	801A26CC	Fac_BucketGearUD
+800C169C	800C1D88	801A26F8	Fac_BucketLp
+800C1F54	800C2318	801A2754	column_01
+800C1F54	800C2330	801A2760	column_02
+800C1F54	800C2350	801A276C	column_03
+800C1F54	800C2368	801A2778	column_04
+800C239C	800C2474	801A2790	pillar%d_01a
+800C239C	800C24A8	801A27A0	pillar%d_01b
+800C239C	800C24D4	801A27B0	pillar%d_01c
+800C239C	800C2500	801A27C0	pillar%d_01ba
+800C239C	800C25B0	801A27D0	Phase
+800C239C	800C25D4	801A27D8	PhaseComplete
+800C239C	800C25F0	801A27E8	ObjectivesLeft
+800C239C	800C260C	801A27F8	RestrainPadme
+800C239C	800C2628	801A2808	RestrainAnakin
+800C239C	800C2644	801A2818	RestrainObiWan
+800C28AC	800C29B4	801A2840	phase%d_%d
+800C3054	800C30F4	801A287C	FreePlay_Rescuee
+800C3054	800C37C8	801A2890	gen_bdroids
+800C3B54	800C3CA8	801A2990	GC_LaserBeam
+800C3EEC	800C3F7C	801A29B8	gunshipa_mid
+800C3FB8	800C3FD0	801A29D4	poop
+800C3FB8	800C3FF8	801A29DC	globe2
+800C3FB8	800C401C	801A29E4	globe3
+800C3FB8	800C402C	801A29EC	cube_a1blow
+800C3FB8	800C4044	801A29F8	cube_a2blow
+800C3FB8	800C405C	801A2A04	cube_b3blow
+800C3FB8	800C4078	801A2A10	cube_b1blow
+800C3FB8	800C4090	801A2A1C	cube_b2blow
+800C3FB8	800C40A0	801A2A04	cube_b3blow
+800C3FB8	800C40BC	801A2A28	cube_c1blow
+800C3FB8	800C40D4	801A2A34	cube_c2blow
+800C3FB8	800C40EC	801A2A40	cube_c3blow
+800C3FB8	800C4104	801A2A4C	cube_d1blow
+800C3FB8	800C411C	801A2A58	cube_d2blow
+800C3FB8	800C4134	801A2A64	cube_d3blow
+800C3FB8	800C414C	801A2A70	gun_a1
+800C3FB8	800C4164	801A2A78	gun_a2
+800C3FB8	800C417C	801A2A80	gun_b1
+800C3FB8	800C4194	801A2A88	gun_b2
+800C3FB8	800C41AC	801A2A90	gun_c1
+800C3FB8	800C41C4	801A2A98	gun_c2
+800C3FB8	800C41DC	801A2AA0	gun_d1
+800C3FB8	800C41F4	801A2AA8	gun_d2
+800C4758	800C4784	801A2B20	FreePalpatine
+800C4758	800C47C8	801A2B30	Palpatine
+800C4758	800C47EC	801A2AE4	DookuFight
+800C48A4	800C491C	801A2B40	lift
+800C48A4	800C4954	801A1EBC	r2_lift
+800C4978	800C4990	801A2B48	LiftChase
+800C4A8C	800C4C24	801A2B58	Cru_HugeWallMoveLp
+800C4DAC	800C4E88	801A1BB4	NegA_CoinMDoorUp
+800C5498	800C54B0	801A2C14	pod_a1
+800C5498	800C54DC	801A2C1C	bit1
+800C5498	800C5514	801A2C24	ball%i
+800C5498	800C5594	801A2C2C	ball_stop
+800C5498	800C55C0	801A2C38	pod_cut1
+800C5498	800C55E0	801A2C44	pod_cut2
+800C5498	800C5600	801A2C50	pod_cut3
+800C5498	800C5620	801A2C5C	pod_cut4
+800C5640	800C580C	801A2C6C	Kas_BoulderLoop
+800C582C	800C58D4	801A2C80	Kas_BoulderExplo
+800C5D68	800C5DEC	801A2CB4	boulder_range=
+800C5D68	800C5E14	801A2CC4	attack_time=
+800C62A0	800C62BC	801A2D68	Block1_a
+800C62A0	800C62C4	801A2D74	Block1_b
+800C62A0	800C6300	801A2D80	roof_colapse1
+800C62A0	800C6340	801A2D90	prop_2
+800C62A0	800C635C	801A2D98	prop_4
+800C62A0	800C6378	801A2DA0	prop_6
+800C62A0	800C6390	801A2DA8	prop_8
+800C62A0	800C63B8	801A2D48	InControlRoom
+800C62A0	800C63D8	801A2DB0	wobble
+800C6430	800C65A4	801A2DBC	roof_colapse2
+800C6430	800C65BC	801A2DCC	roof_colapse3
+800C67B8	800C6874	801A2E70	FinalFight
+800C67B8	800C688C	801A2D3C	Bigjump_0
+800C6900	800C6ABC	801A2E7C	door_fight
+800C6AEC	800C6D04	801A2EF4	LEGO_pop
+800C6FB8	800C7044	801A2F3C	%s_%d
+800C6FB8	800C70A8	801A2F44	Area
+800C6FB8	800C70C8	801A2F4C	ServingCustomer
+800C6FB8	800C70F4	801A2F5C	CounterA_%d
+800C6FB8	800C7114	801A2F68	CounterB_%d
+800C71AC	800C720C	801A2F78	Table_
+800C72D4	800C7340	801A2F80	CounterA_
+800C749C	800C7514	801A2F4C	ServingCustomer
+800C749C	800C7524	801A2F8C	MainRoom_BeingServed
+800C749C	800C7534	801A2F4C	ServingCustomer
+800C757C	800C7794	801A2FA8	party
+800C757C	800C7810	801A2FB0	Dexter_Origin
+800C757C	800C7834	801A2FC0	dexter
+800C757C	800C7890	801A2FC8	waitress
+800C78EC	800C7B14	801A2F4C	ServingCustomer
+800C78EC	800C7C74	801A2FA8	party
+800C78EC	800C7D3C	801A2FD8	Table%d_%d
+800C78EC	800C7D54	801A2FE4	Table_%d
+800C7DB4	800C7E34	801A3000	_off
+800C7DB4	800C7F14	801A3018	lock_2_off
+800C7DB4	800C7F34	801A3024	lock_2_on
+800C7DB4	800C7F54	801A3030	lock_3_off
+800C7DB4	800C7F74	801A303C	lock_3_on
+800C7DB4	800C7FB4	801A3048	fade_window1
+800C7DB4	800C7FD4	801A3058	fade_window2
+800C7DB4	800C7FF4	801A3068	fade_window3
+800C88E0	800C8BD0	801A3094	(%s)
+800C88E0	800C8C38	801A309C	%i/%i
+800C8E38	800C8FA0	801A454C	door_open_e2_e3
+800C9AF4	800C9C14	801A4C34	door_to_e1
+800C9AF4	800C9C3C	801A4C40	door_to_e2
+800C9AF4	800C9C64	801A4C4C	door_to_e3
+800C9AF4	800C9CC8	801A4C58	door_control
+800CA018	800CA090	801A4C74	stuff\\particle.pnt
+800CA018	800CA10C	801A4C88	stuff\\general.ptl
+800CA018	800CA140	801A4C9C	stuff\\char.ptl
+800CA018	800CA1B4	801A4CAC	stuff\\streak.pnt
+800CA018	800CA228	801A4CC0	stuff\\gradient
+800CA018	800CA2DC	801A4CD0	stuff\\things.gsc
+800CA018	800CA328	801A4CE4	stuff\\general.par
+800CA018	800CA364	801A4CF8	scripts
+800CA4AC	800CA62C	801A4D18	crawl
+800CA4AC	800CA74C	801A4D20	icons
+800CAC5C	800CAE38	801A4D44	levels\\
+800CAC5C	800CAE98	801A4D50	.pad
+800CAEC0	800CAF2C	801A4D58	levels\\titles\\
+800CAEC0	800CAF70	801A30E0	titles
+800CAEC0	800CAF84	801A4D68	titles_french
+800CAEC0	800CAF98	801A4D78	titles_german
+800CAEC0	800CAFAC	801A4D88	titles_italian
+800CAEC0	800CAFC0	801A4D98	titles_spanish
+800CAEC0	800CAFD4	801A4DA8	titles_dutch
+800CAEC0	800CAFFC	801A4DB8	levels\\status\\
+800CAEC0	800CB044	801A30D0	status
+800CAEC0	800CB058	801A4DC8	status_french
+800CAEC0	800CB06C	801A4DD8	status_german
+800CAEC0	800CB080	801A4DE8	status_italian
+800CAEC0	800CB094	801A4DF8	status_spanish
+800CAEC0	800CB0A8	801A4E08	status_dutch
+800CAEC0	800CB0BC	801A4E18	status_danish
+800CAEC0	800CB0DC	801A4E28	.gsc
+800CAEC0	800CB198	801A4D20	icons
+800CAEC0	800CB29C	801A4E38	republicgunship
+800CAEC0	800CB2D4	801A4E48	gunganbongo
+800CAEC0	800CB314	801A4E54	royalnaboostarship
+800CAEC0	800CB360	801A4E68	stuff\\vehicle_things.gsc
+800CAEC0	800CB578	801A4E88	levels\\%s\\%s
+800CAEC0	800CB580	801A4E98	ai_freeplay
+800CAEC0	800CB5A0	801A4E98	ai_freeplay
+800CCB4C	800CCB70	801A1BD0	force_field_move_a
+800CCB4C	800CCB80	801A1BE4	FField
+800CCC24	800CCC48	801A1BEC	pad_gate1c
+800CCC24	800CCC58	801A1BE4	FField
+800CCC98	800CCCB0	801A1C90	column1
+800CCC98	800CCCC4	801A1C98	column2
+800CCC98	800CCCE0	801A1CA0	column3
+800CCC98	800CCCF4	801A1CA8	column4
+800CCD14	800CCD28	801A1CB0	JarJarHint
+800CCD4C	800CCD64	801A1CBC	statue_a
+800CCD4C	800CCD7C	801A1CC8	statue_b
+800CCD4C	800CCD9C	801A1CD4	statue_c
+800CD04C	800CD06C	801A1CE0	ring_plat3c
+800CD04C	800CD08C	801A1CEC	gate_lift1a
+800CD04C	800CD0AC	801A1CF8	gate_lift2a
+800CD0DC	800CD0F4	801A1D64	left_nipple
+800CD0DC	800CD108	801A1D70	middle_nipple
+800CD0DC	800CD124	801A1D80	right_nipple
+800CD234	800CD248	801A1E5C	TotalGuards
+800CD234	800CD260	801A1E68	GuardsToRescue
+800CD280	800CD294	801A1E78	r2_door_01
+800CD2B4	800CD2D4	801A1EA4	gate
+800CD2B4	800CD2F4	801A1EAC	gate1
+800CD2B4	800CD314	801A1EB4	gate2
+800CD2B4	800CD334	801A1EBC	r2_lift
+800CD364	800CD384	801A1F00	lift_r2_lift1
+800CD364	800CD3A4	801A1F10	lift_r2_lift2
+800CD364	800CD3C4	801A1F20	shutter
+800CD794	800CD7AC	801A2184	path_1a
+800CD794	800CD7D0	801A218C	path_1b
+800CD898	800CD8AC	801A2220	brush4
+800CD928	800CD93C	801A2470	endblock_b08
+800CDB04	800CDBD8	801A25B8	ConveyorStopped
+800CDB04	800CDC1C	801A25C8	FacB_BeltLp
+800CDC84	800CDC9C	801A2628	prison1
+800CDC84	800CDCB4	801A2630	prison2
+800CDC84	800CDCD4	801A2638	prison3
+800CDC84	800CDCEC	801A2640	prison4
+800CDDC4	800CDDE4	801A269C	pot_a
+800CDDC4	800CDE04	801A26A4	pot_b
+800CDDC4	800CDE24	801A26AC	pot_a1
+800CDDC4	800CDE44	801A26B4	pot_a2
+800CDDC4	800CDE64	801A26BC	pot_a3
+800CDDC4	800CDE84	801A26C4	pot_a4
+800CE1EC	800CE228	801A2AE4	DookuFight
+800CE1EC	800CE244	801A20B4	ShowHearts
+800CE1EC	800CE260	801A2AF0	dooku_force
+800CE2F8	800CE324	801A2B00	starfighter1
+800CE2F8	800CE348	801A2B10	starfighter2
+800CE490	800CE4A8	801A2B7C	handle1
+800CE490	800CE4C0	801A2B84	handle2
+800CE7F4	800CE808	801A1BA8	coin_door
+800CE834	800CE858	801A2B98	rocks_02
+800CE8C0	800CE8DC	801A20B4	ShowHearts
+800CE948	800CE95C	801A2BA8	mach_form_a1
+800CE980	800CE994	801A2BB8	TotalWookies
+800CE980	800CE9AC	801A2BC8	WookiesToRescue
+800CE9DC	800CEA08	801A2BEC	mine_0%d
+800CE9DC	800CEA7C	801A2BF8	carrot_poop
+800CEA9C	800CEAB0	801A2C08	raft1
+800CEC90	800CECA8	801A2CE0	force_end
+800CEC90	800CECC0	801A2CEC	dark_pullout
+800CEC90	800CECE0	801A2CFC	dark_pullout1
+800CEC90	800CECF8	801A2D0C	dark_pullout2
+800CEC90	800CED10	801A2D1C	dark_pullout3
+800CEDC8	800CEDDC	801A2D30	big_ball_a4
+800CEE40	800CEE74	801A2D3C	Bigjump_0
+800CEE40	800CEE94	801A2D48	InControlRoom
+800CEE40	800CEEAC	801A2D58	bolt_1
+800CEE40	800CEEC4	801A2D60	bolt_2
+800CEFAC	800CEFC8	801A2DE8	VaderBComplete
+800CF0B4	800CF0D4	801A2E90	BonusLevelComplete
+800CF1BC	800CF1DC	801A307C	jukebox1
+800D197C	800D2734	801A50A8	SwChar
+800D407C	800D4160	801A5154	TakenHit
+800D407C	800D41A8	801A5160	Grv_GuardImpact
+800D407C	800D41C0	801A5170	SaberSmack01
+800D407C	800D4504	801A5180	FinalFight
+800D407C	800D4568	801A518C	rock%d
+800D407C	800D4740	801A5194	Drd_UhOh
+800D407C	800D478C	801A51A0	PodX_Collide
+800D407C	800D47B0	801A51B0	Ami_Hurt
+800D407C	800D47CC	801A51BC	Obi_Hurt
+800D407C	800D47E8	801A51C8	R2Panic
+800D4810	800D48C8	801A5160	Grv_GuardImpact
+800D4810	800D48E0	801A5170	SaberSmack01
+800D4810	800D4954	801A51F4	DDekaFlicker
+800D4810	800D49A0	801A5204	DDekaHit
+800D5488	800D54B0	801A5028	CRATE_POP
+800D5488	800D54DC	801A5034	CRATE_PART
+800D5488	800D550C	801A5040	NegC_Crate
+800D59F0	800D5CA0	801A52F0	Counter
+800D59F0	800D5D00	801A52F8	MK-Panel
+800D8038	800D80F8	801A5430	Aborting ''%s''
+800D8038	800D8130	801A5440	Loading ''%s''
+800D8038	800D853C	801A5450	fps: %d
+800DA478	800DA578	801A55CC	MenuSelect
+800DA478	800DA608	801A55D8	MenuMove
+800DA478	800DAB6C	801A55E4	PickupCoin
+800DA478	800DABBC	801A55F0	MenuNoEntry
+800DA478	800DABD0	801A55FC	Shop_BuyCheat
+800DA478	800DACF4	801A560C	Kam_DiscoFFieldOff
+800DA478	800DAE5C	801A562C	MK-Panel
+800DA478	800DAF14	801A560C	Kam_DiscoFFieldOff
+800DA478	800DB058	801A5638	Explode1
+800DA478	800DB080	801A55FC	Shop_BuyCheat
+800DA478	800DB308	801A5644	Status_GoldBarDec
+800DA478	800DB368	801A560C	Kam_DiscoFFieldOff
+800DA478	800DB37C	801A5658	Kam_TurretOn
+800DA478	800DB428	801A5620	Jp_Ana_Jump
+800DA478	800DB52C	801A562C	MK-Panel
+800DA478	800DB61C	801A55F0	MenuNoEntry
+800DA478	800DB760	801A5668	LegoClicks
+800DA478	800DB8E8	801A5674	StatusAward
+800DA478	800DB9D8	801A5680	VaderBreathe5sF
+800DA478	800DBB04	801A55D8	MenuMove
+800DA478	800DBB30	801A55D8	MenuMove
+800DA478	800DBBB0	801A55CC	MenuSelect
+800DCB80	800DCCA0	801E1650	Coin (Blue)
+800DD1C8	800DDE94	801A5788	%i / %i
+800DD1C8	800DDF10	801A5790	%i%%
+800DD1C8	800DE024	801A5798	100%
+800DD1C8	800DE05C	801A5798	100%
+800DD1C8	800DE294	801A5790	%i%%
+800DD1C8	800DE668	801A57A0	PodX_PurpCrysHit
+800DD1C8	800DE708	801A57B4	Ep1_5_WallLightOn
+800DD1C8	800DEDD8	801A57CC	%i/%i
+800DD1C8	800DEEF0	801A57CC	%i/%i
+800DF360	800DF4B4	801A5884	MenuSelect
+800DF360	800DF510	801A5890	MenuBack
+800DF360	800DF558	801A589C	MenuMove
+800DF360	800DF5C4	801A589C	MenuMove
+800DFC04	800DFF3C	801A5884	MenuSelect
+800DFC04	800DFF4C	801A58E8	MenuNoEntry
+800DFC04	800DFF78	801A5884	MenuSelect
+800DFC04	800DFFE8	801A5890	MenuBack
+800DFC04	800E001C	801A5890	MenuBack
+800DFC04	800E02BC	801A589C	MenuMove
+800DFC04	800E034C	801A5890	MenuBack
+800E12F8	800E1374	801A5974	mini_runner
+800E12F8	800E142C	801E17A0	NegX
+800E12F8	800E1444	801A5980	%s_%s_%.2i
+800E2220	800E2260	801A59C8	%i/%i
+800E2398	800E2520	801A59EC	%s %i
+800E25A0	800E2684	801A5A04	(%s)
+800E2894	800E2910	801A5890	MenuBack
+800E2944	800E29A0	801A5AB0	stuff\\english.txt
+800E2944	800E29B4	801A5AC4	stuff\\french.txt
+800E2944	800E29C8	801A5AD8	stuff\\german.txt
+800E2944	800E29DC	801A5AEC	stuff\\italian.txt
+800E2944	800E29F0	801A5B00	stuff\\spanish.txt
+800E2944	800E2A04	801A5B14	stuff\\danish.txt
+800E2944	800E2A18	801A5B28	stuff\\dutch.txt
+800E2944	800E2A2C	801A5B38	stuff\\japanese.txt
+800E2BA4	800E2CA8	801A5D2C	%s %i
+800E356C	800E35D8	801A5DE0	Jp_OQ_Jump
+800E356C	800E35EC	801A5DEC	Jp_OQ_DJump
+800E356C	800E360C	801A5DF8	GrievJumpSlam
+800E356C	800E3620	801A5E08	JumpLunge
+800E356C	800E3640	801A5E14	GrievX2Slam
+800E356C	800E3654	801A5E20	JumpSlam
+800E356C	800E3674	801A5E2C	GrievRollBack
+800E356C	800E3688	801A5E3C	Jp_OQ_BackF
+800E356C	800E369C	801A5E48	Jp_Ami_Jump
+800E36B4	800E3744	801A5EB0	FS_WaterWade
+800E36B4	800E3764	801A5EC0	FS_PWalkM
+800E36B4	800E3780	801A5ECC	Kas_Walker_FS
+800E36B4	800E37A4	801A5EDC	FS_CreaRun
+800E36B4	800E37D4	801A5EE8	FS_DWalkM
+800E36B4	800E37E0	801A5EF4	FS_DWalkS
+800E36B4	800E37FC	801A5F00	FS_JWalkM
+800E36B4	800E3808	801A5F0C	FS_JWalkS
+800E3824	800E3868	801A5F1C	PodX_Crash
+800E3824	800E388C	801A5F28	GC_GunshipDeath
+800E3824	800E38A8	801A5F38	Ami_Death
+800E3824	800E38C4	801A5F44	Obi_Death
+800E3824	800E38E0	801A5F50	C3_Death
+800E3824	800E38FC	801A5F5C	DroidDie01
+800E3824	800E3910	801A5F68	FallApart01
+800E3A74	800E3B14	801A5F74	Drd_RRoger
+800E3A74	800E3B34	801A5F80	Drd_UhOh
+800E3A74	800E3B40	801A5F8C	SBD_ArmOut
+800E3A74	800E3B60	801A5F98	SBD_ArmUp
+800E3A74	800E3B80	801A5FA4	SBDBlast
+800E3A74	800E3B8C	801A5FB0	TrainDroidMove
+800E3A74	800E3BAC	801A5FC0	TrainDroidBlast
+800E3A74	800E3BB8	801A5FD0	VaderBreatheLp
+800E3A74	800E3BC4	801A5E2C	GrievRollBack
+800E3A74	800E3BE4	801A5DF8	GrievJumpSlam
+800E3A74	800E3C04	801A5E14	GrievX2Slam
+800E3A74	800E3C24	801A5E6C	Grv_GrievAngryJump
+800E3A74	800E3C44	801A5FE0	GrievSpinBlock
+800E3A74	800E3C50	801A5FE0	GrievSpinBlock
+800E3A74	800E3C70	801A5FF0	Grv_GuardWeaponLp
+800E3A74	800E3C90	801A6004	Grv_GuardImpact
+800E3A74	800E3C9C	801A6014	ChewyIdle
+800E3A74	800E3CBC	801A6020	ChewyHurt
+800E3A74	800E3CDC	801A602C	ChewyDeath
+800E3A74	800E3CFC	801A6038	ChewyBowc
+800E3A74	800E3D08	801A6044	Yoda_IntoHover
+800E3A74	800E3D28	801A6054	Yoda_OutHover
+800E3A74	800E3D48	801A6064	Yoda_HoverLp
+800E3A74	800E3D54	801A6074	GeonWingsLp
+800E3A74	800E3D74	801A6080	GeonHurt
+800E3A74	800E3D94	801A608C	GeonDeath
+800E3DC4	800E3E34	801A6098	StatusAward
+800E3DC4	800E3E54	801A60A4	Status_GoldBarDec
+800E3DC4	800E3E74	801A60B8	Kam_TurretOn
+800E3DC4	800E3E94	801A60C8	Kam_DiscoFFieldOff
+800E3DC4	800E3EB4	801A60DC	MK-Panel
+800E3DC4	800E3ED4	801A60E8	PodX_PurpCrysHit
+800E3DC4	800E3EF4	801A60FC	Ep1_5_WallLightOn
+800E3DC4	800E3F14	801A6110	LegoClicks
+800E3DC4	800E3F34	801A611C	Shop_BuyCheat
+800E3DC4	800E3F54	801A612C	Explode1
+800E3DC4	800E3F74	801A6138	Jp_Ana_Jump
+800E3DC4	800E3F94	801A6144	PickupCoin
+800E3DC4	800E3FC0	801A6150	VaderBreathe5sF
+800E3DC4	800E3FFC	801A6160	PodX_TuskenBlast
+800E3DC4	800E401C	801A6174	Pod_TuskHit
+800E3DC4	800E403C	801A6180	PodX_EngSebulba_Lp
+800E3DC4	800E405C	801A6194	PodX_EngAnakin_Lp
+800E3DC4	800E407C	801A61A8	PodX_EngGeneric1_Lp
+800E3DC4	800E409C	801A61BC	PodX_EngGeneric2_Lp
+800E3DC4	800E40BC	801A61D0	PodX_EngGeneric3_Lp
+800E3DC4	800E40DC	801A61E4	PodX_EngStartup1
+800E3DC4	800E40FC	801A61F8	PodX_EngStartup2
+800E3DC4	800E411C	801A620C	Pod_Race_Go
+800E3DC4	800E413C	801A6218	Pod_Race_Light
+800E3DC4	800E415C	801A6228	PodX_Collide
+800E3DC4	800E417C	801A5F1C	PodX_Crash
+800E3DC4	800E419C	801A6238	PodX_Booster
+800E3DC4	800E41BC	801A5DB4	CountdownTimerTick
+800E3DC4	800E41DC	801A5DC8	CountdownTimerTock
+800E3DC4	800E41F4	801A6248	FacB_BeltLp
+800E3DC4	800E4214	801A6254	Fac_StampHydros
+800E3DC4	800E4234	801A6264	Fac_StampImpacts
+800E3DC4	800E4240	801A6278	GC_GunshipBlasterFire
+800E3DC4	800E4260	801A6290	GC_GunshipEngineLp
+800E3DC4	800E4280	801A5F28	GC_GunshipDeath
+800E3DC4	800E42A0	801A62A4	GC_LaserBeam
+800E3DC4	800E42C0	801A612C	Explode1
+800E3DC4	800E42CC	801A62B4	Kas_Walker_Fire
+800E3DC4	800E42EC	801A5ECC	Kas_Walker_FS
+800E3DC4	800E4424	801A62C4	NegA_CoinMDoorUp
+800E3DC4	800E4444	801A62D8	NegA_CoinMDoorDn
+800E3DC4	800E4450	801A62EC	FField
+800E3DC4	800E4470	801A62F4	NegC_Crate
+800E3DC4	800E447C	801A6300	NegC_MagnetCoil
+800E3DC4	800E449C	801A6310	NegC_MagnetCoilH
+800E3DC4	800E44BC	801A6324	NegC_MagnetCoilS
+800E3DC4	800E44DC	801A62EC	FField
+800E3DC4	800E44FC	801A62F4	NegC_Crate
+800E3DC4	800E4508	801A6338	GunA_TreeFall
+800E3DC4	800E4528	801A5EDC	FS_CreaRun
+800E3DC4	800E4548	801A6348	IkopiGrowl
+800E3DC4	800E4568	801A6354	KaaduBark
+800E3DC4	800E4588	801A6360	KaaduGrowl
+800E3DC4	800E4594	801A636C	ResX_MarbColLp
+800E3DC4	800E45B4	801A637C	ResX_PoleLift_Rise
+800E3DC4	800E45D4	801A6390	ResX_PoleLift_Lower
+800E3DC4	800E45E0	801A636C	ResX_MarbColLp
+800E3DC4	800E45EC	801A63A4	ResX_PortCulLp
+800E3DC4	800E460C	801A63B4	ResX_PortCulEnd
+800E3DC4	800E462C	801A63C4	Ep1_5_OutdoorPlatform
+800E3DC4	800E4638	801A63C4	Ep1_5_OutdoorPlatform
+800E3DC4	800E4658	801A63A4	ResX_PortCulLp
+800E3DC4	800E4678	801A63B4	ResX_PortCulEnd
+800E3DC4	800E4684	801A63DC	Ep1_7_BDroidPlatf
+800E3DC4	800E46A4	801A63F0	Ep1_7_SFPowerUp
+800E3DC4	800E46C4	801A6400	Ep1_7_SFHoverLp
+800E3DC4	800E46E4	801A6410	Ep1_7_SFTakeOff
+800E3DC4	800E46F0	801A6420	Ep1_7_FloatPlatRise
+800E3DC4	800E4710	801A62F4	NegC_Crate
+800E3DC4	800E471C	801A6434	Kam_Slave1BlasterFire
+800E3DC4	800E473C	801A644C	Kam_Slave1EngLp
+800E3DC4	800E474C	801A645C	Kam_DiscoFloorPanelOn
+800E3DC4	800E476C	801A6474	Kam_DiscoFloorPanelDone
+800E3DC4	800E4788	801A648C	Kam_SparkLp
+800E3DC4	800E47A4	801A648C	Kam_SparkLp
+800E3DC4	800E47C4	801A6498	Kam_ForceFieldLp
+800E3DC4	800E47E4	801A64AC	Kam_ForceFieldOff
+800E3DC4	800E47F0	801A64C0	Fac_BucketGearUD
+800E3DC4	800E4810	801A64D4	Fac_BucketAwayFB
+800E3DC4	800E4830	801A64E8	Fac_BucketLp
+800E3DC4	800E4850	801A64F8	Fac_BucketArriveLock
+800E3DC4	800E4870	801A6510	Fac_BucketOpens
+800E3DC4	800E487C	801A6520	Fac_BonusCylUp
+800E3DC4	800E489C	801A6530	Fac_BonusBeep
+800E3DC4	800E48A8	801A6540	Fac_LaserGateLoop
+800E3DC4	800E48B4	801A6554	Fac_ObiRestraintLoop
+800E3DC4	800E48C0	801A5DB4	CountdownTimerTick
+800E3DC4	800E48E0	801A5DC8	CountdownTimerTock
+800E3DC4	800E48EC	801A656C	Dooku_LightningLp
+800E3DC4	800E48F8	801A6580	Ep3_1_StarDestEngLp
+800E3DC4	800E4918	801A6594	Ep3_1_ProtoXWingMissile
+800E3DC4	800E4938	801A65AC	Ep3_1_ExplosionM
+800E3DC4	800E4958	801A65C0	Ep3_1_ExplosionXXL
+800E3DC4	800E4978	801A65D4	Dog_TurretFire
+800E3DC4	800E4998	801A65E4	Dog_CloneARC170Gun
+800E3DC4	800E49B8	801A65F8	Dog_JediStFighterGun
+800E3DC4	800E49D8	801A6610	Dog_JediStFighterGun2
+800E3DC4	800E49F8	801A6628	Dog_JediStFighterGun3
+800E3DC4	800E4A18	801A6640	Dog_JediStFighterEngLp
+800E3DC4	800E4A38	801A6658	Dog_CloneARC170EngLp
+800E3DC4	800E4A58	801A6670	Dog_DroidFighterBlast
+800E3DC4	800E4A78	801A6688	Dog_TriFighterGuns
+800E3DC4	800E4A98	801A669C	Dog_TriFighterGuns2
+800E3DC4	800E4AB8	801A66B0	Dog_DroidFighterEngLp
+800E3DC4	800E4AD8	801A66C8	Dog_TriFighterEngLp
+800E3DC4	800E4AF8	801A66DC	Dog_DroidFighterHit
+800E3DC4	800E4B18	801A66F0	Dog_TriFighterHit
+800E3DC4	800E4B38	801A6704	Dog_HugeBeamGunFire
+800E3DC4	800E4B58	801A6718	Dog_HugeBeamGunLp
+800E3DC4	800E4B78	801A672C	Dog_SepShieldPwrDown
+800E3DC4	800E4B98	801A6744	Dog_ShipBreakExplo
+800E3DC4	800E4BB8	801A6758	Dog_ShipDoorOpen
+800E3DC4	800E4BD8	801A676C	Dog_StDestTurretSpins
+800E3DC4	800E4BF8	801A6784	Dog_TowerBreakExplo
+800E3DC4	800E4C04	801A6798	Cru_HugeWallMoveLp
+800E3DC4	800E4C10	801A62C4	NegA_CoinMDoorUp
+800E3DC4	800E4C30	801A62D8	NegA_CoinMDoorDn
+800E3DC4	800E4C3C	801A67AC	Kas_BoulderLoop
+800E3DC4	800E4C5C	801A67BC	Kas_BoulderExplo
+800E3DC4	800E4C68	801A5DB4	CountdownTimerTick
+800E3DC4	800E4C88	801A5DC8	CountdownTimerTock
+800E3DC4	800E4C94	801A611C	Shop_BuyCheat
+800E3DC4	800E4CB4	801A67D0	Shop_NotEnufMuny
+800E3DC4	800E4CD4	801A67E4	Dex_WaitBotMoveLp
+800E3DC4	800E4CE0	801A6098	StatusAward
+800E6208	800E6228	801A5E54	JediLunge
+800E6208	800E6244	801A5E60	JediSlam
+800E6208	800E6260	801A5E6C	Grv_GrievAngryJump
+800E6208	800E62A0	801A5E80	FS_DLandM
+800E6208	800E62AC	801A5E8C	FS_DLandS
+800E6208	800E62F4	801A5E98	FS_JLandM
+800E6208	800E6300	801A5EA4	FS_JLandS
+800E6484	800E64A4	801A5DB4	CountdownTimerTick
+800E6484	800E64BC	801A5DC8	CountdownTimerTock
+800EB3B8	800EB5C4	801A8FE4	AnakinOVent
+800EB3B8	800EB7D8	801A8FF0	MenuNoEntry
+800EB958	800EBC50	801A9010	ZipUp
+800ED648	800ED7B4	801A90EC	SaberSaber01
+800ED648	800ED8B4	801A90EC	SaberSaber01
+800ED648	800ED9B0	801A90FC	SaberMove01
+800ED648	800EDE28	801A90EC	SaberSaber01
+800ED648	800EE490	801A90FC	SaberMove01
+800ED648	800EE780	801A90FC	SaberMove01
+800ED648	800EEA14	801A90A8	SaberOn
+800ED648	800EEA34	801A90B0	SBD_ArmOut
+800ED648	800EEA50	801A90BC	JgBlastD
+800ED648	800EEAC0	801A90C8	SaberOff
+800ED648	800EEAE0	801A909C	SBD_ArmUp
+800ED648	800EEAFC	801A90D4	JgBlastH
+800ED648	800EEF34	801A9110	FS_WaterOut
+800EF000	800EF328	801A9174	Yoda_OutHover
+800EF000	800EF520	801A90A8	SaberOn
+800EF000	800EF540	801A90B0	SBD_ArmOut
+800EF000	800EF55C	801A90BC	JgBlastD
+800EF000	800EF668	801A90C8	SaberOff
+800EF000	800EF688	801A909C	SBD_ArmUp
+800EF000	800EF6A4	801A90D4	JgBlastH
+800EF000	800EF714	801A90A8	SaberOn
+800EF000	800EF734	801A90B0	SBD_ArmOut
+800EF000	800EF750	801A90BC	JgBlastD
+800EF000	800EF820	801A90A8	SaberOn
+800EF000	800EF840	801A90B0	SBD_ArmOut
+800EF000	800EF85C	801A90BC	JgBlastD
+800EF000	800EF884	801A9184	Yoda_IntoHover
+800EFE7C	800EFF18	801A90A8	SaberOn
+800EFE7C	800EFF38	801A90B0	SBD_ArmOut
+800EFE7C	800EFF54	801A90BC	JgBlastD
+800EFE7C	800F0188	801A90A8	SaberOn
+800EFE7C	800F019C	801A90BC	JgBlastD
+800F01C4	800F0268	801A90C8	SaberOff
+800F01C4	800F0288	801A909C	SBD_ArmUp
+800F01C4	800F02A4	801A90D4	JgBlastH
+800F01C4	800F04C8	801A90C8	SaberOff
+800F01C4	800F04DC	801A90D4	JgBlastH
+800F0504	800F0630	801A90FC	SaberMove01
+800F06D8	800F0894	801A90FC	SaberMove01
+800F08B0	800F0E00	801A90FC	SaberMove01
+800F13BC	800F1C84	801A920C	SaberSparks
+800F22E4	800F23A8	801A90FC	SaberMove01
+800F22E4	800F2408	801A9280	ComboSaber2
+800F22E4	800F2468	801A90FC	SaberMove01
+800F22E4	800F2508	801A928C	ComboSaber1
+800F22E4	800F27D0	801A90FC	SaberMove01
+800F22E4	800F29EC	801A90EC	SaberSaber01
+800F22E4	800F2B5C	801A90EC	SaberSaber01
+800F22E4	800F2C58	801A90FC	SaberMove01
+800F22E4	800F2D08	801A90EC	SaberSaber01
+800F22E4	800F2D8C	801A90EC	SaberSaber01
+800F22E4	800F2E74	801A90EC	SaberSaber01
+800F22E4	800F30A4	801A90A8	SaberOn
+800F22E4	800F30C4	801A90B0	SBD_ArmOut
+800F22E4	800F30E0	801A90BC	JgBlastD
+800F22E4	800F32C0	801A90FC	SaberMove01
+800F22E4	800F35AC	801A90C8	SaberOff
+800F22E4	800F35CC	801A909C	SBD_ArmUp
+800F22E4	800F35E8	801A90D4	JgBlastH
+800F3608	800F36FC	801A90EC	SaberSaber01
+800F3608	800F383C	801A90FC	SaberMove01
+800F3608	800F3A3C	801A90FC	SaberMove01
+800F3A84	800F3BAC	801A92D8	JForceUse
+800F4E8C	800F54E0	801A9320	JForcePush
+800F5504	800F5BFC	801A9320	JForcePush
+800F5C34	800F5FFC	801A9320	JForcePush
+800F5C34	800F65AC	801A90A8	SaberOn
+800F5C34	800F65CC	801A90B0	SBD_ArmOut
+800F5C34	800F65E8	801A90BC	JgBlastD
+800F5C34	800F6668	801A90C8	SaberOff
+800F5C34	800F6688	801A909C	SBD_ArmUp
+800F5C34	800F66A4	801A90D4	JgBlastH
+800F5C34	800F6818	801A90C8	SaberOff
+800F5C34	800F6838	801A909C	SBD_ArmUp
+800F5C34	800F6854	801A90D4	JgBlastH
+800F5C34	800F68B0	801A909C	SBD_ArmUp
+800F6C98	800F6FBC	801A93E0	Dooku_LightningLp
+800F72B8	800F7328	801A9410	target_a2
+800F7B44	800F8290	801B000C	 'malloc'\nCalling function address: 0x%X\nPlease See the ProDG manual\n
+800F87C4	800F8A60	801A9488	Dog_JediStFighterGun
+800F8FA0	800F90B4	801B0090	ee'\nCalling function address: 0x%X\nPlease See the ProDG manual\n
+800F99D4	800F9D6C	801A90A8	SaberOn
+800F99D4	800F9D8C	801A90B0	SBD_ArmOut
+800F99D4	800F9DA8	801A90BC	JgBlastD
+800F99D4	800FA2DC	801A90C8	SaberOff
+800F99D4	800FA2FC	801A909C	SBD_ArmUp
+800F99D4	800FA318	801A90D4	JgBlastH
+800FA340	800FA460	801A9530	R2Zap
+800FA720	800FA7BC	801A9554	JgRocket
+800FAB34	800FAD70	801A9574	TC14_VLA
+800FAB34	800FAD84	801A9580	R2D2_VLA
+800FAB34	800FAE34	801A958C	TC14_VLN
+800FB364	800FB3D8	801A95B8	DDekaRoll
+800FB364	800FB470	801A95C4	DDekaFold
+800FB364	800FB520	801A95C4	DDekaFold
+800FB548	800FB690	801A95D8	DDekaShOn
+800FC39C	800FC454	801A9620	PodX_Booster
+800FC5C0	800FCD0C	801A965C	JgThrust
+800FD538	800FD960	801A9668	Grv_GuardWeaponLp
+800FD538	800FD980	801A967C	SaberLoopB
+800FD538	800FD990	801A9688	SaberLoopJ
+800FD538	800FD9E4	801A969C	VaderBreatheLp
+800FD538	800FDA04	801A96AC	GrievSpinBlock
+800FDDF4	800FE144	801A9668	Grv_GuardWeaponLp
+800FDDF4	800FE164	801A967C	SaberLoopB
+800FDDF4	800FE174	801A9688	SaberLoopJ
+800FDDF4	800FE284	801A96D0	Yoda_HoverLp
+800FE40C	800FE80C	801A96F8	R2D201
+800FE40C	800FEB84	801A9720	R2Thrust
+800FE40C	800FEBD0	801A972C	R2Move
+800FF784	800FF9C8	801A976C	Dog_JediStFighterEngLp
+800FF784	800FF9DC	801A9784	FighterEngine
+80100478	80100770	801A97E8	PodX_EngAnakin_Lp
+80100478	80100824	801A97FC	PodX_EngSebulba_Lp
+80100478	80100838	801A9810	PodX_EngGeneric1_Lp
+80100478	8010084C	801A9824	PodX_EngGeneric2_Lp
+80100478	80100860	801A9838	PodX_EngGeneric3_Lp
+80100478	801008A8	801A97FC	PodX_EngSebulba_Lp
+80100478	801008BC	801A9810	PodX_EngGeneric1_Lp
+80100478	801008D0	801A9824	PodX_EngGeneric2_Lp
+80100478	801008EC	801A9838	PodX_EngGeneric3_Lp
+80100A30	80100B88	801A9898	KaaduBark
+80100A30	80100B94	801A98A4	KaaduGrowl
+80100FCC	8010137C	801A98E0	GC_GunshipEngineLp
+80100FCC	801013C4	801A98E0	GC_GunshipEngineLp
+80101B58	80101CF4	801A993C	GeonWingsLp
+80102BE0	80102F6C	801A99AC	SwChar
+801046DC	8010471C	801A97CC	StapEngLp
+80104E24	80104E9C	801A997C	TrainDroidMove
+80104F98	80104FE4	801A9998	Dex_WaitBotMoveLp
+80106A30	80106C24	801A9B84	DPanelAct
+80106A30	80106C54	801A9B90	SwPPad
+80106A30	80106C68	801A9B98	DoorOpen
+80106CD8	80106E9C	801A9BB0	DPanelDis
+80106CD8	80106ECC	801A9BBC	DoorClose
+80107DA4	80108244	801A9BFC	NegC_MagnetCoilS
+80107DA4	80108254	801A9BBC	DoorClose
+80107DA4	801082CC	801A9C18	NegC_MagnetCoil
+80107DA4	80108464	801A9C28	NegC_MagnetCoilH
+80108BE0	80108C90	801A9C48	ngc_obj/../obstacle.c
+80108BE0	80108CA8	801A9C60	ObjectControllerCreate: Increase number of controllers from %d
+8010980C	80109A48	801AA050	SabFField
+8010B7D8	8010B7F8	801AA12C	stuff\\
+8010B7D8	8010B8C0	801AA134	.pnt
+8010B9A0	8010B9DC	801AA118	FS_WaterJump
+8010BA24	8010BAC0	801AA118	FS_WaterJump
+8010BC60	8010BC80	801A9CFC	%s.ptl
+8010BCF0	8010BD24	801A9D04	%s.par
+8010BDC0	8010BE20	801AA228	stuff\\english_credits.txt
+8010BDC0	8010BE38	801AA244	stuff\\french_credits.txt
+8010BDC0	8010BE50	801AA260	stuff\\italian_credits.txt
+8010BDC0	8010BE68	801AA27C	stuff\\spanish_credits.txt
+8010BDC0	8010BE80	801AA298	stuff\\dutch_credits.txt
+8010BDC0	8010BEF8	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010BF0C	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010BF24	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010BF38	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010BDC0	8010C070	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C084	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010C09C	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C0B0	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010BDC0	8010C1A4	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C1B8	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010C1D0	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C1E4	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010BDC0	8010C2A8	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C2BC	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010C2D4	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C2E8	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010BDC0	8010C3A4	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C3B8	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010C3D0	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C3E4	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010BDC0	8010C4A8	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C4BC	801AA1CC	CreditBufferAlloc: Buffer not big enough!!!!!!!!!!!!
+8010BDC0	8010C4D4	801AA1B4	ngc_obj/../credits.c
+8010BDC0	8010C4E8	801AA204	CreditBufferAlloc: No buffer!!!!!
+8010CA18	8010CA58	801AA3A8	movies\\
+8010CA18	8010CA6C	801AA3B0	pal\\
+8010CA18	8010CA88	801AA3B8	.h4m
+8010CB48	8010CB98	801AA470	mipmapmode=
+8010CB48	8010CC6C	801AA47C	fix_strobing_anims
+8010CD84	8010CE00	801AA72C	ngc_obj/../config.c
+8010CD84	8010CE14	801AA740	ConfigureLevel()
+8010CD84	8010CEB4	801AA754	sock_start
+8010CD84	8010CEB8	801AA760	sock_end
+8010CD84	8010CFDC	801AA76C	obstacle_start
+8010CD84	8010CFE0	801AA77C	obstacle_end
+8010CD84	8010D10C	801AA78C	door_start
+8010CD84	8010D110	801AA798	door_end
+8010CD84	8010D23C	801AA7A4	doortrigger_start
+8010CD84	8010D240	801AA7B8	doortrigger_end
+8010CD84	8010D364	801AA7C8	teleport_start
+8010CD84	8010D368	801AA7D8	teleport_end
+8010CD84	8010D494	801AA7E8	zipup_start
+8010CD84	8010D498	801AA7F4	zipup_end
+8010CD84	8010D5C0	801AA800	turret_start
+8010CD84	8010D5C4	801AA810	turret_end
+8010CD84	8010D6F0	801AA81C	blowup_start
+8010CD84	8010D6F4	801AA82C	blowup_end
+8010CD84	8010D820	801AA838	settings_start
+8010CD84	8010D824	801AA848	settings_end
+8010CD84	8010DB00	801AA858	settings_start=
+8010CD84	8010DB10	801AA848	settings_end
+8010CD84	8010DBF8	801AA868	farclip=
+8010CD84	8010DD24	801AA874	nearclip=
+8010CD84	8010DE2C	801AA880	fognear=
+8010CD84	8010DF10	801AA88C	fogfar=
+8010CD84	8010DFF4	801AA894	fogr=
+8010CD84	8010E0BC	801AA89C	fogg=
+8010CD84	8010E184	801AA8A4	fogb=
+8010CD84	8010E24C	801AA8AC	foga=
+8010CD84	8010E320	801AA8B4	backr_top=
+8010CD84	8010E3F0	801AA8C0	backg_top=
+8010CD84	8010E4C0	801AA8CC	backb_top=
+8010CD84	8010E590	801AA8D8	backr_bottom=
+8010CD84	8010E658	801AA8E8	backg_bottom=
+8010CD84	8010E720	801AA8F8	backb_bottom=
+8010CD84	8010E800	801AA76C	obstacle_start
+8010CD84	8010E81C	801AA77C	obstacle_end
+8010CD84	8010E8A0	801AA908	obj="
+8010CD84	8010EA00	801AA910	,no_collision
+8010CD84	8010EA4C	801AA920	,ter_collision
+8010CD84	8010EA94	801AA930	,stop
+8010CD84	8010EADC	801AA938	,trigger
+8010CD84	8010EB24	801AA944	,anim_trigger
+8010CD84	8010EB6C	801AA954	,cam_follow
+8010CD84	8010EBB4	801AA960	,shove
+8010CD84	8010ECBC	801AA968	any_contact
+8010CD84	8010ECE0	801AA974	non_tiptoe
+8010CD84	8010ED04	801AA980	no_player_collision
+8010CD84	8010ED28	801AA994	sfx_loop
+8010CD84	8010ED4C	801AA9A0	locked
+8010CD84	8010ED70	801AA9A8	lock=interface
+8010CD84	8010ED94	801AA9B8	check_ground
+8010CD84	8010EDB8	801AA9C8	stay_open
+8010CD84	8010EDDC	801AA9D4	droid
+8010CD84	8010EDF4	801AA9D4	droid
+8010CD84	8010EE74	801AA9DC	protocol
+8010CD84	8010EE98	801AA9E8	dooranim_waitoff
+8010CD84	8010EEBC	801AA9FC	auto_start
+8010CD84	8010EEE0	801AAA08	players_only
+8010CD84	8010EF04	801AAA18	active_players_only
+8010CD84	8010EF28	801AAA2C	players_1_and_2_only
+8010CD84	8010EF4C	801AAA44	relock
+8010CD84	8010EF70	801AAA4C	all_players
+8010CD84	8010EF94	801AAA58	force_complete
+8010CD84	8010EFB8	801AAA68	no_camera_trigger
+8010CD84	8010EFDC	801AAA7C	door_become_normal
+8010CD84	8010F000	801AAA90	type=door
+8010CD84	8010F020	801AAA9C	type=gadget
+8010CD84	8010F040	801AAAA8	ter_type=
+8010CD84	8010F110	801AAAB4	name="
+8010CD84	8010F1CC	801AAABC	sfx="
+8010CD84	8010F27C	801AAAC4	null
+8010CD84	8010F2AC	801AAACC	sfx_open="
+8010CD84	8010F35C	801AAAC4	null
+8010CD84	8010F38C	801AAAD8	sfx_open1="
+8010CD84	8010F448	801AAAE4	sfx_close="
+8010CD84	8010F4F8	801AAAC4	null
+8010CD84	8010F528	801AAAF0	sfx_locked="
+8010CD84	8010F5E4	801AAB00	sfx_animating="
+8010CD84	8010F6A0	801AAB10	sfx_animating_reverse="
+8010CD84	8010F75C	801AAB28	camera_spline="
+8010CD84	8010F830	801AAB38	cam_start_time=
+8010CD84	8010F928	801AAB48	cam_end_time=
+8010CD84	8010FA18	801AAB58	cam_blend_in_time=
+8010CD84	8010FB0C	801AAB6C	cam_blend_out_time=
+8010CD84	8010FC00	801AAB80	range=
+8010CD84	8010FD00	801AAB88	door_close_delay=
+8010CD84	8010FDE4	801AAB9C	lock_spline="
+8010CD84	8010FEB8	801AABAC	magnet_spline="
+8010CD84	8010FF8C	801AABBC	on_anim_start
+8010CD84	8010FFB0	801AABCC	reset_anims
+8010CD84	8010FFD4	801AABD8	cut_scene="
+8010CD84	801100EC	801AABE4	trigger_sock=
+8010CD84	8011023C	801AABF4	chain=
+8010CD84	80110388	801AABFC	chain_interface=
+8010CD84	801104A8	801AAC10	start_wait=
+8010CD84	80110AB8	801AAC1C	equivalentobject_start
+8010CD84	80110AD4	801AAC34	equivalentobject_end
+8010CD84	80110B54	801AA908	obj="
+8010CD84	80110D78	801AA7C8	teleport_start
+8010CD84	80110D94	801AA7D8	teleport_end
+8010CD84	80110E00	801AAC4C	spline="
+8010CD84	80110EE0	801AAC58	duration=
+8010CD84	80110FFC	801AAB80	range=
+8010CD84	801110EC	801AAC64	1_way
+8010CD84	80111124	801AA908	obj="
+8010CD84	80111224	801AA800	turret_start
+8010CD84	80111238	801AA810	turret_end
+8010CD84	801112CC	801AA908	obj="
+8010CD84	801113A0	801AAAB4	name="
+8010CD84	80111450	801AAC6C	view_range=
+8010CD84	80111530	801AAC78	fire_range=
+8010CD84	80111610	801AAC84	fire_interval=
+8010CD84	801116F0	801AAC94	hitpoints=
+8010CD84	801117B4	801AACA0	fire_offset_x=
+8010CD84	80111894	801AACB0	fire_offset_y=
+8010CD84	80111974	801AACC0	fire_offset_z=
+8010CD84	80111A54	801AACD0	can_hit_platforms
+8010CD84	80111A78	801AACE4	fire_offset2_x=
+8010CD84	80111B64	801AACF4	fire_offset2_y=
+8010CD84	80111C50	801AAD04	fire_offset2_z=
+8010CD84	80111D3C	801AAD14	inactive
+8010CD84	80111D60	801AAD20	predictive
+8010CD84	80111D84	801AAD2C	no_x_rot
+8010CD84	80111DA8	801AAD38	snap_rot
+8010CD84	80111DCC	801AAD44	range_x_rot=
+8010CD84	80111EF4	801AAD54	min_x_rot=
+8010CD84	80111FEC	801AAD60	max_x_rot=
+8010CD84	801120E4	801AAD6C	range_y_rot=
+8010CD84	8011220C	801AAD7C	min_y_rot=
+8010CD84	80112304	801AAD88	max_y_rot=
+8010CD84	801123FC	801AAD94	disabled_rot_x=
+8010CD84	801124F4	801AADA4	disabled_rot_y=
+8010CD84	801125EC	801AADB4	disables
+8010CD84	80112610	801AADC0	TUSKENRAIDER
+8010CD84	80112630	801AADD0	SPACESHIP
+8010CD84	80112650	801AADDC	BADGUY
+8010CD84	80112670	801AADE4	sfx_fire="
+8010CD84	8011278C	801AA78C	door_start
+8010CD84	801127B8	801AA798	door_end
+8010CD84	80112828	801AAC4C	spline="
+8010CD84	80112960	801AADF0	level="
+8010CD84	80112AF4	801AADFC	cam_spline="
+8010CD84	80112BF4	801AAE0C	cam_wait=
+8010CD84	80112CE4	801AAE18	cam_blend_time=
+8010CD84	80112DD4	801AAE28	next_sock=
+8010CD84	80112EAC	801AAC64	1_way
+8010CD84	80112ED0	801AAE34	cam_lookatplayers
+8010CD84	80112EF4	801AAE48	do_not_use
+8010CD84	80112F18	801AABD8	cut_scene="
+8010CD84	80113030	801AAE54	default_sfx_start
+8010CD84	80113044	801AAE68	default_sfx_end
+801132E8	80113308	801AB4D8	effect_start
+801132E8	80113328	801AB4E8	effect_end
+801132E8	801133E0	801AB4F4	deb_name="
+801132E8	8011350C	801AB500	condition=on_ground
+801132E8	80113530	801AB514	condition=under_water
+801132E8	80113554	801AB52C	condition=above_water
+801132E8	80113578	801AB544	condition=intersect_water
+801132E8	8011359C	801AB560	in_only
+801132E8	801135C0	801AB568	not_in
+801132E8	801135E4	801AB570	player_only
+801132E8	80113608	801AB57C	num_particles=
+801132E8	801136E4	801AB58C	frame=
+801132E8	801137D4	801AB594	frame2=
+801132E8	801138C4	801AB59C	random=
+801132E8	801139E4	801AB5A4	rumble=
+801132E8	80113AEC	801AB5AC	buzz=
+801132E8	80113BE0	801AB5B4	judder=
+801132E8	80113CD0	801AB5BC	timing=constant
+801132E8	80113CF4	801AB5CC	timing=between
+801132E8	80113D18	801AB5DC	particles_per_frame=
+801132E8	80113E14	801AB5F4	particles_per_second=
+801132E8	80113F14	801AB60C	locators=
+801132E8	80114044	801AAABC	sfx="
+801132E8	80114110	801AB618	sfx_2d
+801132E8	80114134	801AB620	volume=
+801132E8	80114230	801AB628	surfaces=non_solid
+801132E8	80114254	801AB63C	at_ter_surface
+801132E8	80114278	801AB64C	at_obj_bottom
+801132E8	8011429C	801AB65C	at_locator_average
+801132E8	801142C0	801AB670	at_ter_layer
+801132E8	801142E4	801AB680	min_mode=xz_speed
+801132E8	80114308	801AB694	min_mode=xyz_speed
+801132E8	8011432C	801AB6A8	max_mode=xz_speed
+801132E8	80114350	801AB6BC	max_mode=xyz_speed
+801132E8	80114374	801AB6D0	min_val=
+801132E8	80114454	801AB6DC	max_val=
+801132E8	80114534	801AB6E8	at_obj_speed
+801132E8	80114558	801AB6F8	left_footprint
+801132E8	8011457C	801AB708	right_footprint
+801132E8	801145A0	801AB718	use_locator_matrix
+801132E8	801145C4	801AB72C	bits_on=
+801132E8	801146F4	801AB738	bits_off=
+80114874	801148AC	801AB750	anim_start
+80114874	801148B0	801AB75C	anim_end
+80114AE8	80114C60	801AB750	anim_start
+80114AE8	80114C64	801AB75C	anim_end
+80114AE8	80114F0C	801AB768	layers_special=
+80114AE8	80114F28	801AB778	layers_high=
+80114AE8	80114F54	801AB788	layers_medium=
+80114AE8	80114F78	801AB798	layers_low=
+80114AE8	80114F98	801AB7A4	layers_dead=
+80114AE8	80114FB0	801AB7B4	shadow_locators=
+80114AE8	80114FD4	801AB750	anim_start
+80114AE8	80114FD8	801AB75C	anim_end
+80114AE8	8011526C	801AB7C8	streak_%i_locators=
+80114AE8	801153BC	801AB7DC	anim_start="
+80114AE8	801153D8	801AB75C	anim_end
+80114AE8	8011552C	801AB7EC	bsa=on
+80114AE8	80115550	801AB7F4	bsa=off
+80114AE8	80115578	801AB7FC	fpsec=
+80114AE8	80115660	801AB804	blend_in=
+80114AE8	80115750	801AB810	blend_out=
+80114AE8	80115840	801AB81C	speedmul_speed=
+80114AE8	80115960	801AB82C	speedmul_maxfps=
+80114AE8	80115A4C	801AB840	cycle=on
+80114AE8	80115A70	801AB84C	cycle=off
+80114AE8	80115A98	801AB858	type=normal
+80114AE8	80115AC0	801AB864	type=idle
+80114AE8	80115AE4	801AB870	translate
+80114AE8	80115B08	801AB87C	can_play_backwards
+80114AE8	80115B2C	801AB890	footsteps
+80114AE8	80115B50	801AB89C	minreps=
+80114AE8	80115C30	801AB8A8	maxreps=
+80114AE8	80115D10	801AB8B4	no_headturn
+80114AE8	80115D28	801AB8C0	headturn_off
+80114AE8	80115D4C	801AB8D0	speed=
+80114AE8	80115E44	801AB58C	frame=
+80114AE8	80115F28	801AB4D8	effect_start
+80114AE8	80115F2C	801AB4E8	effect_end
+80114AE8	80116054	801AB8D8	frame1=
+80114AE8	80116150	801AB4D8	effect_start
+80114AE8	80116154	801AB4E8	effect_end
+80114AE8	8011627C	801AB8E0	frame_hit=
+80114AE8	80116378	801AB4D8	effect_start
+80114AE8	8011637C	801AB4E8	effect_end
+80114AE8	801164AC	801AB594	frame2=
+80114AE8	801165A8	801AB4D8	effect_start
+80114AE8	801165AC	801AB4E8	effect_end
+80114AE8	801166D4	801AB8EC	frame_end=
+80114AE8	801167D0	801AB4D8	effect_start
+80114AE8	801167D4	801AB4E8	effect_end
+80114AE8	80116904	801AB8F8	frame3=
+80114AE8	80116A00	801AB4D8	effect_start
+80114AE8	80116A04	801AB4E8	effect_end
+80114AE8	80116B34	801AB900	frame4=
+80114AE8	80116C30	801AB4D8	effect_start
+80114AE8	80116C34	801AB4E8	effect_end
+80114AE8	80116D64	801AB908	priority=
+80116FEC	80117028	801AB920	chars\\charstxt.fpk
+80116FEC	8011706C	801AB934	chars\\
+80116FEC	801170C0	801AB940	.txt
+801171A0	801172B4	801ABA10	sfx_start
+801171A0	801172B8	801ABA1C	sfx_end
+801171A0	80117584	801ABA24	next_cut_scene="
+801171A0	8011764C	801ABA38	goto_level="
+801177C0	801177EC	801AA81C	blowup_start
+801177C0	8011781C	801AA82C	blowup_end
+801177C0	801178A4	801ABA50	force_name="
+801177C0	80117980	801AA908	obj="
+801177C0	80117A70	801ABA60	,off
+801177C0	80117AF0	801ABA6C	,obstacle_trigger
+801177C0	80117B30	801ABA80	,force_trigger
+801177C0	80117C30	801AAABC	sfx="
+801177C0	80117CDC	801AB4F4	deb_name="
+801177C0	80117D8C	801ABA90	part_effect_name="
+801177C0	80117E50	801ABAA4	player_speed=
+801177C0	80117F54	801ABAB4	magnitude=
+801177C0	80118044	801ABAC0	gravity=
+801177C0	80118124	801ABACC	no_terrain
+801177C0	80118148	801AB174	sphere
+801177C0	8011816C	801ABAD8	add_within_bounds=
+801177C0	80118250	801ABAEC	add_explosion
+801177C0	80118274	801ABAFC	add_push_explosion
+801177C0	80118298	801ABB10	explode_radius=
+801177C0	8011837C	801ABB20	minikit
+801177C0	80118440	801AA72C	ngc_obj/../config.c
+801177C0	80118454	801ABB28	Ran out of buffer space in ConfigureBlupUps.
+80118478	801184BC	801AA7A4	doortrigger_start
+80118478	801184E8	801AA7B8	doortrigger_end
+80118478	80118574	801ABB68	door="
+80118478	8011863C	801ABB70	trigger="
+80118478	8011872C	801ABA50	force_name="
+80118478	80118818	801ABB7C	no_finish
+80118478	80118848	801ABB88	freeplay_count=
+80118478	80118A0C	801AA72C	ngc_obj/../config.c
+80118478	80118A20	801ABB98	Ran out of buffer space in ConfigureDoorTriggers.
+80118A44	80118A7C	801AA7E8	zipup_start
+80118A44	80118AAC	801AA7F4	zipup_end
+80118A44	80118B1C	801AAC4C	spline="
+80118A44	80118BF8	801ABBCC	force="
+80118A44	80118CA8	801ABBD4	trigger_chain=
+80118A44	80118E3C	801AA72C	ngc_obj/../config.c
+80118A44	80118E50	801ABBE4	Ran out of buffer space in ConfigureZipUps.
+80118E74	80118EA0	801ABC10	rippleeffects_start
+80118E74	80118EC0	801ABC24	rippleeffects_end
+80118E74	80118F4C	801ABC38	texture_name="
+80118E74	80119048	801ABC48	effect_type="
+80118E74	8011910C	801ABC58	start_colour_r=
+80118E74	801191E0	801ABC68	start_colour_g=
+80118E74	801192A8	801ABC78	start_colour_b=
+80118E74	80119370	801ABC88	start_colour_a=
+80118E74	80119438	801ABC98	end_colour_r=
+80118E74	801194FC	801ABCA8	end_colour_g=
+80118E74	801195C0	801ABCB8	end_colour_b=
+80118E74	80119684	801ABCC8	end_colour_a=
+80118E74	80119748	801ABCD8	life=
+80118E74	80119834	801ABCE0	start_radius=
+80118E74	80119920	801ABCF0	end_radius=
+80118E74	80119AC8	801AA72C	ngc_obj/../config.c
+80118E74	80119ADC	801ABCFC	Ran out of buffer space in ConfigureRippleEffects.
+80119B00	80119B44	801ABD3C	forcesfx_start
+80119B00	80119B5C	801ABD4C	forcesfx_end
+80119B00	80119C18	801ABD5C	forcename="
+80119B00	80119CFC	801ABD68	processsfx="
+80119B00	80119DC8	801ABD78	completesfx="
+80119B00	80119E94	801ABD88	returnsfx="
+8011A0EC	8011A118	801ABD94	tube_start
+8011A0EC	8011A138	801ABDA0	tube_end
+8011A0EC	8011A1A8	801AAC4C	spline="
+8011A0EC	8011A304	801AB8D0	speed=
+8011A0EC	8011A400	801ABDAC	trigger_force="
+8011A0EC	8011A4B0	801ABBD4	trigger_chain=
+8011A0EC	8011A640	801AA72C	ngc_obj/../config.c
+8011A0EC	8011A654	801ABDBC	Ran out of buffer space in ConfigureTubes.
+8011A678	8011A6A4	801ABDEC	sfxremove_start
+8011A678	8011A6B8	801ABDFC	sfxremove_end
+8011A83C	8011A864	801ABE0C	COINTOTAL
+8011A83C	8011A8DC	801ABE18	LEVEL
+8011A83C	8011A930	801ABE20	NOSOUND
+8011A96C	8011A998	801AA44C	levels\\status\\status.txt
+8011A96C	8011A9AC	801AA468	%s.txt
+8011C168	8011C1F8	801AC99C	.cc2
+8011C168	8011C24C	801AC9A4	.cct
+8011C168	8011C298	801AC9AC	.txt
+8011D78C	8011DCD0	801ACA40	Fac_StampHydros
+8011D78C	8011DD10	801ACA50	Fac_StampImpacts
+8011D78C	8011E0A4	801ACA64	WipeScreen
+8011E308	8011E7A0	801ACAB4	SaberOn
+8011E9F8	8011EA20	801ACA30	cut\\
+8011EE98	8011EF08	801AC9B4	ngc_obj/../cut.c
+8011EE98	8011EF18	801AC9C8	CUT_FindCharacters: cannot fixup cutscene character <%s>
+8011F124	8011F144	801AC9B4	ngc_obj/../cut.c
+8011F124	8011F15C	801ACAD4	BGLoadStreamCutScene Serviced at %d
+8011F17C	8011F508	801ACB6C	_shadow
+8011F17C	8011F5CC	801ACB74	_decal
+801236A8	801237B4	801ACCA0	LegoForm
+801237E4	80123AE0	801ACCA0	LegoForm
+801259FC	80125B68	801ACD18	Grv_GuardImpact
+801259FC	80125B7C	801ACD28	SaberSmack01
+80126D14	80126E3C	801ACD58	LegShakeL
+801270F8	80127150	801ACB64	%s.for
+801271A0	80127210	801ACB9C	ngc_obj/../force.c
+801271A0	8012722C	801ACBB0	Buffer overflow - please save at least %i bytes.
+8012A138	8012A2B0	801ACEF0	LEGO
+8012BD1C	8012BE14	801ACF28	ngc_obj/../gameai.c
+8012BD1C	8012BE2C	801ACF3C	AIPathCnxControllerCreate: Increase number of controllers from %d
+8012BD1C	8012BEE8	801ACF28	ngc_obj/../gameai.c
+8012BD1C	8012BF00	801ACF3C	AIPathCnxControllerCreate: Increase number of controllers from %d
+8012C884	8012C8D0	801ACEB8	Level%d
+8012C884	8012C8E8	801ACEC0	Level
+8012CD50	8012CD68	801ACED0	Everyone
+8012D0A4	8012D0E4	801ACEE0	WALK
+8012D0A4	8012D104	801ACEE8	TIPTOE
+8012D23C	8012D334	801ACFFC	player
+8012D23C	8012D36C	801AD004	player_2
+8012D23C	8012D3D4	801AD010	Player%d
+8012D8F8	8012D968	801AD07C	name
+8012D8F8	8012D9A0	801AD084	waittime
+8012DC18	8012DC84	801AD0C0	neutral
+8012DC18	8012DCA4	801AD034	goodie
+8012DC18	8012DCBC	801AD02C	goody
+8012DC18	8012DCDC	801AD024	baddie
+8012DC18	8012DCF4	801AD01C	baddy
+8012DC18	8012DD14	801AD0C8	type
+8012DC18	8012DD8C	801AD0D0	character=
+8012DF14	8012DFB0	801AD140	distance
+8012DF14	8012DFD8	801AD14C	forwards
+8012E2F4	8012E388	801AD164	name=
+8012E2F4	8012E3A8	801AD16C	personal
+8012E2F4	8012E3C8	801AD178	indexed
+8012E2F4	8012E3E8	801AD180	nearest
+8012E2F4	8012E408	801AD188	random=
+8012E2F4	8012E43C	801AD0D0	character=
+8012E2F4	8012E494	801AD190	%s_%d
+8012E2F4	8012E510	801AD190	%s_%d
+8012E2F4	8012E538	801AD198	%s_%s
+8012E2F4	8012E56C	801AD190	%s_%d
+8012E5DC	8012E65C	801AD07C	name
+8012E5DC	8012E67C	801AD16C	personal
+8012E5DC	8012E69C	801AD178	indexed
+8012E5DC	8012E6BC	801AD1AC	random
+8012E5DC	8012E6F0	801AD0E8	character
+8012E5DC	8012E720	801AD1B4	dont_check_terrain
+8012E5DC	8012E79C	801AD190	%s_%d
+8012E5DC	8012E7C8	801AD198	%s_%s
+8012E5DC	8012E7FC	801AD190	%s_%d
+8012E9AC	8012EA40	801AD07C	name
+8012E9AC	8012EA5C	801AD16C	personal
+8012E9AC	8012EA78	801AD178	indexed
+8012E9AC	8012EA94	801AD1AC	random
+8012E9AC	8012EAC8	801AD1C8	jump_factor=
+8012E9AC	8012EB38	801AD190	%s_%d
+8012E9AC	8012EB64	801AD198	%s_%s
+8012E9AC	8012EB98	801AD190	%s_%d
+8012EC80	8012ED00	801AD1E0	tgt_character=
+8012EC80	8012ED2C	801AD1F0	slam
+8012EC80	8012ED48	801AD1C8	jump_factor=
+8012EE28	8012EEA4	801AD0D0	character=
+8012EE28	8012EED4	801AD07C	name
+8012EE28	8012EEF4	801AD16C	personal
+8012EE28	8012EF14	801AD178	indexed
+8012EE28	8012EF34	801AD200	take_damage
+8012EE28	8012EF54	801AD1AC	random
+8012EE28	8012EFCC	801AD190	%s_%d
+8012EE28	8012EFF0	801AD198	%s_%s
+8012EE28	8012F024	801AD190	%s_%d
+8012F090	8012F130	801AD20C	player1
+8012F090	8012F148	801ACFFC	player
+8012F090	8012F168	801AD214	player2
+8012F090	8012F188	801AD21C	roty
+8012F090	8012F274	801AD1B4	dont_check_terrain
+8012F3AC	8012F414	801AD0E8	character
+8012F3AC	8012F440	801AD1B4	dont_check_terrain
+8012F5B8	8012F678	801AD20C	player1
+8012F5B8	8012F690	801ACFFC	player
+8012F5B8	8012F6B0	801AD214	player2
+8012F5B8	8012F6D0	801AD23C	party
+8012F5B8	8012F6F0	801AD21C	roty
+8012F5B8	8012F718	801AD244	distance_from_end
+8012F5B8	8012F73C	801AD140	distance
+8012F5B8	8012F768	801AD258	sock
+8012FD28	8012FDC0	801AD280	firerange
+8012FD28	8012FDF0	801AD28C	goalrange
+8012FD28	8012FE1C	801AD298	minrange=
+8012FD28	8012FE54	801AD2A4	static
+8012FD28	8012FE74	801AD2AC	offscreen
+8012FD28	8012FE9C	801AD2B8	no_fire_in_minicut
+8012FD28	8012FEC4	801AD2CC	circle
+8012FD28	8012FF00	801AD2D4	fireinterval
+8012FD28	8012FF2C	801AD2E4	instant
+801302FC	80130394	801AD07C	name
+801302FC	801303B0	801AD2D4	fireinterval
+801302FC	801303D8	801AD180	nearest
+801302FC	801303F4	801AD32C	predictive
+801305D0	80130640	801AD0C8	type
+801305D0	801306B8	801AD0D0	character=
+801305D0	801306E8	801AD118	FALSE
+801305D0	80130708	801AD344	still_do_take_hit_anim
+80130820	8013089C	801AD0C8	type
+80130820	8013090C	801AD0D0	character=
+80130820	80130938	801AD118	FALSE
+80130A0C	80130A78	801AD378	kill_at_end
+80130A0C	80130A90	801AD384	clear_spline
+80130C60	80130D18	801AD140	distance
+80130C60	80130D44	801AD398	mindx
+80130C60	80130D70	801AD3A0	maxdx
+80130C60	80130D9C	801AD3A8	mindy
+80130C60	80130DC8	801AD3B0	maxdy
+80130C60	80130E4C	801AD3B8	backwards
+801311F4	80131264	801AD3D4	default
+801311F4	80131338	801AD3DC	mingroupsize
+801311F4	8013136C	801AD3EC	maxgroupsize
+801311F4	801313A0	801AD3FC	groupsize
+801311F4	801313D4	801AD0E0	locator
+801311F4	80131418	801AD0C8	type
+801311F4	80131490	801AD408	script
+801311F4	801314B8	801AD410	xspacing
+801311F4	801314E4	801AD41C	zspacing
+801311F4	80131510	801AD428	xoffset
+801311F4	8013153C	801AD430	yoffset
+801311F4	80131568	801AD438	zoffset
+801311F4	80131594	801AD440	nacross
+801311F4	801315C8	801AD448	crate_height=
+801311F4	801315F4	801AD458	crate_delay=
+801311F4	80131620	801AD468	not_grouped
+801318D0	80131914	801AD3D4	default
+801318D0	801319D0	801AD3DC	mingroupsize
+801318D0	80131A04	801AD3EC	maxgroupsize
+801318D0	80131A38	801AD3FC	groupsize
+801318D0	80131A6C	801AD0C8	type
+801318D0	80131AE4	801AD408	script
+801318D0	80131B0C	801AD47C	distance_from_player
+801318D0	80131B30	801AD494	distance_from_camera
+801318D0	80131B54	801AD244	distance_from_end
+801318D0	80131B78	801AD140	distance
+801318D0	80131BA4	801AD398	mindx
+801318D0	80131BD0	801AD3A0	maxdx
+801318D0	80131BFC	801AD3A8	mindy
+801318D0	80131C28	801AD3B0	maxdy
+801318D0	80131CAC	801AD3B8	backwards
+801318D0	80131CCC	801AD258	sock
+801318D0	80131D00	801AD4AC	start_from_player
+801318D0	80131D20	801AD4C0	start_from_camera
+801318D0	80131E40	801B0018	lling function address: 0x%X\nPlease See the ProDG manual\n
+801318D0	80131EBC	801B0030	0x%X\nPlease See the ProDG manual\n
+80132194	801321C0	801AD3D4	default
+80132194	8013225C	801AD3DC	mingroupsize
+80132194	80132290	801AD3EC	maxgroupsize
+80132194	801322C4	801AD3FC	groupsize
+80132194	801322F8	801AD0C8	type
+80132194	80132370	801AD408	script
+80132194	80132398	801AD140	distance
+80132194	801323C4	801AD398	mindx
+80132194	801323E4	801AD3A0	maxdx
+80132194	80132404	801AD3A8	mindy
+80132194	80132424	801AD3B0	maxdy
+80132194	80132484	801AD4E4	splinename
+80132194	801324B4	801AD3B8	backwards
+80132194	801324CC	801AD368	looping
+80132194	801324EC	801AD4F0	speedmultiplier
+801326F0	8013277C	801AD508	multiply=
+801326F0	801327A8	801AD514	max=default
+801326F0	801327CC	801AD520	max=
+8013287C	801328E8	801AD07C	name
+8013287C	80132910	801AD544	value
+8013287C	8013292C	801AD54C	increment
+8013287C	8013294C	801AD558	decrement
+801329FC	80132A5C	801AD07C	name
+80132C40	80132CB4	801AD07C	name
+80132C40	80132DE4	801AD0D0	character=
+80132E78	80132ED0	801AD5A0	Default
+80132E78	80132EEC	801AD5A8	All_Non_Party
+80132E78	80132F08	801AD5B8	Locator
+8013301C	801330B8	801AD140	distance
+80133278	8013331C	801AD140	distance
+80133278	80133344	801AD5DC	tolerance
+801334CC	801335DC	801AD0C8	type
+801336A0	80133730	801AD62C	time
+801336A0	80133760	801AD650	Catagory
+801336A0	801337C4	801AD65C	min_speed=
+8013392C	80133944	801AD66C	JUMP
+8013392C	80133960	801AD674	DBLJUMP
+8013392C	8013397C	801AD67C	R2D2GLIDE
+8013392C	80133998	801AD688	ZIPUP
+8013392C	801339B4	801AD690	USEHATCH
+8013392C	801339D0	801AD69C	JARJARJUMP
+8013392C	801339EC	801AD6A8	HOVERTUBE
+8013392C	80133A08	801AD6B4	FORGOODIES
+8013392C	80133A24	801AD6C0	FORBADDIES
+8013392C	80133A40	801AD6CC	OBSTACLE
+8013392C	80133A5C	801AD6D8	JUMP_NOW
+8013392C	80133A78	801AD6E4	DONT_JUMP_NOW
+8013392C	80133A94	801AD6F4	BLOCK
+8013392C	80133AB0	801AD6FC	BIGJUMP
+80133AD8	80133B34	801AD704	ngc_obj/../gameaiscript.c
+80133AD8	80133B48	801AD720	Action_CnxController: only level script can call this
+80133AD8	80133B74	801AD758	on_frames
+80133AD8	80133B8C	801AD764	from=
+80133AD8	80133BCC	801AD770	obj=
+80133AD8	80133BEC	801AD778	cutscene=
+80133AD8	80133C0C	801AD784	pathname=
+80133AD8	80133C38	801AD790	CheckVisible
+80133AD8	80133C58	801AD7A0	bothways
+80133AD8	80133C78	801AD7AC	on_flag
+80133AD8	80133C90	801AD7B4	off_flag
+80133AD8	80133CA4	801AD7AC	on_flag
+80133AD8	80133CD8	801AD7C0	OBSTACLE_OPEN
+80133AD8	80133D08	801AD7D0	OBSTACLE_CLOSED
+80133AD8	80133DCC	801AD758	on_frames
+80133AD8	80133E08	801AD7E4	lastframe
+80133AD8	80133E40	801AD7E4	lastframe
+80133EB0	80133EF0	801AD704	ngc_obj/../gameaiscript.c
+80133EB0	80133F04	801AD720	Action_CnxController: only level script can call this
+80133EB0	80133F3C	801AD758	on_frames
+80133EB0	80133F54	801AD7F0	controller=
+80133EB0	80133F74	801AD790	CheckVisible
+80133EB0	80133F94	801AD7FC	obj_on=
+80133EB0	80133FEC	801AD804	obj_off=
+80133EB0	801340D8	801AD758	on_frames
+80134574	801345E4	801AD050	throwable
+80134574	80134604	801AD05C	inrange
+80134574	80134620	801AD07C	name
+80134A14	80134A90	801AD870	from
+80134A14	80134B0C	801AD7A0	bothways
+80134A14	80134B20	801AD118	FALSE
+80134C48	80134CCC	801AD164	name=
+80134C48	80134CEC	801AD878	playcount=
+80134C48	80134D24	801AD884	repdelay=
+80134C48	80134D50	801AD890	startdelay=
+80134C48	80134E00	801AD89C	character_pos=
+80134EA8	80134FA4	801AD8B4	Reset
+80134EA8	80134FBC	801AD8BC	use_current_campos
+80134EA8	80134FE0	801AD8D0	start_time=
+80134EA8	8013500C	801AD8DC	end_time=infinite
+80134EA8	80135030	801AD8F0	end_time=
+80134EA8	8013505C	801AD8FC	blend_in_time=
+80134EA8	80135088	801AD90C	blend_out_time=
+80134EA8	801350B4	801AD91C	tgt_locator=
+80134EA8	801350D4	801AD1E0	tgt_character=
+80134EA8	801350F4	801AD92C	tgt_obj=
+80134EA8	80135114	801AD938	cam_locator=
+80134EA8	80135134	801AD948	range=
+80134EA8	80135160	801AD950	roty=
+80134EA8	801351C8	801AD958	rotx=
+80134EA8	80135234	801AD960	FollowTgt
+80134EA8	80135254	801AD96C	campos_x=
+80134EA8	80135280	801AD978	campos_y=
+80134EA8	801352AC	801AD984	campos_z=
+80134EA8	801352D8	801AD990	tgtpos_x=
+80134EA8	80135304	801AD99C	tgtpos_y=
+80134EA8	80135330	801AD9A8	tgtpos_z=
+80134EA8	8013535C	801AD9B4	no_borders
+80134EA8	80135380	801AD9C0	freeplay_not_party
+80134EA8	801353F8	801AD9D4	myself
+8013560C	8013569C	801AD164	name=
+80135F2C	80135F4C	801AD01C	baddy
+80135F2C	80135F64	801AD024	baddie
+80135F2C	80135F84	801AD02C	goody
+80135F2C	80135F9C	801AD034	goodie
+80137178	801371A4	801AD050	throwable
+80137178	801371C0	801AD05C	inrange
+80137E10	80137E58	801AD07C	name
+80137EAC	80137EF8	801AD09C	Base
+80137F28	80137F60	801AD0A4	InActive
+80137F84	80137FE0	801AD0B0	false
+80138020	8013807C	801AD0B0	false
+801380BC	80138124	801AD0B8	origin
+801380BC	80138144	801AD0B0	false
+80138184	801381E0	801AD0B0	false
+80138220	8013827C	801AD0B0	false
+801382BC	80138344	801AD0E0	locator
+801383C8	80138424	801AD0B0	false
+80138464	801384C0	801AD0B0	false
+80138500	80138570	801AD0E8	character
+80138500	8013859C	801AD0F4	respawn
+80138500	801385B8	801AD0FC	respawn_at_origin
+80138618	80138680	801AD0D0	character=
+80138618	801386AC	801AD110	state=
+80138738	801387A0	801AD0E8	character
+80138738	801387CC	801AD118	FALSE
+80138818	8013887C	801AD0E8	character
+80138818	801388A8	801AD118	FALSE
+80138910	80138978	801AD0E8	character
+80138910	801389A8	801AD118	FALSE
+801389F0	80138A58	801AD0E8	character
+801389F0	80138A88	801AD118	FALSE
+80138AD0	80138B38	801AD0E8	character
+80138AD0	80138B68	801AD118	FALSE
+80138BB0	80138C18	801AD0E8	character
+80138BB0	80138C48	801AD118	FALSE
+80138C90	80138D10	801AD0E8	character
+8013904C	801390B8	801AD124	global
+8013904C	801390D8	801AD12C	default
+8013904C	80139118	801AD138	pivot
+80139278	801392E0	801AD1A4	Dexter
+801393E0	80139450	801AD300	Clockwise
+801393E0	80139470	801AD30C	AntiClockwise
+801393E0	80139484	801AD31C	Reverse
+801393E0	801394B0	801AD324	Random
+80139710	8013976C	801AD35C	rotational
+801397A4	80139808	801AD368	looping
+801397A4	80139830	801AD370	%s%.2i
+801398E0	80139938	801AD368	looping
+801398E0	80139960	801AD370	%s%.2i
+801398E0	801399C0	801AD370	%s%.2i
+80139A44	80139AB0	801AD20C	player1
+80139A44	80139AC4	801ACFFC	player
+80139A44	80139AE0	801AD214	player2
+80139A44	80139AFC	801AD118	FALSE
+80139D0C	80139D4C	801AD12C	default
+80139D84	80139DDC	801AD12C	default
+80139E14	80139E84	801AD0D0	character=
+80139E14	80139EB0	801AD534	dont_set_max
+80139E14	80139ECC	801AD12C	default
+80139F30	80139F74	801AD07C	name
+80139F30	80139FB0	801AD118	FALSE
+8013A014	8013A078	801AD118	FALSE
+8013A0F8	8013A170	801AD118	FALSE
+8013A0F8	8013A194	801AD588	multiplier
+8013A0F8	8013A1BC	801AD594	snaptospeed
+8013A35C	8013A3B8	801AD118	FALSE
+8013A3F8	8013A454	801AD118	FALSE
+8013A494	8013A4F0	801AD118	FALSE
+8013A530	8013A584	801AD07C	name
+8013A530	8013A5B4	801AD118	FALSE
+8013A608	8013A67C	801AD118	FALSE
+8013A6E0	8013A734	801AD614	axis=x
+8013A6E0	8013A750	801AD61C	axis=y
+8013A6E0	8013A76C	801AD624	axis=z
+8013A6E0	8013A788	801AD62C	time
+8013A7E8	8013A848	801AD634	mul=
+8013A7E8	8013A870	801AD63C	time=
+8013A7E8	8013A898	801AD644	speed=
+8013A934	8013A968	801AD07C	name
+8013A9BC	8013AA00	801AD07C	name
+8013ABF0	8013AC30	801AD810	path
+8013AE20	8013AE64	801AD820	stayopen
+8013AEC8	8013AF0C	801AD118	FALSE
+8013AF84	8013AFCC	801AD118	FALSE
+8013B0BC	8013B104	801AD82C	phase
+8013B1FC	8013B260	801AD834	TRUE
+8013B1FC	8013B280	801AD118	FALSE
+8013B2C0	8013B324	801AD834	TRUE
+8013B2C0	8013B344	801AD118	FALSE
+8013B384	8013B3E8	801AD834	TRUE
+8013B384	8013B408	801AD118	FALSE
+8013B448	8013B4A8	801AD118	FALSE
+8013B448	8013B4C4	801AD0D0	character=
+8013B520	8013B58C	801AD0D0	character=
+8013B520	8013B5B8	801AD83C	keep_out=
+8013B520	8013B5CC	801AD834	TRUE
+8013B520	8013B5E4	801AD118	FALSE
+8013B680	8013B6D4	801AD0D0	character=
+8013B734	8013B78C	801AD118	FALSE
+8013B7CC	8013B824	801AD118	FALSE
+8013B864	8013B8BC	801AD118	FALSE
+8013B8FC	8013B954	801AD118	FALSE
+8013B994	8013B9EC	801AD118	FALSE
+8013BA2C	8013BAA0	801AD0D0	character=
+8013BA2C	8013BACC	801AD848	tag_to=
+8013BA2C	8013BAF8	801AD118	FALSE
+8013BB74	8013BBE4	801AD0D0	character=
+8013BB74	8013BC10	801AD848	tag_to=
+8013BB74	8013BC38	801AD118	FALSE
+8013BC84	8013BCEC	801AD0D0	character=
+8013BC84	8013BD18	801AD118	FALSE
+8013BD64	8013BDDC	801AD0D0	character=
+8013BD64	8013BE08	801AD850	hitter=
+8013BD64	8013BE34	801AD858	damage=
+8013BE98	8013BF04	801AD0D0	character=
+8013BE98	8013BF30	801AD848	tag_to=
+8013BF90	8013BFF0	801AD118	FALSE
+8013C030	8013C07C	801AD0B0	false
+8013C0C4	8013C140	801AD0D0	character=
+8013C0C4	8013C16C	801AD9F4	radius=
+8013C0C4	8013C194	801AD118	FALSE
+8013C1F4	8013C25C	801AD0D0	character=
+8013C1F4	8013C288	801AD9FC	target=
+8013C2E8	8013C34C	801ADA04	look_at_camera
+8013C414	8013C458	801AD0D0	character=
+8013C6EC	8013C7AC	801B0018	lling function address: 0x%X\nPlease See the ProDG manual\n
+8013C7F0	8013C888	801AEC7C	PickupCoin
+8013C7F0	8013C8B4	801AEC88	CoinDropS
+8013C7F0	8013C8C8	801AEC94	CoinDropG
+8013C8E8	8013CA04	801E15E8	Coin (Silver)
+8013CA3C	8013CAE0	801E15E8	Coin (Silver)
+8013CBAC	8013CC34	801AECB4	CoinsLand
+8013CBAC	8013CD74	801E15E8	Coin (Silver)
+8013CBAC	8013D02C	801E15E8	Coin (Silver)
+8013D550	8013D5D0	801AECCC	.cns
+8013DB18	8013DB54	801E15E8	Coin (Silver)
+8013DB18	8013DC14	801E161C	Coin (Gold)
+8013DF98	8013E010	801AED3C	PickupCoinB
+8013DF98	8013E024	801AEC7C	PickupCoin
+8013DF98	8013E0F0	801E15E8	Coin (Silver)
+8013E34C	8013E37C	801E15E8	Coin (Silver)
+8013E34C	8013E474	801E15E8	Coin (Silver)
+8013E4DC	8013E5C8	801E15E8	Coin (Silver)
+8013E4DC	8013E8C4	801AED58	MK-Loop
+8013E8F8	8013EA58	801AED90	PickupHeart
+8013EA90	8013EB10	801E15E8	Coin (Silver)
+8013EA90	8013EC78	801E15E8	Coin (Silver)
+8013EF38	8013EF98	801AECF0	ngc_obj/../pickups.c
+8013EF38	8013EFB0	801AED08	Buffer overflow - please save at least %i bytes.
+8013F0AC	8013F18C	801AEDC4	MK-Appear
+8013F24C	8013F2D8	801AEC70	LegoSingle
+8013F9E0	8013F9F8	801AEF00	%s.rtl
+8013F9E0	8013FA40	801AEF08	ngc_obj/../rtlif.c
+8013F9E0	8013FA54	801AEF1C	Ran out of buffer space in LoadLights.
+8014068C	801406C8	801AEFA4	ngc_obj/../turret.c
+8014068C	801406DC	801AEFB8	Not enough memory to create Turret system. Eejit.
+80141090	801410A8	801E1780	WATEREFFECT
+80141090	801410D0	801E1790	FORCEFIELD
+80141358	801413D8	801E17A0	NegX
+80141358	801413E8	801AF0E8	%s_%s_%.2i
+80141358	80141518	801AF0F4	%s_%.2i
+8014165C	801417C4	801AF134	MK-Pickup
+801417E0	801418E8	801AF148	%i/%i
+80141958	801419DC	801AF1B4	levels\\bonus\\mini_runner\\mini_runner.gsc
+80141958	80141A30	801AF1E0	mini_runner_%s_%.2i
+80141B38	80141B9C	801AF0D4	levels\\
+80141B38	80141BF0	801AF0E0	.gsc
+80142380	801424D8	801AF364	Dog_CloneARC170Gun
+80142380	801424EC	801AF378	Dog_DroidFighterBlast
+80142380	80142500	801AF390	Dog_TriFighterGuns
+80142BA8	80142BEC	801AF3DC	%s%s
+80142BA8	80142C3C	801AF3E4	ngc_obj/../chris.c
+80142BA8	80142C54	801AF3F8	Too many splines in %s
+80144A88	80144C94	801B0018	lling function address: 0x%X\nPlease See the ProDG manual\n
+80145914	80145B24	801AF5FC	door_to_c
+80145914	80145B88	801AF608	door_to_b
+80146018	80146080	801AF3E4	ngc_obj/../chris.c
+80146018	80146094	801AF63C	Out of mem for Chris S Level
+80146018	80146150	801AF3E4	ngc_obj/../chris.c
+80146018	80146164	801AF63C	Out of mem for Chris S Level
+801470B8	801470D0	801AF754	shelf_top
+801470B8	801470E8	801AF760	shelf_bottom
+801470B8	80147100	801AF770	shelf_6
+801473E8	80147430	801AF77C	shop_%c
+801473E8	8014749C	801AF77C	shop_%c
+801474EC	80147510	801AF784	Hint
+801474EC	80147524	801AF78C	info
+801474EC	80147538	801AF78C	info
+801474EC	80147554	801AF794	Char
+801474EC	80147564	801AF79C	padme_geo_icon
+801474EC	80147578	801AF79C	padme_geo_icon
+801474EC	80147598	801AF7AC	Extra
+801474EC	801475A4	801AF7B4	tool_box
+801474EC	801475B4	801AF7B4	tool_box
+801474EC	801475D4	801AF7C0	Code
+801474EC	801475E0	801AF7C8	shop_question
+801474EC	801475F4	801AF7C8	shop_question
+801474EC	80147860	801AF7D8	icon_back_neutral
+801474EC	80147884	801AF7EC	info_blank
+801474EC	801478A4	801AF7F8	tool_blank
+801474EC	801478C4	801AF804	code_blank
+801474EC	801478E0	801AF810	question_icon
+801474EC	801478F4	801AF820	shop_arrow1
+801474EC	8014791C	801AF82C	shop_arrow2
+801474EC	8014793C	801AF838	shop_arrow3
+801474EC	8014795C	801AF844	shop_arrow4
+801474EC	80147AC0	801AF850	shop_cam
+80147E3C	80147F6C	801AF874	Shop_BuyCheat
+801483F0	80148434	801AFFFC	has been made to 'malloc'\nCalling function address: 0x%X\nPlease See the ProDG manual\n
+801486FC	8014895C	801AF8B8	MenuMove
+801486FC	80148AB4	801AF8A4	Shop_NotEnufMuny
+801486FC	80148BEC	801AF8A4	Shop_NotEnufMuny
+801486FC	80148C30	801AF8C4	MenuBack
+80148CC4	80148DAC	801AF8B8	MenuMove
+80148CC4	80148E1C	801AF8B8	MenuMove
+80148CC4	80148E50	801AF8E4	MenuSelect
+80148CC4	80148E90	801AF8C4	MenuBack
+80148CC4	80149184	80409C00	AAAAAA
+80149420	801495B8	80409C00	AAAAAA
+80149420	80149608	801E18FC	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+80149420	8014960C	80409C00	AAAAAA
+80149420	80149684	80409C00	AAAAAA
+80149420	801496D4	801E18FC	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+80149420	801496D8	80409C00	AAAAAA
+80149420	8014976C	801E18FC	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+80149420	80149774	80409C00	AAAAAA
+80149420	801497A4	801AF8B8	MenuMove
+80149420	80149808	801E18FC	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+80149420	80149810	80409C00	AAAAAA
+80149420	80149840	801AF8B8	MenuMove
+80149420	80149860	801E18FC	ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+80149420	8014986C	80409C00	AAAAAA
+80149420	8014988C	80409C00	AAAAAA
+80149420	801498EC	801AF874	Shop_BuyCheat
+80149420	801499C0	801AF8A4	Shop_NotEnufMuny
+8014A590	8014A5D4	80409C00	AAAAAA
+8014BFEC	8014C018	801AFA28	stuff\\
+8014BFEC	8014C038	801AFA30	legal
+8014BFEC	8014C088	801AFA38	legal_CUBE_US
+8014BFEC	8014C09C	801AFA48	legal_CUBE_french
+8014BFEC	8014C0AC	801AFA5C	legal_CUBE_english
+8014BFEC	8014C0C4	801AFA70	legal_CUBE_italian
+8014BFEC	8014C0D8	801AFA84	legal_CUBE_spanish
+8014BFEC	8014C0EC	801AFA98	legal_CUBE_danish
+8014BFEC	8014C100	801AFAAC	legal_CUBE_dutch
+8014BFEC	8014C114	801AFAC0	legal_CUBE_jap
+8014BFEC	8014C124	801AFAD0	.gsc
+8014BFEC	8014C16C	801AFA30	legal
+8014C20C	8014C268	801AFAE8	stuff\\lego_font_06
+8014C20C	8014C398	801AFAD8	stuff\\lego.ico
+8014C20C	8014C3C4	801B02D6	00000000000123456789abcdef
+8014C20C	8014C3F4	801AFAD8	stuff\\lego.ico
+8014C20C	8014C420	801B02D6	00000000000123456789abcdef
+8014C728	8014C820	801AFC08	mini_tube
+8014C728	8014C840	801AFC14	green_light_on2
+8014CAE8	8014CBD8	801AFC2C	Fac_BonusBeep
+8014CAE8	8014CF70	801AFC3C	Fac_BonusCylUp
+8014D0A8	8014D0DC	801AFC9C	Sniper%d
+8014D490	8014D4CC	801AFCB4	mine
+8014D490	8014D508	801AFCBC	nomine_%d
+8014D490	8014D55C	801AFCC8	MINE_POP
+8014D490	8014D578	801AFCD4	POD_MINE_PART
+8014E468	8014E53C	801AFD78	PodX_EngStartup1
+8014E468	8014E574	801AFD8C	PodX_EngStartup2
+8014E468	8014E5A4	801AFDA0	Pod_Race_Go
+8014E468	8014E5E4	801AFDAC	Pod_Race_Light
+8014EDCC	8014EE10	801AFE1C	trigger_crash=
+8014EDCC	8014EE3C	801AFE2C	trigger_collapse=
+8014EDCC	8014EE68	801AFE40	max_time_available=
+8014EDCC	8014EE94	801AFE54	time_available=
+8014EDCC	8014EEC0	801AFE64	time_increment=
+8014EDCC	8014EEEC	801AFE74	nattempts_per_increment=
+8014EDCC	8014F018	801AFE90	collapsing_mush
+8014EDCC	8014F29C	801AFD48	ngc_obj/../podrace.c
+8014EDCC	8014F2B0	801AFD60	Podrace not working.
+8014EDCC	8014F30C	801AFEB0	boost0%i
+8014F3EC	8014F454	801AFEE0	spline_id=
+8014F3EC	8014F488	801AFEEC	type=
+8014F3EC	8014F4E4	801AFEF4	spline_start=
+8014F3EC	8014F510	801AFF04	spline_end=
+8014F3EC	8014F53C	801AFF10	time_factor=
+8014F3EC	8014F568	801AFF20	pacemaker
+8014F3EC	8014F588	801AFF2C	damaged
+8014F86C	8014F8D0	801AFCB4	mine
+8014FD18	8014FD40	801AFD48	ngc_obj/../podrace.c
+8014FD18	8014FD54	801AFD60	Podrace not working.
+8014FE74	8014FEB8	801AFD48	ngc_obj/../podrace.c
+8014FE74	8014FECC	801AFD60	Podrace not working.
+8015022C	80150280	801AFEBC	maxlaptime=
+8015022C	801502B4	801AFEC8	laptime=
+8015022C	801502E8	801AFE74	nattempts_per_increment=
+8015022C	80150328	801AFED4	increment=
+80150518	8015054C	801E1AA8	\nInt mode enabled\n
+801507E0	80150834	801E1ABC	*** CMD READ ERROR ***\n
+801507E0	80150874	801E1AD5	*** BAD COMMAND ***\n
+801507E0	801508D0	801E1B32	Comms Error\n
+80151828	801519E0	801E1AF5	snPause() : Stopped.\n
+80151828	80151C04	801E1B0C	Fatal error: Can't patch exc vector\n
+801526D4	801526E4	801E1C11	File server function not available in non debug mode\n
+801531D0	80153F88	801AFF80	Unknown DVD cmd (%08X)\n
+8015C194	8015C1C0	801E2338	<< Dolphin SDK - OS\trelease build: May 21 2004 09:28:09 (0x2301) >>
+8015C194	8015C374	801E237C	\nDolphin OS\n
+8015C194	8015C380	801E238C	Kernel built : %s %s\n
+8015C194	8015C388	801E23A4	May 21 2004
+8015C194	8015C38C	801E23B0	09:28:09
+8015C194	8015C394	801E23BC	Console Type : 
+8015C194	8015C3F8	801E23CC	Retail %d\n
+8015C194	8015C43C	801E23D8	Mac Emulator\n
+8015C194	8015C44C	801E23E8	PC Emulator\n
+8015C194	8015C45C	801E23F8	EPPC Arthur\n
+8015C194	8015C46C	801E2408	EPPC Minnow\n
+8015C194	8015C488	801E2418	Development HW%d (%08x)\n
+8015C194	8015C49C	80409FCC	%08x\n
+8015C194	8015C4A8	801E2434	Memory %d MB\n
+8015C194	8015C4D4	801E2444	Arena : 0x%x - 0x%x\n
+8015C674	8015C6B4	801E2338	<< Dolphin SDK - OS\trelease build: May 21 2004 09:28:09 (0x2301) >>
+8015C674	8015C6C4	801E2498	Installing OSDBIntegrator\n
+8015C674	8015C768	801E24B4	>>> OSINIT: exception %d commandeered by TRK\n
+8015C674	8015C7A0	801E24E4	>>> OSINIT: exception %d vectored to debugger\n
+8015C674	8015C8D4	801E2514	Exceptions initialized...\n
+8015DA0C	8015DA68	801E2B40	>>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n
+8015DAA4	8015DB08	801E2B40	>>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n
+8015DAA4	8015DB18	801E2B6C	Machine check received\n
+8015DAA4	8015DB28	801E2B84	HID2 = 0x%x   SRR1 = 0x%x\n
+8015DAA4	8015DB50	801E2BA0	Machine check was not DMA/locked cache related\n
+8015DAA4	8015DB68	801E2BD0	DMAErrorHandler(): An error occurred while processing DMA.\n
+8015DAA4	8015DB74	801E2C0C	The following errors have been detected and cleared :\n
+8015DAA4	8015DB8C	801E2C44	\t- Requested a locked cache tag that was already in the cache\n
+8015DAA4	8015DBA4	801E2C84	\t- DMA attempted to access normal cache\n
+8015DAA4	8015DBBC	801E2CB0	\t- DMA missed in data cache\n
+8015DAA4	8015DBD4	801E2CD0	\t- DMA queue overflowed\n
+8015DC04	8015DC1C	801E2B40	>>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n
+8015DC04	8015DC34	801E2CEC	L1 i-caches initialized\n
+8015DC04	8015DC54	801E2D08	L1 d-caches initialized\n
+8015DC04	8015DCB8	801E2D24	L2 cache initialized\n
+8015DC04	8015DCD4	801E2D3C	Locked cache machine check handler installed\n
+8015E224	8015E240	801E2D70	------------------------- Context 0x%08x -------------------------\n
+8015E224	8015E274	801E2DB4	r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n
+8015E224	8015E2A0	801E2DE4	LR   = 0x%08x                   CR   = 0x%08x\n
+8015E224	8015E2B4	801E2E14	SRR0 = 0x%08x                   SRR1 = 0x%08x\n
+8015E224	8015E2C4	801E2E44	\nGQRs----------\n
+8015E224	8015E2F4	801E2E58	gqr%d = 0x%08x \t gqr%d = 0x%08x\n
+8015E224	8015E360	801E2E7C	\n\nFPRs----------\n
+8015E224	8015E3A8	801E2E90	fr%d \t= %d \t fr%d \t= %d\n
+8015E224	8015E3C4	801E2EAC	\n\nPSFs----------\n
+8015E224	8015E40C	801E2EC0	ps%d \t= 0x%x \t ps%d \t= 0x%x\n
+8015E224	8015E45C	801E2EE0	\nAddress:      Back Chain    LR Save\n
+8015E224	8015E488	801E2F08	0x%08x:   0x%08x    0x%08x\n
+8015E550	8015E580	801E2F24	FPU-unavailable handler installed\n
+8015E618	8015E678	801E2F48	 in "%s" on line %d.\n
+8015E618	8015E6B4	801E2F48	 in "%s" on line %d.\n
+8015E618	8015E6C8	801E2F60	\nAddress:      Back Chain    LR Save\n
+8015E618	8015E6F0	801E2F88	0x%08x:   0x%08x    0x%08x\n
+8015E95C	8015E988	801E2F48	 in "%s" on line %d.\n
+8015E95C	8015E9A4	801E2FA4	Non-recoverable Exception %d
+8015E95C	8015E9E0	801E2FA4	Non-recoverable Exception %d
+8015E95C	8015E9E4	801E2FA4	Non-recoverable Exception %d
+8015E95C	8015EAF8	801E2FC4	Unhandled Exception %d
+8015E95C	8015EB28	801E2FDC	\nDSISR = 0x%08x                   DAR  = 0x%08x\n
+8015E95C	8015EB3C	801E3010	TB = 0x%016llx\n
+8015E95C	8015EB70	801E3020	\nInstruction at 0x%x (read from SRR0) attempted to access invalid address 0x%x (read from DAR)\n
+8015E95C	8015EB84	801E3080	\nAttempted to fetch instruction from invalid address 0x%x (read from SRR0)\n
+8015E95C	8015EB9C	801E30CC	\nInstruction at 0x%x (read from SRR0) attempted to access unaligned address 0x%x (read from DAR)\n
+8015E95C	8015EBB4	801E3130	\nProgram exception : Possible illegal instruction/operation at or around 0x%x (read from SRR0)\n
+8015E95C	8015EBE0	801E3190	AI DMA Address =   0x%04x%04x\n
+8015E95C	8015EBF0	801E31B0	ARAM DMA Address = 0x%04x%04x\n
+8015E95C	8015EC08	801E31D0	DI DMA Address =   0x%08x\n
+8015E95C	8015EC14	801E31EC	\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n
+8015EF84	8015F144	801E3268	2004/02/01
+80161160	801612C4	801E3E18	OSResetSystem(): You can't specify TRUE to forceMenu if you restart. Ignored\n
+80165974	801659B4	801F5A28	<< Dolphin SDK - SI\trelease build: Apr  5 2004 04:14:16 (0x2301) >>
+80165C70	80165C98	801F5A28	<< Dolphin SDK - SI\trelease build: Apr  5 2004 04:14:16 (0x2301) >>
+801662C0	801662EC	801F5A28	<< Dolphin SDK - SI\trelease build: Apr  5 2004 04:14:16 (0x2301) >>
+80167178	801671F0	801F5BA0	SISetSamplingRate: unknown TV format. Use default.
+801672A8	801672B4	801F5BD8	DBExceptionDestination\n
+801677B8	801677D4	801F5C00	DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be removed soon\n
+801677B8	80167918	801F5C00	DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be removed soon\n
+801677B8	80167924	8040A068	dvdfs.c
+80167AAC	80167AE8	801F5CC8	Warning: DVDOpen(): file '%s' was not found under %s.\n
+80167F10	80167F50	801F5D00	DVDReadAsync(): specified area is out of the file  
+80167F10	80167F54	8040A068	dvdfs.c
+80167F10	80167F80	801F5D00	DVDReadAsync(): specified area is out of the file  
+80167F10	80167F84	8040A068	dvdfs.c
+80168000	80168040	801F5D8C	Warning: DVDOpenDir(): file '%s' was not found under %s.\n
+801680CC	8016816C	801F6038	load fst\n
+801681A4	801681E8	801F6044	DVDChangeDisk(): FST in the new disc is too big.   
+801681A4	801681EC	8040A07C	dvd.c
+80168C00	80168C78	801F6044	DVDChangeDisk(): FST in the new disc is too big.   
+80168C00	80168C7C	8040A07C	dvd.c
+8016AEDC	8016AEF0	801F66D8	  Game Name ... %c%c%c%c\n
+8016AEDC	8016AFB4	801F66F4	  Company ..... %c%c\n
+8016AEDC	8016AFD0	801F670C	  Disk # ...... %d\n
+8016AEDC	8016AFE0	801F6720	  Game ver .... %d\n
+8016AEDC	8016B008	801F6734	  Streaming ... %s\n
+8016C1BC	8016C1C4	801F6748	<< Dolphin SDK - VI\trelease build: Apr  7 2004 04:13:59 (0x2301) >>
+8016C468	8016C48C	801F6748	<< Dolphin SDK - VI\trelease build: Apr  7 2004 04:13:59 (0x2301) >>
+8016CDE0	8016CDFC	801F6748	<< Dolphin SDK - VI\trelease build: Apr  7 2004 04:13:59 (0x2301) >>
+8016CDE0	8016CE64	801F69B8	***************************************\n
+8016CDE0	8016CE6C	801F69E4	 ! ! ! C A U T I O N ! ! !             \n
+8016CDE0	8016CE78	801F6A10	This TV format "DEBUG_PAL" is only for \n
+8016CDE0	8016CE84	801F6A3C	temporary solution until PAL DAC board \n
+8016CDE0	8016CE90	801F6A68	is available. Please do NOT use this   \n
+8016CDE0	8016CE9C	801F6A94	mode in real games!!!                  \n
+8016CDE0	8016CEA8	801F69B8	***************************************\n
+8016CDE0	8016CF20	801F6AC0	VIConfigure(): Tried to change mode from (%d) to (%d), which is forbidden\n
+8016CDE0	8016CF24	8040A0EC	vi.c
+80175460	8017546C	801FA6C0	<< Dolphin SDK - DSP\trelease build: Apr  5 2004 04:15:32 (0x2301) >>
+80175460	80175474	801FA708	DSPInit(): Build Date: %s %s\n
+80175460	8017547C	801FA728	Apr  5 2004
+80175460	80175484	801FA734	04:15:32
+80175CB8	80175CCC	801FA740	DSP is booting task: 0x%08X\n
+80175CB8	80175DCC	801FA740	DSP is booting task: 0x%08X\n
+80175CB8	80175DE0	801FA760	__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n
+80175CB8	80175DF0	801FA790	__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n
+80175CB8	80175E00	801FA7C0	__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n
+80175CB8	80175E10	801FA7F0	__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n
+80175CB8	80175E20	801FA820	__DSP_boot_task()  : Start Vector  : 0x%08X\n
+8017D1D0	8017D1F4	801FAA80	<< Dolphin SDK - GX\trelease build: Apr  5 2004 04:14:28 (0x2301) >>

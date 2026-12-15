@@ -1,0 +1,1839 @@
+# hand-kept names: address<TAB>name<TAB>evidence
+800A0844	main	called by __start (80003100) before exit
+80009970	NuDebugMsgProlog	(file, line) -> printf-style function pointer; every NuFile message goes through it
+800040E0	NuFileRead	(handle, dst, bytes); NuFileReadInt reads 4 bytes through it
+800058DC	NuFileReadInt	reads 4 bytes with NuFileRead, returns them
+80005CC4	NuMemFileOpen	(buffer, size, mode<2): takes a free slot of 20 (5 words each at 803120C0), returns 0x400 + slot
+80005D7C	NuMemFileAddr	memory file's current pointer (slot word 2)
+80005D98	NuFileSeek	(handle, offset, whence 0 set / 1 cur / 2 end) for memory files, else 80005F5C; returns position
+80005D34	NuFileClose	memory file: slot free; else 80006010
+80003AEC	NuFileSeekDevice	disc-file seek (handle, offset, whence), used by NuFileOpen and NuFileendBlockRead
+80029EC8	NuGScnRead	reads a scene from a memory file: block 02UN, version, then LBTN / 0TST / MS00 / PSID ... (nugscn.c)
+8002A4B0	NuGScnLoad	(buffer ptr, end ptr, name): name extension -> "csc", NuFileLoadBuffer into the buffer, NuGScnRead
+80007900	NuStrChangeExt	(dst, src, ext, max): copies src and replaces the text after the last '.'
+80003C34	NuFileSize	(name): pack entry size, else open + seek to end + NuFilePos + close; -1 when missing
+80024F44	NuTexCreate	calls 80033F30, id = slot + 1 (port ngc_tex)
+80033F30	NuTexSlotAlloc	0x400-slot table 8021FCB0, 'No textures left'
+80032CB4	NuMtlCompile	material -> GX state, called for MTL commands (numtl_80024CD4)
+800316D4	NuMtlBind	handler table 801B18DC[0x80] MTL
+8002EC3C	NuGeomDraw	handler table 801B18DC[0x82] GEOMCALL, GXCallDisplayList
+80030A64	NuDlMtxLoad	handler table 801B18DC[0x83] MTXLOAD
+8002BFC0	NuDlRun	walks commands through table 801B18DC
+8002963C	NuGScnReadDisplayScene	PSID block, 'Reading Display Scene'
+800294C8	NuGScnReadTextures	0TST block
+800282E8	NuGScnReadMaterials	00SM block
+8002A3A8	NuGScnDestroy	'Removed %d scene materials'
+80010EF8	NuDlSceneRegister	'Display list manager overflow'; sorted insert of the PSID sort ranges into 801B1490
+80011864	NuDlSceneRender	'Cannot render a display scene twice'; items, matrices, then each instance with flag 2
+80011214	NuDlSceneCullItems	frustum 80023628 + distance LOD per item, 2-bit record visibility, material bits
+800119C8	NuDlInstanceAdd	frustum + LOD, TRANSFORM_REF + GEOMCALL appended to the material's dynamic list
+8001168C	NuDlSceneApplyItems	command kinds 0 / 3 from changed 2-bit record visibility
+80012514	NuDlSceneApplyMaterials	MTL_CLIP kind 0 / 1 from changed material bits
+8001260C	NuDlHookDynamicLists	dynamic lists copied into the block tails
+8001280C	NuDlUpdate	calls 80010120, 8002C2D8, 80012514, 8001168C, 8001260C
+80010C30	NuDlBuildLayer	queued sort ranges into 801B1494 for a viewport
+80012980	NuDlRunLayer	8002BFC0 on each range of a layer
+800128B0	NuDlEndFrame	flips +0x68, clears the new bits (8000F8A8)
+8000F8A8	NuDlSceneClearFrame	clears bitmaps; init sets the previous record bits to 0xFF
+80023628	NuCameraBoxTest	8 corners by (matrix x) view 801B1638; 0 out, 1 in, 2 crossing
+8002C24C	NuDlMarkRecordMatrices	adds a record's MTXLOAD payloads (flag byte 0) to the scene's +0x7C list
+8002C324	NuDlRefreshMatrices	payload+4 = view 80340404 x payload+0x34
+8002C090	NuDlInstanceMatrix	Nu matrix as GX rows + geometry offset +0x44, x view
+8002BF48	NuDlDynAlloc	per-frame buffer 8040ACF0 block chained behind the material's cursor
+8002A5A0	NuGScnRenderDisplayScene	calls 80011864 when the scene has a PSID
+8002933C	NuGScnRender	scene objects (+0x1C) then 8002A5A0
+80013070	NuSpecialDrawAt	{scene, ?, instance} -> 800119C8 with the caller's matrix (game callers)
+80025A70	NuRndrEndScene	8001280C, per viewport 80012980, 80012A1C, 800128B0, buffer reset
+80027564	NuRndrFlushViewport	80010C30 + the viewport's camera into the 8021F8A4.. tables
+80030E3C	NuMtlInitTevTables	fills the TEV stage tables 80220CB0.. (9 words: a b c d op bias scale clamp out)
+8003117C	NuMtlInitChanRecs	channel records 80220F14.. {lit, colour source, alpha source}
+80031524	NuMtlResetGXState	bind caches, konst colour 0, konst alpha select, direct TEV stages
+800316D4	NuMtlBind	MTL command: texture, blend, z, alpha test, channel, texgens, TEV stages
+80032768	NuLightApply	current LIGHTS record -> GX lights 0-2 + lit channel ctrl (from 8002EC3C)
+80032958	NuMtlAlphaCmd	0xA5 command: konst alpha; flag-0x200 materials become two stages
+8002D1F4	NuLightBuildRecord	render state -> 0x6C light record in the frame buffer (colour x127, view dirs x1e5)
+8002D770	NuDlStateCommands	block cache vs render state: appends LIGHTS (0x94) / CAMERA / 0xA5 / 0xA6
+8002D9E8	NuLightSetDirectional	three {direction, colour} into 803127F0 +0x3C.. / +0x60..
+8002DAD0	NuLightSetAmbient	803127F0 +0x30, light id + version bumped
+8002DBA8	NuRenderStateSetAlpha	+0xD4 flag, +0xD8 alpha, alpha id + version bumped
+8002DC74	NuRenderStateSnapshot	scene +0x80 copy of 803127F0, records cleared
+8002DBE4	NuRenderStateFrameReset	snapshot records cleared, global ids reset to 0xFFFF
+8002DC2C	NuRenderStateInit	ids 0xFFFF, version -1
+8002E53C	NuGeomLoadMatrices	position, normal and texture matrices (sphere map, scroll, projected)
+800339C0	NuMtlUpdateScroll	UV scroll of the 80220FBC list by dt, wrap 0..1
+80033E94	NuLightUse	LIGHTS command: DAT_8040ADB4 = record
+80033EA4	NuMtlForget	drops a material from the scroll list / current
+8013FB08	NuLightSetDefault	three coloured lights + white ambient from 801E1720
+8013FA74	NuLightSampleAmbient	rtlif: world set sampled everywhere (mask 0x10) -> 800716D4 + 8002DB1C
+800C9E44	LevelFirst	"LEVEL" boot name vs titles / table names; none -> -1 (main: 0x7C titles), "map" -> 0x7B
+800CAC5C	WorldSetLevel	world 0x1E18 cleared, +0x198 level, +0x1A8 entry 801D68E0 + n x 0xA8, paths levels\dir\name
+800CAEC0	WorldLoad	config text, options, scene "<base>.gsc" (titles / status by language), models, AI, ConfigureLevel
+800CB8F0	WorldStart	level start: sound, terrain, scene, characters, entry +0x18 callback, music
+800CBF60	WorldFree	frees the world's level parts (vehicle scene 8002A3A8 ...)
+8009CF30	LevelLoadThread	loader-thread job: world choice, 800CAC5C, 800CAEC0
+8011A96C	LevelLoadConfigText	"<base>.txt" or levels\status\status.txt into 803ED4E0, length +0x18C
+8010CB48	LevelConfigOptions	"mipmapmode=" -> entry +0x41, "fix_strobing_anims" -> flag 0x80000
+8011A83C	BootArgument	COINTOTAL / LEVEL (-> 801DC9F4) / NOSOUND
+800CA4AC	AreaFlagsSet	DAT_8040AFB8 = area record +0x32 & 1 (vehicle things), camera record setup
+800BB5A8	TitlesStart	titles level +0x18: finds the "title" special, keeps its matrix 803EAF44, hides it, start position 802DA258..
+800BB6D8	TitlesUpdate	titles level +0x20: 8040B14C toward 1 (menu -1, 0, 1, 4) or 0, 8040B150 toward 1, at 2/s
+800BB7CC	TitlesDraw	titles level +0x28: logo eased up over 3 s (sine), alpha 8040B0BC x 8040B150 x (1 - cos(8040B14C x 90))
+80012D00	NuSpecialFind	special by name: display scene +0x6C/+0x70 (0xD0, name +0xB4), else +0x20/+0x24 (0x50, name +0x44)
+800130F4	NuSpecialExists	handle {scene, object, instance} holds one
+800133FC	NuSpecialGetMatrix	instance +0xC4 (animated) if valid, else +0x40
+80013200	NuSpecialSetVisible	instance +0xB8 bit 2 (drawn by the scene render)
+80013184	NuSpecialSetAlpha	instance alpha DAT_80407BB0 / flag DAT_80407BAC
+800272A0	NuSpecialDrawAlpha	alpha < 1: 80013184(alpha, 1), 800119C8, 80013184(0, 0); else 800119C8
+80013070	NuSpecialDraw	a special at a Nu matrix; 1 in view
+800138D4	NuSplineFind	scene +0x2C / +0x30 (0xC records) by name
+80028DAC	NuGScnReadSplines	0TSS: {count, size}, records {s16 count, name offset} each followed by its points
+800B4758	LevelFindSplines	world +0x195C..: 9 names from 801D5A34 (start, start_cam, point_cam, ...)
+800AD4C4	GameCameraUpdate	camera 803E0118: mode +0x174 (3 = point_cam on titles), angles, blend, DAT_8040AF5C
+80023CD0	NuCameraCreate	0x68-byte record: fov 0.75, aspect 0.75, near 0.15, far 10000
+80023D5C	NuCameraSet	-> 8001C20C
+8001C20C	NuCameraSetView	camera record -> 80313268, view (inverse), projection 801B17B8, frustum
+800B594C	LevelCameraPlanes	near / far from the level entry +0x48 / +0x4C, fog colours
+800B3980	GameClockUpdate	803E04A8 (mode time) and other clocks += dt
+800B44EC	GameClockReset	803E04A8 = 0 at NewMode
+800B2ED4	MenuCurrent	menu showing for the current player (803D9080), -1 none
+800B0DB8	FrontEndUpdate	front-end machine 8040B0C0, fade 8040B0BC, attract demo timer
+8009FB78	GameUpdate	the frame update: sound, animation, level, characters, camera ...
+800A0474	GameDraw	the frame draw: scene, specials (+0x28 callback), HUD
+8000B080	NuSin16	sine of a 16-bit angle
+8000B144	NuCos16	cosine of a 16-bit angle
+8000ABDC	NuAtan2_16	atan2 as a 16-bit angle (table 801B0AC8)
+8000DE60	NuMtxSetRotZ	matrix = rotation about z
+8000E250	NuMtxRotateX	m = m x RotX(angle)
+8000E3C0	NuMtxRotY	matrix x rotation about y
+8000DEF0	NuMtxAddTranslation	row 3 += v
+800119C8	NuDlDrawInstance	one instance at a matrix into the dynamic lists
+80075D00	MenuSet	go to a menu (stack push, count items, cursor)
+80076034	MenuPop	back one menu level
+80078E40	MenuReset	empty the menu stack
+800762B0	MenuUpdate	one frame of the current menu's input
+800769B4	MenuItem	a menu item: shadow (+0xC8, 8007BE44), then 8007AC80 in the item colours
+80076B94	MenuDraw	draw the current menu
+800B203C	MenuInput	the frame's menu input from the pad records
+800B11B4	FrontEndDraw	menu 1 draw (New Game / Load Game / Options)
+8007AC80	GameTextDraw	one centred line of text in the game font
+8007BF24	GameTextMode	2D text mode (font mode 3, space width 12)
+800E333C	GameTextInit	text table cleared + language names
+800E2944	GameTextLoad	read stuff\<language>.txt into the text table
+800E3300	GameFontLoad	load the game font
+8002C3A0	QFontGlyph	character -> glyph (binary search)
+8002C644	QFontDrawQuads	glyph quads of a string
+8001FBB0	QFontSetMode	font coordinate mode
+800340E0	NuPadRead	read the SDK pads, assign logical pads
+800395E8	NuPadUpdate	Nu pad button word and stick bytes
+8009ED84	GamePadUpdate	game pad record (held, pressed, stick directions)
+800B2F60	OptionsEnter	options menu: copy the kept options to edit
+800B08D8	OptionsDraw	options menu items
+800B05CC	OptionsUpdate	options menu input (toggles, volume, accept)
+800B2FB8	OptionsExit	options menu exit
+800A20AC	OptionsApply	apply the kept options (volumes)
+800B9DC8	OptionsSfxVolume	effects volume from the options
+800B9D44	OptionsMusicVolume	music volume from the options
+800B2F10	MenuBelow	id of the menu one level below
+800451B4	NuSoundSetRumble	rumble on / off flag
+800B3D88	GameInit	game start-up state (options defaults, menus, texts)
+80042730	CardTick	saveload.c state machine: CARDProbeEx each frame, NGCCARD_STATE_* names (80040E48)
+800424F4	CardStatus	saveload state -> menu flags 80408210..238, 8040AE0C, 8040ADF8
+800411EC	CardInit	CARDInit once, comments + icon name, state 1 (from 800B3D88)
+800410B8	CardLoadIcon	icon + TLUT from the icon texture (end of NuInitHardware)
+80041388	CardMount	CARDMountAsync(0, work, 80042FC8, 80043040)
+800414F8	CardWaitMount	mount result, serial number
+80041674	CardWaitCheck	CARDCheck result + CARDFreeBlocks
+800417CC	CardOpenFile	CARDOpen "FILE_V6"
+80041914	CardCreateFile	CARDCreateAsync "FILE_V6"
+80041A74	CardDeleteFile	CARDDeleteAsync "FILE_V6"
+80041BB4	CardFormatStep	CARDFormatAsync
+80041CE8	CardReadFile	CARDReadAsync 0x6000
+80041E30	CardWaitRead	slot flags / values, checksum check
+80041F98	CardSaveFile	image built, checksum 0xDEADBEEF + bytes, CARDWriteAsync
+80042378	CardSaveStatus	CARDSetStatusAsync (icon C8, speed, icon at 0x40)
+80042E6C	CardLoad	load request (READY only)
+80042EE0	CardSave	save request (READY only)
+80042F58	CardRequestDelete	delete request
+80042F8C	CardRequestCreate	create request (slot -1)
+80042E28	CardRequestFormat	format request (READY / BROKEN / ENCODING)
+80042FC8	CardDetach	detach callback: close + unmount
+80043040	CardCallback	async callback: done flag + result
+8007ABA0	ApiSaveSetup	gameapi apisave.c: slots, block, value callback, autosave, icon draw
+8007AC0C	ApiSaveTick	80042730 then 8007A448 (first in 800B203C)
+8007A448	ApiSaveUpdate	timers + load / save / delete / format / create requests
+8007AC44	ApiSaveAuto	autosave request when the slot is set (never: 80408234 = -1)
+800BA734	GameSaveValue	the slot value: studs 803E049C
+80076194	MenuPopQuiet	pop without the lower menu's enter
+80079050	MenuCurrentId	the current menu's id
+80078EE4	MenuDrawTitle	803D992C through 8007B298
+8007B298	GameTextDrawLines	multi-line text: split, width fit
+8007B0C4	GameTextFindBreak	break near a character (space / punctuation, +-11)
+800E33CC	NumberCommas	digits with a comma every three from the right
+800B2E10	SlotsDraw	the game's slot hook: 3 slots across
+800B02F0	SlotDraw	Game n + studs / Empty
+800790C8	LoadMenuEnter	menu 1012 enter: card checks
+80079604	LoadMenuDraw	menu 1012 draw
+80078A44	LoadMenuUpdate	menu 1012 update
+80079698	ConfirmLoadDraw	menu 1013 draw
+8007A1E0	ConfirmLoadUpdate	menu 1013 update
+8007818C	LoadingDraw	menu 1014 draw
+8007A288	LoadingUpdate	menu 1014 update
+8007922C	NoCardDraw	menu 1004 draw
+80079AC4	NoCardUpdate	menu 1004 update
+80079304	NoSaveDraw	menu 1005 draw
+80079BDC	NoSaveUpdate	menu 1005 update
+80077AD4	CorruptCardDraw	menu 1006 draw
+80078658	CorruptCardUpdate	menu 1006 update
+800775B4	FormattingDraw	menu 1007 draw
+80079E28	FormattingUpdate	menu 1007 update
+80077770	DeletingDraw	menu 1015 draw
+8007890C	DeletingUpdate	menu 1015 update
+8007975C	AbortSaveDraw	menu 1016 draw
+8007A388	AbortSaveUpdate	menu 1016 update
+80079824	AbortLoadDraw	menu 1017 draw
+8007A3E8	AbortLoadUpdate	menu 1017 update
+800794E8	CorruptFileDraw	menu 1021 draw
+800787B4	CorruptFileUpdate	menu 1021 update
+80079434	FormatWarnDraw	menu 1022 draw
+80079C48	FormatWarnUpdate	menu 1022 update
+800793C0	CardChangedDraw	menu 1023 draw
+80079F68	CardChangedUpdate	menu 1023 update
+80091FC0	APICharacterSysInit	(..., 0x85 types, 0x20 slots, 0x60 anims, 0x380 cache, 801D2DD0, 8013F548): system record 80408DF0
+80092230	CharLoadModels	model list {type, flag} pairs: "Load new model" / "Model already loaded" (characters api line 0x8AD / 0x8A7)
+800AB7A0	GameLoadCharacterModels	-> 80092230(list, permanent, &80408F7C, ..., 1)
+800A2100	CharInfoInit	copies 801D2CE4 (0xEC) into 803E05F0 + type x 0xEC; saber byte +0xE4 by type
+80114AE8	CharConfigLoad	character .txt: key table 801DEE38, layer keys, shadow / streak locators, then the anim_start blocks (anim records)
+80114874	CharConfigReadMask	key -> up to 8 ints -> bit mask (skips anim_start .. anim_end blocks)
+800CA388	LevelLoadCharacterModels	area / level model list -> GameLoadCharacterModels (loader thread)
+800AB9F4	HubCharacterLists	area 0x15: 8040B024 players, 8040B048 models from DAT_80409074/78
+800C8E38	CreatureStartPositions	803E8284 / 803E82A4 from level +0x68 or the "start" spline (world +0x195C)
+800A489C	CreatureSpawnPlayers	AddCreature(type, 1) per 8040B024 / level +0x34 entry into 801D5338
+800A39A8	CreaturePlace	position from 803E8284, angle 803E82A4 with the start spline (mode start)
+800A8FF4	CreatureUpdateMatrices	scale, RotY(+0x27E + 0x8000), translate -> +0xC8 (by mode +0x107E)
+800AA92C	CreatureDraw	per creature without +0x208 0x800: 800A8DAC
+800D04BC	CreatureAlloc	800950D0 + defaults; +0x20C |= 0x80080000; DAT_8040B058
+800950D0	CreatureRecordAlloc	first of 0x40 records with +0x20C bit 31 clear
+8002A948	NuGHGReadEx	.chg reader (nuhgobj.c line 0x3BB "Scene file out of date")
+80024F68	NuHGobjDrawLayers	rigid specials at joint x world, skinned via 80013124
+80018F78	NuHGobjPose	joint matrices (rest pose: local x parent)
+8002BB60	NuGeomSkinCopy	CPU skinning of a geometry's positions (s16 / f32)
+8000B080	NuSin	u16 angle polynomial
+8000B144	NuCos	u16 angle polynomial
+8000E3C0	NuMtxRotateY	m = m x RotY
+8000EEDC	NuMtxMul	out = a x b
+80018D00	NuAnimLoad	load an animation file (.ca3 / .can / .cbs)
+80018DA8	NuAnimDataLoadBuff	animation file fix-up (ANI4 offsets; old format relocation)
+800215F0	NuAnimLength	animation length in time units (ANI4 +0xA)
+80020BC8	NuAnimDecodeAni4	ANI4 keys of a joint range at a time
+8001B22C	NuAnimComposeAni4	ANI4 keys -> model-space joint matrices
+8001BD70	NuAnimDecodeAt	decode entry (time - 1) into 80407C38
+80019248	NuAnimPose	pose of an hgobj from one animation (ANI4 or old format)
+8000D010	NuMtxRotateXYZ	rotation matrix from three u16 angles
+8000EFE0	NuMtxMul33	3x3 product, translation cleared
+8000E1BC	NuMtxScaleRows	rows 0..2 x s[row]
+8000DFB8	NuMtxScaleColumns	columns 0..2 scaled
+80093654	CharAnimStateUpdate	creature anim state update (change / blend / advance)
+80093428	CharAnimAdvance	anim time advance (speed, loop / clamp, ping-pong)
+80095558	CharAnimStateInit	anim state set to one anim from its start
+800944CC	CharAnimDrawPose	creature pose for draw (simple / blended)
+800A696C	PlayerPadStick	pad / AI stick + mover; AI: +0xF10 / +0xF14 speeds, +0xF28 0x20000 catch-up flag
+800E8B1C	CreatureMoveOnFoot	on-foot mover (turn toward stick + camera yaw, velocity ease)
+800FD538	JediAnimCallback	jedi anim choice (fall / idle / state / locomotion)
+800FC98C	GenericAnimCallback	generic creature anim choice
+800F8414	ChooseLocomotionAnim	tiptoe / walk / run anim by pad speed
+800F8618	HoldRunAnim	keeps the run anim 0.1 s after slowing
+800FB26C	StateAnim	forced anim (+0x7A2) or the AI state's anim
+800CFF84	TurnAngle	(rate, cur, want): cur + wrapped(want - cur) x min(rate x frame time, 1)
+800CFF58	AngleDiff	wrapped 16-bit angle difference
+80095688	AnimTravelSpeed	anim record +0x20 travel speed
+800956C0	AnimPlaying	anim record of the anim playing
+8004C538	TerrainLoad	gamelib/terrain.c: .ctr / .ter into the terrain arena; platforms from the display scene's instances
+8004D4D0	TerrainPlatformsSave	platforms' old matrices, before the scene update
+8004D600	TerrainPlatformsUpdate	platforms moved; active by the camera 80313268
+80059300	TerrainSweep	creature move: slide delta against walls / floors / platforms (S = 8040AE5C); skipped (+0x1065 kept) for a grounded move below arg 1
+8005A320	TerrainSetContacts	contact list for the next sweep
+8005A42C	TerrainSetLevel	terrain record of the world (+0x1C4) -> 8040AE4C
+8005A43C	TerrainLastPlatform	platform of the last sweep / floor query (-1 none)
+8005A470	TerrainFloor	floor height under a point (2000000 none), normal -> 80348074
+8005A560	TerrainReset	terrain state reset at level start
+8005A5B0	TerrainFloorType	surface type of the last floor (-1 none)
+8005A8D4	TerrainSetMoveScale	vertical move scale 8040A600
+8005A8DC	TerrainSetCacheTol	gather cache tolerance 804083AC
+800A76AC	CreaturePosition	creature move: terrain sweep, velocity from the slid delta, floor + surface
+800E6638	CreatureGravity	(hover, rate, c, p4, p5): the vertical velocity; hover eases toward floor + height
+800D2C5C	CreatureFloorRecord	the floor record: +0x107A, surface, normal, mirror (+0x107F / +0x1040), flagged surfaces
+80095BA0	SocksBuild	build the level's camera socks from sock_* splines (world +0x2DC)
+80096824	SocksFinish	socks pass after the config blocks
+80098D48	SocksConfigure	parse the config text's sock_start .. sock_end blocks
+80098190	SockTrack	a creature's sock record (+0x600): sock / segment / fraction at a position
+80098858	SockTrackAngles	the sock's angles into AI +0x14C
+8009AFE0	SockCamera	camera eye / target / blend / seeks / shake from the camera's sock record
+8009CAB4	SockBitSet	bitset set at sock +0xD8
+8009CAEC	SockBitTest	bitset test at sock +0xD8
+800AFF58	GameCameraReset	camera record reset at mode start
+800ACAF8	CameraFollowPoint	the point the game camera follows (held things pull it by distance from the camera)
+80029050	NuGScnUpdate	instance animations advanced by dt frames and evaluated (LBAI records)
+800286B4	NuGScnReadInstAnims	LBAI: instance animation records (0x60), instance +0xC4 -> record
+80028860	NuGScnReadAnims	BILA: the scene's format-2 animations (offsets resolved in place)
+80028444	NuGScnReadTexAnims	0SAT: animated texture set
+80028B88	NuGScnReadPortals	TROP: portal set
+80016944	NuAnimTimeOf	format-2 time -> block, key byte / mask
+80016C84	NuAnimCurveValue	format-2 curve value (Hermite between keys, or stepped)
+80018558	NuAnimNodeMatrix	format-2 node matrix: rotation, scale, translation, z mirrored
+80018A70	NuAnimInitBits	bit-count table 80313150, then 8001BD28
+8001678C	NuAnimRelocate2	format-2 animation relocation (.can); builds the bit-count table
+8000B264	NuFloor	floor
+8002A5D8	NuGScnUpdateEnd	empty
+8005A7F8	TerrainPlatformMatrices	platform i -> its record (old matrix) and its +0x40 matrix
+8000D364	NuMtxInv3x3	3x3 inverse, row 3 = (0, 0, 0, 1)
+800581A8	TerrainSweepCarry	sweep start moved with the platform the creature stood on (rider table +0x198)
+800570DC	TerrainPlatformPush	push from a moving platform (old -> new transform, x1.3)
+8000E918	NuVec4MtxMul	4-vector x row-vector matrix
+8000C700	NuVecMtxRotate	3-vector x the matrix's 3x3 rows
+8000B024	NuAngleDiff	signed 16-bit angle a - b
+8000B00C	NuAngleAdd	signed 16-bit angle a + b
+801031E0	CreaturePushers	moving specials push the creature (+0x210 / +0x218, platform +0x1090)
+8010438C	PushersClear	pusher list emptied (802E231C = 0)
+8010439C	PushersAdd	pusher list entry {special, centre (800136CC through the matrix), r, platform}
+800D3814	CreatureBox	creature mid +0x90 and box +0x188 / +0x194
+8000C1B8	NuLineBoxClip	line a -> b vs a box grown by r in a matrix frame; hit point in box frame
+8000BE70	NuBoxOutcode	outcodes 1/2/4 at or past hi, 8/0x10/0x20 at or below lo
+8000BF0C	NuLinePlaneX	point of a line on the plane x = v
+8000BF70	NuLinePlaneY	point of a line on the plane y = v
+8000BFD4	NuLinePlaneZ	point of a line on the plane z = v
+80013618	NuSpecialBox	special's model-space box (instance +0x80..+0x98)
+800136CC	NuSpecialRadius	the instance's sphere radius (+0xAC), centre +0xA0
+8000ED80	NuVecMtxPoint	3-vector point x row-vector matrix (with translation)
+8005A65C	TerrainPlatformEnable	platform i's group in (+0x2C = 1) or out (-1) of the collision
+8000EDF8	NuVecSub	a - b
+8000EE58	NuVecLenSq	|v|^2
+8010CD84	ConfigureLevel	level config text sections (obstacles from LAB_8010E7F8 into world +0x238 / +0x23C)
+8001384C	NuSpecialAnim	special's animation record (display scenes: instance +0xC4)
+80013380	NuSpecialTranslation	special's translation (matrix row 3)
+80108700	ObstacleClearWords	obstacle record +0x10 / +0x14 = 0
+800E3928	LevelSoundUserAdd	add a sound user to world +0x1998 (id or name, count up when listed, 64 max)
+8006B244	SoundIdByName	sound id by name (hash into the sound table DAT_8040AEEC)
+80105DEC	ObstaclesReset	obstacle reset: part platforms (+0x32, 800135B0) when the terrain exists
+80105884	ObstaclesLevelStart	level start: part positions; stops every part's animation
+8010682C	ObstaclesPushers	shove parts with a playing animation and a platform -> pusher list
+801070BC	ObstaclesUpdateDoors	per frame: door obstacles
+801056B0	ObstaclesLockTargets	lock=interface doors mark the obstacle at their lock spline's first point (+0x18 |= 0x10000000)
+8010500C	ObstaclesChainsReset	chains: +0x250 / +0x290 cleared; link 0 shown, later links hidden (0x20000); lengths
+80013350	NuSpecialPosition	special's position (instance +0x30, else object +0x30)
+8001E430	NuPortalRoomOfPoint	portal room holding a point (two rooms: the side of their shared portal), -1 none
+80005908	NuFileReadShort	signed 16-bit value from a file
+80106A30	ObstacleOpen	door open (delay -> +0x8C; parts restart at rate0; DoorOpen / SwPPad / DPanelAct; camera trigger)
+80106CD8	ObstacleClose	door close (door_close_delay +0x90 first; parts backwards; DoorClose / DPanelDis)
+80106EE8	ObstacleAllPlayers	all_players door: open when every player is near, close when every one is far
+80106128	ObstacleCameraTrigger	obstacle camera spline (800B0120 / 800B01C4)
+800132C8	NuSpecialMoving	special instance +0xB8 bit 0x80
+80013268	NuSpecialSetMoving	special instance +0xB8 bit 0x80 set / clear
+800135B0	NuSpecialPlatform	special's terrain platform (instance +0xC0)
+800BA244	ObstaclePartAnimRestart	instance animation stopped at time 1.0 and evaluated there
+800BDF60	MaulBStart	Maul_B +0x18: obstacles a2..a17 (ten doors) into 803EAE44..68
+80118478	ObstaclesDoorTriggersConfigure	config pass: doortrigger_start blocks (door=, trigger=, force_name=, no_finish) -> world +0x248
+80107828	ObstaclesUpdateDoorTriggers	per frame: door opens (unlocked) once all its trigger pads are opening
+80107740	ObstaclesUnlockAll	debug menu: locked doors open at once
+80108E6C	ObstacleFindByName	obstacle record by name (case folded)
+8012724C	ForceFindByName	force object by name (world +0x58C list)
+80107A6C	GadgetStart	gadget start: part animations play (auto: not ,stop parts), cut scene, camera, sounds
+80107DA4	ObstaclesUpdateGadgets	per frame: gadgets by delay / auto_start / anim_trigger parts / trigger sock; magnet
+80105194	ObstacleChainLinkDone	chain link finished: plain parts stopped past their start (not all looping)
+801052F0	ObstaclesUpdateChains	per frame: a finished chain link hides, resets, and the next link shows
+80105500	ObstacleChainSetLink	restart: a chain's links reset, the given link shown
+80107BFC	GadgetFinish	gadget straight to its end (animations at FLT_MAX / 1.0 looping)
+801093A4	ObstacleForceRelease	a record's parts let go of their force objects (8011FB44)
+8011E9C4	CutSceneQueue	queue cut scene i (DAT_80409940) when world +0x5EC[i] != -1
+801177C0	BlowupsConfigure	config pass blowup_start..blowup_end -> world +0x5D4 (force object, parts, explosion)
+801271A0	ForceAlloc	force.c: the record / list memory (+0x58C, +0x594, +0x598, +0x59C, +0x5CC, +0x5D0)
+801270F8	ForceInit	force.c: visibility bits cleared, table reset (80127FBC), <base>.for read (80127770)
+80127770	ForceReadTable	the .for table reader (little-endian stream, versions < 0x13)
+80127FBC	ForceTableReset	the .for table entries: inst = type = -1; +0x584 / +0x588 = 0
+8011F17C	ForceBuildRecords	force records from the table: special, position, portal, box, range, shadow/decal/b
+80126FDC	ForceLevelLoad	level load: records' +0xE0..E8 = -1, 8011F17C, 804005EC.. cleared
+8011FCCC	ForceReset	mode start after a world start: records rebuilt and reset, then 80105A04
+80105A04	ObstaclesLinkForce	obstacle trigger parts -> their force records (else special cleared); gadgets off
+80066498	NuGScnInstanceByName	display-scene instance whose name matches the first 0x13 characters
+8006F0BC	PtlOpen	the .ptl reader: open + first 0x1000 bytes
+8006F71C	PtlReadByte	1 byte
+8006F7E8	PtlReadBytes	(dst, n)
+8006F8A8	PtlSetSwap	DAT_804087D4
+8012228C	ForceUpdate	per frame: every record's factor, animation, done / back, position, box and centre
+80125108	ForceHold	a held record's step: types 5 / 9 animation (80124930), type 0 shake, b part, hit
+80124930	ForceHoldAnim	types 5 / 9: play forward; at the end done, t68 = entry +0x20, user let go
+801258B4	ForceDraw	level draw: the records' drawn marks (+0xC0)
+801269AC	ForceNearby	first call of 800D197C: the list of drawn (or type 0x1A) records creatures may pick
+800F3A84	CreatureForceUse	a player (or AI) using the Force: pick, press, hold, release
+80126F7C	ForceCreatureReset	a creature's Force fields reset (target -1, timers, blocked bits)
+801268CC	ForceComplete	a record marked done (type 8: every member of its group)
+8011FB44	ForceReleaseForReuse	record back to unused: flags &= 0xFC7C, factor 0, timers from the entry (type 8: the group, returns 1)
+80126D14	ForceShake	type 0 hold: position jitter +-0.025
+80126EC8	ForcePlace	an instance placed at a position (matrix translation)
+80126E74	ForcePlaceOwn	the record's instance at the record's position (+0x70 = +0x30)
+800B9ED4	GameRand	rand: seed 0x3039, x = (x * 0x24CD + 1) & 0xFFFF
+800E6BF8	CreatureFrameClear	the control callbacks' per-frame clears; +0x820 light off
+8012708C	ForceYawTo	yaw from a position to the record (animation translation, else +0x70)
+800D51E4	CreatureNearFloor	floor within max(+0xBC / 0.225 x 0.025, 0.025) below the collision centre (+0x285 bit 1)
+8012184C	ForceGroupUpdate	type 8: a record's group once a frame (DAT_8040052C): back when let go, done members wait
+80123B34	ForceGroupHold	type 8 held: every member forward; stopped past its start = done (0x100 when no wait)
+801220A8	ForcePush	type 0x1A pushed (+0x20 & 2): animation to its end (factor -> 1) or entry +0x20 wait, then ForceBreak + rumble
+80120EF8	ForceBreak	record broken: hidden, 0x101, decal shown, blowup parts / debris / minikit / explosion, studs, DAT_803ED4B0 bit
+801276E4	BlowupOfForce	the blowup whose word 0 is the record, and its minikit ordinal (flag 8 blowups before it)
+80123E98	ForceSlideHold	slide (types 10, 0x14..0x18) held from its start: forward by the area's length, at its end pushed on the stack
+80124438	ForceSlideHoldBack	slide taken at its end and held: backward by its +0xB8, back at its start popped off the stack
+80126A84	ForceAreaPush	slide record on its area's stack: +0xBD place, +0xB0 below, +0xB8 length below, length += size
+80126B44	ForceAreaPop	slide area's top off: length -= size, count - 1, top = old top's +0xB0
+80126A54	ForceAreasClear	8 areas: count, members, full, length = 0
+80126BF0	ForceAreaReverse	a slide area's top record turned back: & ~1, playing, factor 0, | 0x80
+8012676C	ForceAreaStackCheck	level check: an area's stack against DAT_803EAEC4's records -> 8013F0AC
+801205AC	ForceSaveState	world +0x1B4: done records (+0xE0) and each area's stack (+0x140 / +0x150)
+80059C44	TerrainLineCheck	terrain line (radius, start, move, flag): hit byte (+0x88), move shortened; DAT_8040A5D0 = hit platform
+8005A82C	TerrainHitPlatform	DAT_8040A5D0: the last line check's hit platform, -1 for static terrain
+8005A5F8	TerrainPlatformOfId	platform whose +0x4A is the display instance id (+0xC0) and with a matrix, else -1
+80109314	TubesUpdate	per frame: each tube enabled when its Force record is done / released and its chain is at its link
+8010443C	ZipupsUpdate	per frame: each zip-up enabled as the tubes
+8011A0EC	ConfigureTubes	tube_start..tube_end: 3-point spline -> centre, radius^2, bottom, top; speed=, trigger_force, trigger_chain
+80118A44	ConfigureZipUps	zipup_start..zipup_end: 3-point spline, force=, trigger_chain
+800EC0A0	CreatureTubeCheck	creature in / out of a tube: AI state 0x15, +0x7CF the index
+800EBF2C	ZipupMarkersDraw	special world +0x174C at each enabled zip-up's point 0 (char flag 0x1000000 present)
+80108DA8	ObstacleChainStep	world +0x250[chain]: the chain's current link
+800EB958	CreatureZipupUse	generic callback, char flag 0x1000000: take the nearest zip-up (button 0x80), climb to point 1, jump off toward point 2
+800ED648	CreatureJump	the jump: states 0..4, 0xE, 0xF; landing; +0x7A2 reset at its end
+800FB024	CreatureJumpAnim	state 0's anim: +0x7A0 or by kind (+0x7BE); fall anim after the jump anim (+0x7D8)
+800FC72C	ControlCallbackGeneric	the generic control callback (char +0x14): gravity, tube, jump, zip-up, Force ...
+80092E18	CharAnimTime	(t, 0, type, idx, mode): time left (len - t) / rate; mode 1 from 0: (len - 1) / rate - record +0x10
+800E356C	CreatureJumpSound	jump sounds by kind
+800E6208	CreatureLandSound	landing sounds
+800FC5C0	FallLanding	state -1 after a fall >= 0.2 s: landing anim 0xC / 8 / 0x59, state 1
+80103680	CreatureLookAt	look-at request: key/point +0xFFC/+0x1000, prio +0x1088, random hold (time/rest)
+8010624C	ObstacleStart	obstacle +0x1F = 1, parts at +0x10, state 1 when 800BA1E8; sounds, camera, rumble (callers 800BC4FC, 80106398, 80108DB4)
+80108DB4	ObstaclesLandedOn	a player's jump again on landing: obstacles (+0x22 0, not started) with ter_type = the floor's +0x7E7 start (8010624C)
+800D1174	CreatureSafePosition	the last safe position +0x1C4 (ground, floor, no platform, safe surface)
+800ED4A0	GrievousSpin	Grievous' flip: state 0x25, +0x714 counts while anim +0x7A6 plays; A held spins again, else -1 and stop
+800FCD28	JediControl	the Jedi control callback (char +0x14): 800ED4A0 (0x4A), 800ED648 mode 0xB (0x71: 0), Force use, attacks
+800956DC	AnimEventTime	(slot, idx, i): event time i (0..3)
+80095630	AnimStatePlaying	(state, idx, to, from): the anim record playing idx (or blended to / from)
+800AC658	CharJediAttackSpecial	type 0xD in areas 9 / 0xB with free play off
+800ED214	WeaponDrawFade	+0x7CC 1 / 2: +0x6BC toward 1 / 0 at 5 a second, then +0x7B4 = 1 / 0
+800EFE7C	WeaponDrawState	state 8 (drawing the weapon): +0x7CC = 1 once the stick moves, sounds; anim 0x13 timing
+8012DC18	ScpActSetSide	+0x208 bits 1 / 4
+800F01C4	WeaponPutAwayState	state 7 (putting the weapon away): anim 0x12, state 8 mirrored; run out +0x7B4 = 0
+800F0504	JediSpinState	state 0xA: type 8's spin after anim 0x3C; then B held -> 0x1C, else -1
+800F06D8	JediBlockStart	state 0xD with a random attack anim; bullet / pick / attacker timings
+800F08B0	JediBlock	(c, attack pressed, held, jump pressed): block targets, state 0xD timers, back flip
+800F3608	JediAttackBehind	(c, attack pressed, held): state 0x13, anim 0x2D at a target behind within 0.7 (0.9)
+800F22E4	JediCombo	(c, attack, held, jump, Force pressed): combo state 5, draw and put-away entries
+800ECE68	PickAttackTarget	(r, c, turn, mode): +0x678 creature (2) / +0x2F4 (1) / +0x640 Force object (3)
+800ECAE8	TeamTargetBehind	nearest team-bit creature behind the stick direction -> +0x678
+800ECC68	PlainAttackTarget	(r, c, mask): nearest creature with +0x20C mask within r
+80102BE0	JediPreControl	before the control callback: +0x7E0 = 6 (-1 in states 7 / 8 / 0x11)
+800F13BC	WeaponHits	(c, blade, fx): the blade's creature tests, knockback, sparks, 800F0E34; Force objects 80125EA8
+800F10B4	BladeEnds	(c, ab, k, &kk): the slot locators info +0xD2 + 2kk / +0xD3 + 2kk (type 8 swaps); needs a pose
+800F0E34	CreatureHitBy	(c, t, mode): block test by yaw, deka 800D4810 or 800D407C
+800D407C	CreatureTakeHit	(attacker, t, dmg): hit points, reaction, death; 2 killed / 1 hurt / 0
+800D4810	DekaShieldHit	a hit on a deka shield: 8012CD28 for a player, impact sound, hits left (+0x7D6), flicker
+800D4F18	CreatureKilledBy	empty in this build
+800D3704	CreatureHitReact	non-players: anim 0x43 / 0x44, state 0x19 for its time; else resets with +0xF24 & 2
+800D3054	CreatureKill	(c, how): death effects, +0x28F 3 / 1, resets, +0x1034 / +0x1038, others let go
+800D05E0	CreatureRemove	bit masks cleared, 80095128 record cleared, count recomputed
+800D0964	CreatureDeadUpdate	the dead: +0x1034 to +0x1038, then removed (non-players) / respawn wait
+800A2F94	CreatureAIReset	AI state reset (state -1, timers, anims -1, +0x7E3 random)
+801261FC	CreatureSpecialCancel	(c, p): state 9 releases its record, 0x1F frees its creature, then 80103590
+800ABA78	CreatureSpecialCancel0	801261FC(c, 0)
+801259FC	ForceSmack	(c, rec, p3, holder, mode): a Force object hit by a weapon
+80125EA8	ForceWeaponHit	(r, c, pts, n, lo, hi, p7, p8, mode): nearest drawn record the points touch
+8002B49C	NuHGobjLocatorMatrix	(hg, i, world, joints, out): locator x joint x world
+8002B518	NuHGobjLocator	(hg, i): the locator record through the map (+0x2C), null when 0xFF
+800CFEE8	InEllipsoid	(a, b, c, d, centre, q): horizontal a + c, vertical b + d
+800D5408	CreatureInState24	+0x7DF == 0x24
+800F1ECC	SaberLight	the player's light at the blades' middles, saber colour, radius by the blade's extension
+80086A04	AISysLoad	(alloc, end, 0x19000, scene, dir, name, "ai"): levels\dir\ai\name.ai2 -> world +0x2E8 (0x138C bytes)
+8012A138	AISysReadTail	(aisys, version): link flags converted (v < 12), then a named tail ("LEGO")
+8012CE74	AICharTypeByName	(name): stricmp against the character entries' +0x0C, 0xFF none
+8012C884	AISysModeStart	(aisys): level scripts, 800A4C78, 800A53DC
+800A4C78	AISysMakeCreatures	every spawn record's members made inactive (+0x346, groups)
+800A53DC	AISysActivate	once: each record's creature placed now, after a wait, by script or never
+800A4E68	AICreaturePlace	(c, aisys): placed from its record / locator with the formation offset; active
+8008F180	AIGroupNew	(dx, dz, speed, aisys, cols): the first free group slot (aisys +0x30, 16 x 0x134)
+800868B4	AIGroupAdd	(group, c): member n = +7 (< 16, 4 rows); c +0x390..+0x396
+80129CCC	AISysUpdate	(aisys): path masks, one area (80129F6C), level scripts
+80129F6C	AIAreaUpdate	(area): the live creatures inside (+0x30 / +0x34 mask, +0x2A kinds)
+800B4DF0	LevelModeStart	the level's mode start: turrets, AI, player scripts; the map's arrival camera (800B01C4)
+800B43F0	GameStateReset	a new game: the progress block cleared (options kept), difficulty (byte 1) 5
+800ABCC8	PadPlayersFind	DAT_80409004 / 80409008: the first and second pad-controlled players
+800A34B0	CreatureFloorProbe	the floor under +0x6C (8005A470) and 800D2C5C's surface
+800A3224	CreatureSpawnResets	800A30A8, push, anim 1, timers, +0x20C &= ~0x40000
+8006F28C	PtlReadFloat	4 bytes, swapped with DAT_804087D4
+8006F37C	PtlReadInt	4 bytes, swapped with DAT_804087D4
+8006F55C	PtlReadShort	2 bytes, swapped
+8007E3CC	AIScriptsLoadFolder	(folder, .., aisys): <folder>\script.txt, each .scp (8007D248)
+8007D248	AIScriptParseFile	one .scp through the nufpar tables 801BC068 / 801BC040
+8007BFD8	AIScriptParseConditions	if Word ["arg"] op value [goto State | and] lines to "}"
+8007C534	AIScriptParseActions	action words and their arguments to "}"
+8007C8A4	AIScriptParseState	STATE <name>: Base first; reads to EOF (states nest)
+8007CAFC	AIScriptParseParam	PARAM <0..3> <name> <value>
+8007CE54	AIScriptParseRef	REFERENCESCRIPT: Script= / ReturnState= / Source= / CONDITIONS
+8007CC34	AIScriptParseDerive	DERIVEFROMSCRIPT (unused on the disc)
+8007E064	AIScriptDeriveMerge	DERIVEFROMSCRIPT's merge
+8007E97C	AIScriptsLink	(aisys): conditions parsed, Base kept, references resolved (level, then global)
+8007E550	AIScriptLinkRefs	references by Source (level / global / default); bad script-level ones removed
+8007ECB8	AIScriptSet	(aisys, rec, ctx, spawn, name, state, default): script, params, state
+8007EBD0	AIScriptGotoState	(ctx, name): the state by name as pending
+8007F354	AIScriptTick	(dt, aisys, creature, rec, ctx): references, actions, conditions
+8007EFA0	AIScriptEvalConditions	an and-chain list; PreviousResult keeps the last value
+8007F130	AIScriptTakeRef	a reference whose conditions hold and whose Base leads elsewhere
+80083754	AIScriptFind	(aisys, name, ..): level then global list
+800838EC	AIScriptRestoreState	back to the state before Initialise
+80083958	AIScriptArgValue	(ctx, text): a PARAM by name / param<n>, else the number
+8008EE48	AIMessagesInit	(.., 0x40): DAT_80408F58, 64 x 0x2C
+8008F968	AIMessagesClear	on an area change
+8008FA44	AIMessageGet	(name): found or made (32 characters, case-insensitive)
+8008F7A0	AIAreaByName	(aisys, name): an area -> index + 1 (0 none)
+8000C038	NuRandFloat	random 0..1
+80083A6C	ScpCondTimer	ctx +0x24
+80083A74	ScpCondRandom	
+80083CA0	ScpCondInTriggerArea	the context's creature in the area
+800840FC	ScpCondGotTriggerArea	
+8008415C	ScpCondPlayerInTriggerArea	DAT_80409004 in the area
+800842A4	ScpCondEitherPlayerInTriggerArea	DAT_80409004 or 80409008
+801373BC	ScpCondMessage	the message's value (parse 80137370)
+80137370	ScpParseMessage	
+80137A80	ScpCondFreeplay	DAT_804091F8
+8013596C	ScpCondObstacleChainPhase	chain step + 1.0, else -1.0
+80135948	ScpParseObstacle	80108E6C: the obstacle by name
+8013B0BC	ScpActSetObstacleChainPhase	phase=: 80105500 (not ported)
+8007F8A8	ScpActIdle	mintime= / maxtime= / a time; 0.01 s
+80084C88	ScpActSetState	pending state; never done
+80084D24	ScpActResetTimer	
+8013287C	ScpActSetMessage	name= / value= / increment= / decrement=
+80137EAC	ScpActActivate	a waiting creature placed (800A4E68)
+80130820	ScpActDontPush	game-list action: +0x20C bit 30 on one creature or listed-type AI creatures
+80085294	ScpActDontPushSys	system list (shadowed): +0x20C 0x40000000
+80085328	ScpActCanSeeBehind	+0x20C 0x100000
+800850D8	ScpActFlatTerrain	+0x20C 0x8000000
+80085200	ScpActDontUseShadowTerrain	+0x20C 0x2000000
+80084EA8	ScpActIgnoreWallSplines	+0x440 0x1000000
+800853BC	ScpActRequiresLOS	+0x440 0x2000
+8013A494	ScpActCannotBeSeen	+0xF28 0x8000000
+80137F84	ScpActSetDefensive	+0xF24 0x20000000
+8013B2C0	ScpActCanShootOffScreen	+0x105C 4
+8013B1FC	ScpActCanOpenDoors	+0x105C 1
+8013B448	ScpActKeepWeaponOut	+0xF24 0x10000000
+8013B520	ScpActSnapWeaponOut	AI +0x7B4 / +0x6BC, keep_out=
+80139B48	ScpActBreakFormation	group +0x50 &= ~0x10000000
+80081068	ScpActSetViewDistance	+0x234 (path creatures)
+80081554	ScpActSetHearDistance	+0x238
+800813B0	ScpActSetMaxViewHeight	+0x23C
+8008120C	ScpActSetMinViewHeight	+0x240
+801305D0	ScpActSetInvulnerable	game-list action: +0xF28 0x10 (0x8000 take-hit anim) on one AI creature or listed types
+80139E14	ScpActSetHitPoints	+0x1085 / +0x1084
+8013A530	ScpActSetVisibility	a scene special shown / hidden
+80081E00	ScpActSetLocatorSys	system list (shadowed): +0x39C for path creatures
+8012E2F4	ScpActSetLocator	game list: +0x39C; personal / indexed / nearest / random=
+8012E5DC	ScpActSnapToLocator	the creature placed at a locator
+80084D40	ScpActFacePlayer	+0x43C = the lead player's position; timed
+8012D23C	AICreatureByName	(aisys, name, ai_only): spawn name / character file / player names
+8008F720	AILocatorByName	(aisys, name): aisys +0x24 records of 0x3C
+8000C124	RandomInt	(seed or 0 = DAT_80407B48): Park-Miller, xor 0x75BD924
+800ABA9C	CreatureSnapToFloor	(c, mode): onto the floor +0x220; vel y -1
+8008F57C	AIRecSetPath	(rec, path): +0x10C and its node mask +0x168
+8008B204	AIRecSetLink	(rec, pos, link, n): +0x110
+8008F45C	AISetDestination	(dist, radius, rec, pos, path ref, mode): +0x170..+0x198, +0x1A0 mode bits
+8008A04C	AITrackLinks	(aisys, c, rec, n, grounded): which link the creature is on
+80089440	AITrackLink	one link tested; the nearest corridor point +0x124
+8008ACD8	AIPointOnLink	a point inside a link's corridor and height range
+8008A370	AIPathNodeDistance	route distance between two nodes (two-entry cache per node)
+8008B79C	AINextLink	the next link toward +0x130 by the path's table
+8008CF0C	AIRouteAnchor	mode 1: the anchor +0x80 along the path
+8008EAC4	AIAnchorByMode	the anchor by +0x1A0's mode, then the mode cleared
+8008794C	AICreatureUpdate	per creature: tracking, script, anchor, the point walked to +0x90
+800820DC	ScpActGoToLocator	walk to a locator; waittime / mintime / maxtime, on_ground, xz_rangecheck
+80081B7C	ScpActGoToOrigin	walk back to the spawn record's place
+8012D0A4	ScpMoveSpeedWord	RUN / WALK / TIPTOE -> record +0xB0 = 0 / 1 / 2
+8000AEC4	NuASin16	asin as a 16-bit angle
+800A3650	AICreatureLinkFlags	+0x44C from char +0x40 / +0x04
+8013C4F4	ScpActFollowPlayer	game list: the lead player's path point, mode 1
+8007FF9C	ScpActFollowPlayerSys	system list (shadowed)
+80085628	ScpActFollowPath	wander the path: mode 4
+8008E650	AIAnchorWander	mode 4: a random link at each node, back at dead ends
+8000C0C0	RandomStep	DAT_80407B40 x 0x19660D + 0x3C6EF35F, returned
+8008BCC0	AILinkCorners	(aisys, rec, c, L1, L2): the corner points +0x14C / +0x158
+8008BA28	AILinkCornerSide	one side's tangent lines met (8000CED8)
+8000CED8	NuLineClosestParams	(p1, d1, p2, d2, &t1, &t2): closest points of two lines
+8000EE1C	NuVecCross	(out, a, b): a x b (paired singles)
+8000E7E4	NuMtxDet3	3x3 determinant (rows of 4 floats)
+8000CA1C	NuVecScale	(out, in, k)
+80127FF8	AIAwareness	(dt, aisys, listed, goodies, baddies, union): aware masks, targets, opponents
+8008FCD0	AINearTable	(table, pairs, goodies, baddies): who senses whom, line of sight
+8008FB18	AILineOfSight	(radius, max, from, move, ..): terrain in steps of 5
+8012CD28	AIPlayerAttacked	(player, pos): DAT_8040B010 / 804017EC
+8008454C	AICondGotOpponent	record +0x64 set
+8008E494	AIAnchorNearPath	anchor mode 2: the path point nearest the destination's circle
+80095038	CreatureArrayAlloc	(size, ..): the 0x218 header + 64 records
+8000CCA4	NuVecDist	(a, b, &v): |a - b|
+8000CD68	NuVecDistXZ	(a, b, &v): x / z distance
+8012FD28	AIEngageOpponent	EngageOpponent: ranges, destination modes 1/2/3, the attack button on a timer
+80084578	AICondOpponentIsAThreat	record +0x64 set and +0x1A0 0x100000
+800CC284	CreatureHasForceKind	character flags & {8, 0xC}[i] == mask and type != 0x4A
+8000CD08	NuVecDistSq	(a, b): squared distance
+800F99D4	CreatureGenericShoot	generic control's shooting: kind, draw / put away, anim 0x19 / 0x42, +0x7BC
+800F9374	CreatureShots	level draw: each drawn creature's +0x7BC shot fired
+800F87C4	CreatureFire	muzzles, aim, auto target, lead, spread -> BlastSpawn
+800B6D94	BlastSpawn	a bolt in the 803E8690 table
+800B7870	BlastsUpdate	bolts' flight, terrain tests, hits, ends
+800B7F70	BlastsDraw	bolt + glow specials (world +0x76C), off-view drop
+800BA444	BlastsClear	bolt table emptied
+800B5D00	BlastColour	colour by kind (804091C4..)
+800D4A50	CreatureAutoTarget	nearest other-side creature in a cone
+800BA584	AimLead	target point led by its velocity (3 passes)
+800CFE08	AimAngles	vector -> yaw / pitch
+800AC058	PadRumbleShot	(pad, n): a shot's rumble
+8000DD40	NuMtxSetRotX	
+8000DDD0	NuMtxSetRotY	
+8000E318	MtxTurnX	local turn about x
+8000E498	MtxTurnY	local turn about y
+8000CA44	NuVecMulAdd	(s, a, b, out): out = a x s + b
+800B6078	BlastHitCreatures	a bolt against the creatures: deflect, ricochet, damage, push
+800B6BBC	BlastHitRecords	a bolt against the 8040AEFC records
+800B5DB8	BlastEndEffect	(b, pts, which, vel): the end effect by kind / owner / +0xE6
+800B5F34	BlastHitPlatform	BlastHit on a platform: breakable (world +0x578) or Force record
+800BA628	GameSpecialsFind	world +0x76C from table 801D5AA0 {scene, name} x 0x11F
+800BA6AC	GameSpecialsPlatforms	level-scene specials' terrain platforms (+0xC)
+8012647C	ForceRecordOnPlatform	first usable Force record on a terrain platform
+80103DC0	CreaturePickBlockAnim	+0x796 = one of anims 0x1D..0x1F, not the last
+800D4FDC	CreatureKnockDown	knocked down: state 0x1B for t seconds with anim 0x47
+80146F20	BlastHitFighters	a player's bolt against the Dogfight_A fighters (chris block records); first hit returns 1
+801408D4	TurretOnPlatform	turret by terrain platform (+0x6C)
+8006A6C8	DebrisLoad	(path, kind, scene): a .ptl into slot 0 / 1 / 2..7; records + placed emitters
+80069C40	DebrisReadRecord	(record, version, kind): one 0x418-byte effect record
+80069ACC	DebrisRecordCounts	+0x12 = particles alive at once (rate x duty x life x (+0x408 + 1))
+8006998C	DebrisNearestEmitter	the placed emitter nearest 803B6DF8 -> DAT_8040AEE8 (unread)
+8006AE9C	DebrisStopSlot	a slot's running emitters / instances stopped
+8006B03C	DebrisFreeSlot	a slot's emitters and records released
+8006B1E0	DebrisClearSlots	emitters free, slots unused
+800633A4	DebrisFind	(name, slot): effect id in the slot, then general / char; -1
+800911D0	EffectTableBuild	(alloc, end, size, named, names, slot): {id, name} x size
+8010BC60	LevelEffectsLoad	world +0x5E0 = <base>.ptl slot, +0x1B8 = its table
+800958F8	EffectAt	(table, id, pos): one burst (80063E14)
+80095A44	EffectParticles	(table, id, pos, count, vel): 80063F80
+800959D4	EffectTrail	(table, id, pos, count, a, b): 80063E40
+80095750	EffectCount	(rate, dt): rate x dt x 60 particles, fraction by chance
+800957E0	EffectCountPerFrame	(rate, dt): rate / 60 x dt x 60, fraction by chance
+80063E14	DebrisBurst	-> 8005F114
+80063E40	DebrisTrail	-> 8005FF74
+80063E64	DebrisParticlesStill	80063F80 with a zero velocity
+80063F80	DebrisParticles	-> 8005F254 with dt, count x 50 / 60, priority by +0x2E
+8006F1D8	PtlClose	the .ptl reader: close
+8006F63C	PtlReadUShort	2 bytes, swapped
+8006F7E0	PtlSetSource	1 disc, 2 memory
+8005CDF4	DebrisInit	pools (blocks, instances, timers, nodes), record 0 from 801BAFC0, materials
+8005CB34	DebrisTrashableSetup	block / timer / draw-node pools emptied
+8005D9C0	DebrisInstanceAlloc	an instance from the free list DAT_804083E0, or -1
+80060120	DebrisInstanceStart	(x, y, z, &id, effect): (re)start an instance, head of the wheel bucket
+8005EF6C	DebrisInstanceTimes	(t, instance): +0x15C..+0x164 from the record's on / off times
+8005F114	DebrisStartBurst	(&id, effect, pos, extra, vel, param): a burst instance (+0x104 = 1)
+8005F254	DebrisSpawn	(dt, effect, pos, vel, rate, matB, matA, priority, byte): this frame's particles
+8005FF74	DebrisSpawnTurned	(effect, pos, count, a, b, matA): matB = RotZ(a) x RotY(b), count x 60
+8005A8E4	DebrisGenBox	generator 0: box + age x +0x64
+80064CD4	DebrisGenBox2	generators 1..5: -> 8005A8E4
+8005ACFC	DebrisGenSpoke	generator 6: spoke by roll / yaw
+8005B0BC	DebrisGenSweep	generator 7: spoke stepped by +0x50 / +0x54
+8005B9DC	DebrisGenBall	generator 8: ball
+8005BE2C	DebrisGenGround	generator 9: box + type-5 ground-hit timer
+8005C29C	DebrisGenPlane	generator 10: box + type-6 plane-crossing timer
+8005B56C	DebrisGenCone	generator 11: cone
+8005C6C8	DebrisGenLobes	generator 12: spoke with +0x40A lobes
+80064CF4	DebrisMotionDouble	motion 1: vel.xz = 2 pos.xz
+80064D40	DebrisMotionIn	motion 2: vel.xz = -pos.xz
+80064D5C	DebrisMotionX4	motion 3: vel.xz = 4 pos.xz
+80064D80	DebrisMotionX16	motion 4: vel.xz = 16 pos.xz
+80064DA4	DebrisMotionSwirl	motion 5: swirl, life x (1 + rand / 1503238528)
+80064D10	DebrisMotionX54	motion 6: vel = 5.4 pos
+80062FF8	DebrisUpdate	(paused): clocks, timers, wheel
+80062DA0	DebrisRebaseClock	(clock): -800 past 900, with every time on it
+800621C8	DebrisEmitterCommands	current bucket: +0x250 / +0x254 commands from DAT_8038E7A0
+80062B38	DebrisWheelAdvance	instances wait +0x158 frames in the 32-bucket wheel
+80061454	DebrisTimers	(clock): the current timer bucket: 1 block life, 0/7 detached, 2/9 -> 3/8 pool, 5 ground, 6 plane
+800649FC	DebrisSetFrameTime	DAT_804083C8
+80064A50	DebrisSetEye	DAT_804083DC (800CA018: &DAT_80313298)
+80064A58	DebrisEyeDistance	distance to DAT_804083DC
+80064BF4	DebrisWheelBucketOf	the wheel bucket holding an instance
+80064C54	DebrisWheelUnlink	(instance, bucket)
+80064CA4	DebrisTimerAppend	(timer, list)
+8005EB80	DebrisInstanceStop	(&id): release blocks, unlink, back to the free list
+8005E80C	DebrisInstanceRelease	(&id): blocks to type-2/9 timers 4 buckets on, draw node cleared
+8005ECC8	DebrisRecordReleaseNodes	(record): its detached draw nodes released
+8006E3E0	DebrisShapeTable	(record): +0x2A8 from DAT_804083EC; gravity, UVs, 64 frames of corners A / C / B and colour
+80155684	rand	MSL rand: x 0x41C64E6D + 0x3039, & 0x7FFFFFFF
+8000C07C	NuRandFloat	(seed*): [0, 1) from seed x 0x19660D + 0x3C6EF35F
+8000C934	NuVecRotZ	(out, v, a): about z
+8000E540	NuMtxRotateZ	m = m x RotZ(angle)
+8005DA6C	DebrisSyncBlocks	(instance): blocks follow +0x10C; extra ones detach with type-0/7 timers and own draw nodes
+800622F0	DebrisWheelInstances	the wheel bucket's instances: range on/off, sounds, +0x14 steps, phases, bursts
+8005E2EC	DebrisBurstEnd	(&id): blocks detached for one life, instance freed
+8006497C	DebrisSetCurrentArea	DAT_8040840C = area (debris instances of another area stop)
+8006DA58	SfxWant	(id): mark a sound wanted (bitset DAT_803D45B8)
+8006B328	SfxPlayAt	(vol, pitch, id, pos): play a sound from the 803B6E08 table
+8006AD0C	DebrisStartEmitters	(slot): placed emitters in state 99999 get instances and their settings
+8010B5F0	DebrisNewMode	each new mode: 8006AD0C(level .ptl), 80075C78(.par), 8006497C(1), 8006638C(.anm)
+80064A04	DebrisFindEffect	(name, slot): 800631DC(name, slot, 0)
+800631DC	DebrisFindEffectSkip	(name, slot, skip): slot, then general / char, then any used slot
+800644E4	DebrisSetMatA	(id, z, y): matrix A = RotZ x RotY
+80064730	DebrisSetMatB	(id, z, y, x): matrix B = RotZ x RotY x RotX
+80064888	DebrisSetTimes	(t, id): 8005EF6C
+800648B4	DebrisSetCommand	(f, id, cmd, index): +0x258, +0x250, +0x254
+80064860	DebrisSetHits	(height, bounce, id, a, yaw): +0x260, +0x264, +0x25C, +0x25E
+800648D8	DebrisSetArea	(id, area): +0x270
+800648F4	DebrisSetPortalRoom	(id, scene): +0x272 room of the origin (8001E430), +0x27C scene
+80064E6C	AnmEffectsUpdate	(dt): scene-object effects table DAT_8038E840 (64 x 0x2D4)
+80066524	ObjObjectsUpdate	(dt): 8005A7A4's contact, each object's animation / effects / sounds, clock DAT_804085D0
+80065C14	AnmLoad	(path, scene): the level .anm (world +0x5E8): entries on scene specials
+80066328	AnmInit	the .anm table freed, count / loaded / active cleared (800CA018, boot)
+80066294	AnmFindSpecial	(name, scene): first special whose name matches 0x13 chars (case folded)
+8006624C	AnmSpecialPlatform	(special, scene): the special's platform id (800135B0), -1
+8006638C	AnmActivate	(slot): active when loaded with a scene (8010B5F0)
+800663D8	AnmDeactivate	(slot): active cleared (800CBF60)
+800663F0	AnmFree	(slot): entries with that file byte freed (count - 1 each), slot unloaded
+80065AE0	AnmRemoveEffect	(entry, k): effect k removed, later ones moved down
+800659B8	AnmRemoveSound	(entry, k): sound k removed, later ones moved down
+80065820	AnmNearest	(radius): nearest entry -> DAT_8040AEBC (its consumer never runs)
+80064A28	AnmFindEffect	(name): 800631DC(name, 0, 0)
+8006436C	DebrisSpawnMat	(dt, id, pos, rate, matB, matA): 8005F254 with zero velocity, priority by class
+8006648C	AnmFindSound	(name): -1 in this build
+80066494	AnmPlaySound	(pos, id): empty
+8006EB90	AnmDistanceObject	DAT_80408738 (never written: 0)
+8005A72C	TerrainPlatformDrift	(a, b, c, i): platform +0x54 / +0x60 / +0x64 (+0x58 / +0x5C zeroed when +0x54 was 0)
+800A1E64	WorldLoadAnm	"%s.anm" when world +0x5E8 == -1 and the file opens -> 80065C14
+80060F58	DebrisDrawPass	(.., pass): the class list's nodes: visibility, bounds / box test, wrap box, 80026F0C
+80060BF8	DebrisInstBounds	(record, instance): +0x280 radius, +0x284 box, +0x29C matrix (A + origin)
+80026F0C	DebrisDrawBlocks	(clock, x140, x144, x38, x44, blocks, table, mtl, mtx, mode): walk the tags, quads, geometry
+80026710	DebrisBlockQuads	(..): a block's 32 particles as billboard quads (age in 64 frames, depth >= x44)
+80019F58	DebrisWrapBox	(size): DAT_80313250 origin / DAT_8031325C size from the camera's 8 corners (801B15D8)
+800265C4	DebrisWrapPoint	(p): wrapped into the box DAT_80313250 / 5C
+8005D8BC	DebrisRateNodes	list DAT_80408414's nodes (+0x278): priority min(dist x 500 + prio, 65535)
+8005D6E4	DebrisSortStep	DAT_80408414: one node out of order taken out and reinserted
+8003A0E0	DebrisChainBlocks	(blocks, n): DMA tags, 2 = more follow (+4 next), 6 = last
+8001D02C	DebrisBillboard	(DAT_8021F9A4): rows from 801B1638 (x and z negated)
+80027DC8	DebrisDepthPlane	the billboard + DAT_8040AD70..7C (camera forward, -eye . forward)
+8003A134	DebrisShapePool	the 0x40 shape tables (DAT_804083EC)
+80064984	DebrisDrawPass2	pass 2 + flush when DAT_80408428 and DAT_8040AE94 > 0
+80063BCC	DebrisHazeStart	once: DAT_80408428 = 1 (its texture 80024F10 = 0 and material DAT_80408424 are never read)
+80037028	NuScreenTexObj	(obj, wrap s, t): DAT_8040A3D4, fbWidth/2 x efbHeight/2 RGB565, no mip
+800370E8	NuScreenCopy	the EFB box-filtered into DAT_8040A3D4 once a frame (DAT_8040A3D8)
+800372DC	NuScreenCopyForce	DAT_8040A3D8 = 0 (material flag 0x2000: copy at every bind)
+8003708C	NuScreenTexObjFull	(obj, ..): the full-size copy DAT_8040A3DC (texture id -1, flag 8)
+80030B7C	NuTileRGBA8	(data, w, h): linear 4-byte pixels -> GX RGBA8 blocks (bytes 0-1 / 2-3 halves)
+80033A88	NuMtlRippleTick	(frame end 80025A70) DAT_80407F28 / 2C += step(DAT_8040A3F0) x 0.1 x 3.5 in [0, 1) while DAT_80407EF4 != 0
+80024F10	NuTexCreateNone	li r3, 0: no texture in this build
+80068F14	ObjLoad	(path): "<base>.obj" (version < 14) into DAT_80399DAC (64 x 0x50) / DAT_8039B1AC (64 x 0x3EC)
+800698B8	ObjReset	every object free (-1), count DAT_8040AEDC = 0
+800698B0	ObjSetScene	DAT_804085C0 = the scene
+80066474	AnmSetScene	DAT_80408488 = the scene (80065820)
+80066484	AnmSetTerrain	DAT_80408490 = world +0x1C4
+800A1DF4	ObjLevelLoad	800698B8, then "%s.obj" with level flag 0x8000 (config keyword ".obj")
+80069900	ObjFindInstance	(name): scene instance by its first 0x13 characters (case folded), -1
+800673A8	ObjSetup	(i): matrix, terrain platform (80059EA4 / 8005A6C4), drift, nuanim curve of the points
+8005A7A4	TerrainTakeContact	(pos, a, b): DAT_8040A5C8 and its record 802B1568 / 15D4, then cleared
+8011AFA4	LevelKeyObj	config keyword ".obj": level entry +0x04 |= 0x8000
+80030A0C	NuMtlSetTimeRate	(frames): DAT_80407EF4 = frames x 0.1 (0 while a menu pauses; from 8009FB78)
+80030A20	NuMtlTimeTick	DAT_80407EF0 += DAT_80407EF4 (EF0 read by 80030A98)
+80037220	NuVideoRetraces	DAT_8040A3F0 = retraces the last frame took (set in 80036D50)
+800256E4	NuLightEnvUpdate	(dir, colour): env matrix from DAT_801B18B8 + the frame camera 80313268 -> 8002DD60
+8002DD60	NuLightSetEnv	(m4x4, colour): render state +0x88 / +0xC8, light id + 1, record cleared, version + 1
+800AFDC0	GameEnvLightUpdate	env light dir: (0.75, 0.9, 0.25), -0.7071 x3 (level 0x7E / flag 0x4000), world +0x768
+8000C7E0	VecMtx3Transposed	v x the 3x3 transposed (out[i] = sum v[j] m[i][j]): into a rotation's frame
+8000CE8C	NuVecLerp	(t, out, a, b): a t + b (1 - t)
+8000CB74	NuVecNormalize	(out, v): v / |v|, 0 x v when |v| = 0
+8000CA78	NuVecDot	(a, b)
+80027BEC	NuRndrEmpty80027BEC	empty (returns 1); 800AFDC0 builds a matrix for it
+8013F9E0	RtlLevelLoad	rtlif: "%s.rtl" -> 800701F8 -> world +0x760
+800701F8	RtlLoad	(name): 0x4F84 buffer, 8006FA14 swap, v3 widened, uids from DAT_80408804, intensity >= 1
+8006FA14	RtlSwap	little-endian .rtl -> big-endian (lights 0x8C, records 0x4C; +0x59 bit-reversed)
+80071668	RtlFindId	(set, id): first light with type != 0 and +0x68 == id, -1 none
+80071CC8	RtlLightDir	(set, index): &light +0xC
+80071848	RtlUpdate	(dt, set): DAT_804087FC = dt, dynamic list, 800712E4 per light
+800712E4	RtlUpdateLight	(dt, light): types 3 flicker / 6 fade / 8 oscillate
+80071720	RtlSample	(scale, set, buf, pos, mtx, mask): 8007042C, 80070C0C, 80070690, 80071128
+8007042C	RtlSampleReset	(buf, full)
+8007057C	RtlSampleInsert	(w, light, buf): 3 strongest (type 1 -> ambient slots)
+80070C0C	RtlSampleGather	(set, buf, pos, mask): filter, radius fade, shadows, main light
+80070690	RtlSampleBuild	(scale, pos, mtx, buf): colours, directions, ambient
+80071128	RtlSampleMainLight	(buf): main light direction blend
+800716B0	RtlSampleInit	(buf)
+800716D4	RtlSampleApply	(buf): 8002D9E8 + 8002DAD0
+80071D90	RtlDynEnable	(v): the list's switch DAT_804087E4; returns the old
+8013FB54	RtlCreatureSampleInit	(pos, buf): 800716B0 + world set sampled at pos (mask -1)
+800D149C	CreatureLightUpdate	sample at +0x90, surface fades AI +0x70C / +0x710, eased lights +0x5AC..
+8013F548	RtlCreatureLights	char system light callback (+0x34): eased lights x hit / highlight / blink / surface
+8013FBB4	RtlLightsBlack	dirs (1,0,0), colours and ambient 0 (behind 801D59A6, never set)
+8013FC1C	RtlSampleNoDyn	(scale, pos): the world's set sampled with the dynamic list switched off
+801038E8	EaseToward	(a, b, rate): a + (b - a) x min(rate x dt, 1)
+8000B2C4	NuFmod	(a, b): a - (int)(a / b) x b
+800D8038	Game2DPass	the 2D pass: menu, loading line, controller lines, HUD, particle list 4, +0x2C callback
+800D756C	HudPlayers	players' HUD: icons, hearts, studs (800D6968, 800D7B64)
+800D6028	HudFlyersDraw	fly-to items drawn (specials / texts)
+800D5EC8	HudFlyersProject	flag-1 fly-to items' world points projected once
+800D8B70	HintDraw	the hint panel: text with buttons, pulsing colour, info icon 0xEB
+800A1B50	PlayerPadRemoved	(p, test): pad +0x24, Nu pad +0x6C 0x20000000, no attract, menu not 1 / 0x1A
+80078FA4	MenuIsPause	current menu id 0x3E9 / 0x3EF / 0x3F1 / 0x3F6 / 0x3F7
+80023D8C	NuCameraMatrix	the frame camera matrix 80313268
+800D6968	HudPlayerIcon	(x, y, z, scale, a icon, a back, type, back, show): ring + char table +0x3E icon
+800D7B64	HudHearts	(x, y, scale, creature, side): flat_heart per max HP, last pulses, dead refill
+800D7274	HudTrueJediBar	10 coin_side specials filling to the area's true-jedi target
+801417E0	HudMinikits	minikit count %i/%i with the mini_kit_pickup special (world +0x160C)
+800D64B0	HudFadesUpdate	HUD fades by dt (DAT_8040A6BC players' slide-in, A6C0, A6C4, B1BC ...)
+800D97BC	HudFadesReset	HUD fades to 0 / 1
+800D9784	HudScreenScales	DAT_8040B098 = 640/1222, DAT_8040B094 = 224/(1145 x 0.5)
+800D0374	MtxRotateOrder	(m, order, x, y, z): 8000E250 / 8000E3C0 / 8000E540 in the order's sequence
+8013E34C	CreatureTakePickup	the first pick-up the creature touches, by type, then the 64 others
+800D93AC	HudSpecialDraw	(x, y, z, sx, sy, sz, rx, ry, rz, special, order): a special in the camera frame
+80078F68	MenuIsLibrary	the current menu's id is 1000..1023 (the library's own menus)
+800C9238	HudAreaStart	area change: DAT_8040B1A8 = 0, 800C910C (DAT_8040B104 = 0)
+8007BE20	GameTextDrawA80	8007AC80 with alpha 0x80
+8014165C	MinikitPickup	a minikit picked up (DAT_8040B1E0 set)
+800D59F0	HudFlyersUpdate	fly-to items moved; arrivals counted (studs AI +0x140, minikits B104)
+8013EF38	PickupsLoad	world load: the .cns buffers, 8013D550
+8013D550	PickupsReadCns	<base>.cns version 9 (LE): the records, 8013D438
+8013D438	PickupsMakeLists	counts per type (+0x734), first record per type (+0x71C)
+8013D2F4	PickupsResolveLinks	(list, n, 0): +0x18 / +0x1C indices to pointers, +0x24 = y
+8013DB18	PickupsModeStart	type sizes, all back, taken ones off (level state +0x50 / +0x70), rest heights
+8013D9FC	PickupsRestHeights	(w, 0): y = floor + type +0x2C unless flag 1
+8013DE58	PickupsStore	taken records / minikits into the level state record
+8013E4DC	PickupsUpdate	(w, list, n): respawn, blink, bob, spin, sparkles, blue trail, MK_Loop
+8013EA90	PickupsDraw	(w, list, n): within 10 across of the eye, special at the pick-up, shadow
+8013E190	PickupTouched	(reach, c, list, n, gate): box + ellipsoid test, unlink
+8013DF98	PickupStudsTaken	(rec, c, value): AI +0x140 or a fly-to item to the counter
+8013E8F8	PickupHeartTaken	a hit point, AI +0x7D7, effect 0xD
+8013EFD8	PickupScaleEase	AI +0x144 eased to 1 at 3/s
+8013F050	PickupBeacon	a '#' fly-to item above a minikit
+800D5680	HudFlyerAdd	(s0, s1, dur, text, from, to, r, g, b, flags): a fly-to record 803FD4E0
+80141D64	MinikitFlyerTurn	fly-to tick: turns like the minikit count
+8002B54C	NuDlFaceOnQuads	(buf, faceon, m): camera-facing quads, geometry flags 0x10E80
+8002C178	NuDlFaceOnTransform	(buf, mtx): {0, view x mtx} (DAT_801B0F08 identity)
+80023D98	NuDlNuView	returns 801B1638 (the Nu view matrix)
+8000ECA4	NuFSqrt	sqrt (Newton rsqrt x x)
+8001F804	NuPortalWalk	the walk from the eye's room: frusta, rooms seen (+0x10 bit 29), item bits
+8001FAB8	NuPortalStackReset	the frustum stack 8020D900..8020E8F4
+8001DCEC	NuPortalFrustumAlloc	(count): 0xA0 + planes on the stack, into the scene's list +0xB8
+8001EB60	NuPortalViewFrustum	(min, max, room): 4 planes through the eye at a screen box
+8001F254	NuPortalEdgeFrustum	(portal, room): planes through the eye and the portal's edges
+8001F548	NuPortalWalkRoom	(scene, f, room, from, depth): items, seen bit, portals onward
+8001EE20	NuPortalTest	(portal, f, scene, room, other): 0 away / outside, 1 inside, 2 partly
+8001EFA4	NuPortalClip	(portal, room rec, other, f, out): 0, 1 box frustum, 4 copy f
+8001E76C	NuPortalSphereTest	(sphere, f): 0 / 1 / 2, with the eye's plane 803145D0
+8001E850	NuPortalBoxTest	(min, max, planes, n): 0 / 1 / 2
+8001E984	NuPortalFrustumPack	the planes transposed into +0x00..+0x7F
+8001FAEC	NuPortalSphereVisible	(r, scene, centre, room): against the walk's frusta into room
+8001DE0C	NuPortalDebugPortal	debug lines (DAT_80407C90)
+8001DFD8	NuPortalDebugBox	debug screen box
+8001E0C0	NuPortalDebugView	debug lines (DAT_80407C90)
+8001E20C	NuPortalDebugClip	debug lines (DAT_80407C90)
+80037C20	NuPortalMarkItems	(scene, room, f): the room's items in f into DAT_80340588
+80037D3C	NuPortalMarkAllItems	(room): every item of the eye's room
+80037DA8	NuPortalSetItemBits	scene +0x1CC = DAT_80340588
+80037DB8	NuPortalItemsAll	DAT_80340588 all set
+80037DE8	NuPortalItemsClear	DAT_80340588 cleared
+8000F488	NuGScnVisibility	the scene's +0x1B0 block for 80011214: occlusion parts, portal walk
+8009EB80	LevelSceneDraw	the level scene: walk, rooms seen PTR_DAT_80408F94, 8002933C
+80023D80	NuCameraRecord	the frame camera record (+0x40 fov, +0x44 aspect, +0x48 near)
+80023DB0	NuViewProjGet	(vp, other): 801B1778 / 801B1738 copied out
+8000C634	NuVecMtxProject	(out, p, m): p x m divided by w
+8000A94C	NuVec4MtxMul	(out, v, m): 4-vector x matrix
+8000CAA0	NuVecMax	per component
+8000CAF8	NuVecMin	per component
+80027C58	NuShadowAdd	(r, point, alpha): queued at 8033EAD8 when in view; the point raised 0.01 in place
+800239E4	NuViewClipCode	(points, n, m): the bits all points are outside of (801B1638, near / far, tangents)
+800253A0	NuShadowsDraw	(mtl): the queue as flat quads in one dynamic geometry (flags 0xE80)
+800A8DAC	CreatureDrawOne	800944CC, then the creature's shadow at +0x108 (with +0xF28 bit 0x200)
+800A2498	CreatureLocatorShadowProbe	record +0xBA locators: one floor probe a frame (AI +0x7C0)
+800A2A9C	CreatureLocatorShadows	the locator shadows (AI +0x00 + i x 0x14) queued
+800D3ACC	CreatureFadeAndLayers	fade +0x1050 by camera distance, then the draw layers +0x1060 (high / medium / low / dead)
+800D5264	CreatureCameraDistances	+0x104C / +0x1048 = (squared) distance to the frame camera's eye 803E01F4
+800CFD80	FloorAngles	(n, a, b): a = atan(n.z, n.y), b = -atan of n rotated by -a about x; DAT_8040B05C / 5E
+800D2E44	CreatureTilt	(c, mode): floor angles +0x106E/+0x1070 -> +0x106A/+0x106C, body tilt +0x27C/+0x280
+80071E9C	InitParts	(n, ..): the part pool, n records of 500 bytes at DAT_8040AEFC (800CA018: n 0x20)
+80072028	PartLookAhead	(t, p): the terrain line check over t under gravity; hit point +0xA4, normal +0xB0, time +0xF4
+80072410	PartAdd	(desc 0xA4): a part in the next free slot (template 801BB478)
+8007373C	PartsUpdate	(dt): move, bounce, radius phases, callbacks (8009FB78)
+80074374	PartsDraw	(menu): each part's special at its matrix; not in view -> removed unless flags 0x10
+80074840	PartsClear	every part zeroed, cursor 0 (800B9E4C)
+80074880	PartRemove	(p, why): alive bit off, +0x1A8 callback
+800B8BD4	PartScatterVelocity	(scale, out, normal): random up vector +-30 degrees about the normal's floor angles
+800B9164	PartCollideCreatures	part collide callback: creatures touched take studs / hearts (flags 0x40) or are hit
+8013CBAC	PickupsSpawn	(f1, scale, kill_y, studs, hearts, pos, normal, player, target, random): studs and hearts thrown as parts
+8013C7F0	StudPartHitGround	coin-drop sound by speed
+8013C8E8	StudPartEvicted	evicted while drawn: its studs to a random player
+8013CA3C	StudPartStopped	at rest: the next dynamic pick-up record (world +0x718, +0x750)
+8013EDCC	PickupsHeartsForKill	1 when a kill drops a heart (players' missing hit points vs difficulty)
+8013F1B0	HeartPartStopped	life 5 s (2.5 non-heart)
+8013F1DC	HeartPartFilter	blinks in its last 2 s
+8013F304	HeartTurn	a heart part turns about y at 16384/s; in area 0xD also x the camera record's matrix (8000EFE0, 803E0158)
+8013F4CC	BlueStudPartSparkle	effect 0x39 trail while drawn
+80040B4C	PoolCreate	(n, size, &arena, &end, align): fixed pool, 0x10-byte record headers, free list 0..n-1
+80040C24	PoolAlloc	(pool): free head -> used tail; data or 0
+80040D00	PoolFree	(data): unlinked, appended to the free tail
+80040DE8	PoolAt	(pool, i): data of record i while in use, else 0
+80040E14	PoolNext	(pool, data): next used record in allocation order (0 = first)
+8006F8B0	RtlDynAdd	a dynamic light (type 2, colour 1 / 0.5, radius 1..2); index or -1
+800718FC	RtlDynFree	(i)
+80071A70	RtlDynSetType	(i, type 1..8)
+80071AEC	RtlDynSetPos	(i, pos)
+80071B78	RtlDynSetRadius	(inner, outer, i): outer = max
+80071C04	RtlDynSetColours	(i, a, b)
+80071D08	RtlDynSetOn	(i, on): off bit 0x800000; returns was-on
+80071DA0	RtlDynClear	all dynamic lights freed (WorldStart)
+80071E0C	RtlDynInit	(arena, &end, n): the dynamic light pool (main: 16)
+8007195C	RtlDynCopy	(set, id): a set light copied into a new dynamic light (part lights)
+800A474C	CreaturePlayerLights	a dynamic light per player (AI +0x820), saber colour, radius 0..1.25
+800CF9D8	MtxMirror	(plane, m, axis, out): m mirrored in x / y / z = plane; 0 for another axis
+800AA4A8	CreatureDrawParts	after a drawn creature: sabers 800A9794, 800AA178, 800AA2F4, effects, type 0xF part
+8001AF60	NuHGobjReuseSkinBegin	(v): 80024F68 keeps its skinned copies (reflection draws)
+8001AF70	NuHGobjReuseSkinEnd	
+8001AF7C	NuHGobjReuseSkin	
+8001AF84	NuHGobjReuseSkinValue	
+800A9794	CreatureDrawWeapons	(c, refl): sabers / guns at locators info +0xCC + k, with their _ref specials
+800AA178	CreatureDrawDekaShield	(c, refl): the shield at info +0xDC, scaled by AI +0x6AC, flashing after a hit
+800AA2F4	CreatureDrawWalkie	(c, refl): special 5 at info +0xE1 for types 2 / 0x3F..0x41, scaled by AI +0x6B4
+800BA014	WorldSpecialDraw	draws world special idx (world +0x76C) at a matrix when loaded; 1 for -1
+800AAA2C	CreatureDrawVehicleModel	the vehicle models at world +0x1CC..+0x1FC by type
+800FAE64	WalkieTalkie	(c, pressed): the commander's walkie-talkie, state 0x1E, +0x6B4 by anim 0x1B's events
+80072D10	EmittersUpdate	(dt): each emitter of a file that is on throws its parts (80072410)
+80075760	ParLoad	(path, kind, scene): a .par file into slot 0 or 1..7
+80074F48	ParReadTemplate	one 0xB0 template, by file version
+800746F8	EmitterAdd	(template, pos): a free emitter in the current file
+80074D14	EmitterStartAt	(template, pos, count): an emitter that throws count times
+80074CD8	EmitterFree	(i)
+8007452C	EmitterResync	the emitters' times after a load
+80074B88	EmitterTemplateFind	(name): a template, -1
+80074C00	EmitterTemplateFindIn	(name, file): in the file, then in file 0
+80075B44	ParFree	(file): its templates and emitters freed
+80075CD8	ParOff	(file): off; not current
+80075C78	ParStart	(file): distances reset, on and current
+8010BCF0	LevelParLoad	(world): +0x5E4 <base>.par, +0x1BC the template table
+80109550	EmitterTemplateTable	the named templates, then every one with instances
+800608E0	DebrisInstPrewarm	an effect instance run ahead
+800641F8	DebrisTrailSpawn	a trail effect at a point
+800645CC	DebrisInstSetMatrix	an instance's matrix
+80064830	DebrisInstSetOrigin	an instance's origin
+80063D78	DebrisInstClear274	an instance's +0x274 cleared
+8000D874	MtxAlignY	(m, v): row1 = v, rows 0 / 2 rebuilt
+8000E830	MtxPointYAt	y axis toward a point
+8000E608	MtxTurnZ	local turn about z
+80074DDC	EmitterDebugNearest	debug: the emitter nearest the eye
+800FDA20	YodaControl	Yoda's control callback (char +0x14): hover jump with the saber away, else 800ED648 mode 0x18
+800FDDF4	YodaAnim	Yoda's anim callback (char +0x18): 0x4E / 0x11 / 0x29 / 0x5D hover anims, the hover dust 0x33
+800EF000	HoverJump	(c, jump, attack): Yoda's / type 7's hover (+0x7CB 1), into-hover state 0x17, hops, landings
+800FC4F4	AnimFallIdle	the generic fall anim 6, or idle 1 on the ground
+800F77A4	ForceBackStep	shared control step: inside the force-back ring -> state 0x28 for 0.5 s, out -> -1
+800FEBEC	DroidControl	the battle droids' control callback (char +0x14): weapon out, shots, the commander's walkie
+800FEE14	DroidAnim	the battle droids' anim callback (char +0x18)
+80095724	AnimEventTimes	(slot, idx): the anim record's event times (+0x24), 0 without the anim
+800FE2A0	GunganControl	the Gungans' control callback (char +0x14): the jump with mode 9, no attack
+800FE40C	GunganAnim	the Gungans' anim callback (char +0x18)
+800FE5B0	R2Control	R2-D2 / R4-P17's control callback (char +0x14): hover jump (mode 4), panels, zap, beep
+800FE878	R2Anim	R2-D2 / R4-P17's anim callback (char +0x18)
+800FAB34	DroidPanel	a droid's panel use (state 0xC, anim 0x1B): unlocks / opens the door, starts the gadget
+800FA8A8	DroidPanelFind	the panel (obstacle with a lock spline, +0x18 & 0x410 == mask) a droid stands at
+800FA340	R2Zap	R2's zap (state 0x1A, anim 0x19): knocks the nearest creature ahead down
+800FFD70	ProtocolControl	C-3PO / TC-14's control callback (char +0x14): panels (mask 0x410), knock-down
+800FFF50	ProtocolAnim	C-3PO / TC-14's anim callback (char +0x18): fall / idle / walk by health +0x7D7
+801044F0	ProtocolDownAnim	C-3PO / TC-14's knocked-down anim by health: 0x48 / 0x49 / 0x4A into +0x7A6
+801045E4	ProtocolPanelAnim	C-3PO / TC-14's panel anim by health: 0x4B / 0x4C / 0x4D into +0x7A6
+800FF9FC	BoyControl	Anakin_Boy / BobaFett_Boy's control callback (char +0x14): jump mode 0, vents 800EB3B8
+800FFB84	BoyAnim	Anakin_Boy / BobaFett_Boy's anim callback (char +0x18): vent anims 0x30 / 0x31
+800EB3B8	VentCrawl	the boys' vents: state 0x12, stages 1 (anim 0x30) / 2 (2 s along the teleport) / 3 (0x31)
+800EB1F0	VentFind	the nearest teleport (world +0x220) by point 0 / last point within range or 2 x radius
+80016A98	NuAnimTimeRecord	anim time record: ANI4 clamp only; format 2 = block / frac / key-bit mask (32-frame blocks)
+80016E28	NuAnimCurve2CalcVal	format-2 (.can) curve value: types 1 float Hermite, 2/5/6 packed Hermite, 3 step, 4 bit
+80017EA0	NuAnimJoint2Matrix	format-2 joint local matrix: rotation, bind, scale / parent scale, translation, +0x51 pivot, z flip
+80018E64	NuAnimJoint2MatrixThunk	thunk to 80017EA0
+800FF374	DekaControl	the destroyer droid's control callback (char +0x14): guns out, fire, roll 800FB364, shield 800FB548
+800FF584	DekaAnim	the destroyer droid's anim callback (char +0x18): roll 4, fold 0x27, walk 5 / 0 by speed
+800FB364	DekaRoll	droideka roll: state 0x10 at run speed, fold 0x11 (anim 0x27) when released
+800FB548	DekaShield	droideka shield +0x6AC toward 1 / 0 at 5 a second; DDekaShOn
+800FF014	PKControl	the PK droid's control callback (char +0x14): shared steps, state 0x1B, Force use, landing
+800FF1D8	PKAnim	the PK droid's anim callback (char +0x18): 0x19 / 0x1B +0x7A6, 0x20 0x2F, fall, walk
+80021010	NuAnimDecodeBlend	ANI4 decode blended into the buffer by w (frame with no -1s; rotation short way)
+8001B7E8	NuAnimComposeBlend	ANI4 blend compose: flags ORed, translation always, +0x51 pivot
+80019A54	NuAnimPoseBlend	two anims blended by w (ANI4: 8001BD70 x 2 + 8001B7E8; .can: 8001752C per joint)
+80019F30	NuAnimPoseBlendNoCb	80019A54 with no callback
+8001752C	NuAnimCanJointBlend	.can joint 0 blended (with root outs)
+80018E98	NuAnimCanJointBlendNoOut	8001752C with no outs (joints past 0)
+8013C0C4	AIActSetForceBack	script SetForceBack: character= / radius= (1.5) / FALSE
+80103F70	ForceBackSet	force-back source creature + radius (and r^2)
+80103F64	ForceBackClear	force-back source = none
+80103F84	ForceBackBubble	dooku_force special at the source, scaled by the radius (Dooku_C level update)
+80137D20	AICondCheatProgress	script CheatProgress: DAT_801AEB88 (0)
+8009587C	EffectFind	(table, name): debris entry INDEX from +0 (named), case-insensitive; -1
+8010B6FC	PartEffectFind	(table, name): part-effect entry TEMPLATE from +0 (named); -1
+8010B780	PartEffectAt	(table, index 0..5, pos): the entry's template at pos, one throwing (80074D14)
+80132C40	AIActAddPartDebris	script AddPartDebris: name= / dx dy dz / x y z / character= -> 80074D14(.., 1)
+80084A74	AICondNearestPlayerToLocator	script NearestPlayerToLocator: nearer player (+0x6C) to the locator
+800849D4	AIParseLocator	condition parse: a locator by name (8008F720)
+800D07B0	CreatureCrateDrop	(height, delay, c): the crate part a spawned PK droid drops in (world +0x175C)
+800D5488	CrateLanded	crate part stop: CRATE_POP, CRATE_PART, owner +0x40C = 2 / 0x80000, NegC_Crate
+800D5530	CrateMove	crate part move: +0x1EC -= dt; at 0 move / filter off
+800D5560	CrateFilter	crate part filter: drawn when +0x1EC <= 0
+800CE1EC	DookuCModeStart	Dooku_C +0x1C: 802E0B88 cleared, DookuFight = 0, ShowHearts, special dooku_force
+800C4614	DookuCUpdate	Dooku_C +0x20: Dooku down (800D515C, +0xF24 & 2) -> level 0x52; then 80103F84
+800CE280	DookuC2D	Dooku_C +0x2C: ShowHearts == 1 -> 800D95B8(Dooku)
+800D515C	CreatureFindType	(type, +0x208 bits, dead too): first in-use creature (+0x20C 0x80080000)
+800D95B8	HudBossDraw	boss icon (0, 0.6125, scale 0.16, back 0xCA) + hearts (0, 0.47, 0.2)
+80138220	AIActSetBoss	script SetBoss: +0xF24 |= 2 ("false" clears), first run
+800BB3FC	LevelBossDefeated	(delay, type, state index): free play's boss level end
+8008FA0C	AIMessageSet	(value, pool, name, ..): set a message's value, its record returned
+8012E9AC	AIActBigJumpToLocator	script BigJumpToLocator: named locator (as SetLocator), jump_factor=; 800EF8F4
+8012EC80	AIActBigJump	script BigJump: tgt_character= (+0x1C4), slam, jump_factor=; 800EF8F4
+800EF8F4	CreatureBigJump	(factor, c, target, slam): state 0x24 phase 1, anim 0x14/0xB/7, +0x5EC/+0x5F8, +0xF30
+800EFB08	CreatureBigJumpStep	state 0x24: line + 2 sin x info +0x48 x +0xF30; landing anim 0x15/0xC/8
+8012AD98	AISpecialLink	route hook (DAT_80408D9C): flag 4, jumps (stages +0x347), zip-ups 0x18, 0x20000000, tubes 0x40, big jump 0x1000
+8012A8C8	AISpecialNode	anchor hook (DAT_80408DA0): the special node +0x3D8 in progress (+0x108A 1 zip-up / 2 big jump)
+8012A718	AIWarpToNode	(c, node): out of view 1 s (+0xF34) and the node's sphere outside the view -> put there
+8012A2EC	AIStuckReturn	(DAT_80408D30) 2 s at a wall (+0x1E8): big jump (or teleport) back to the checkpoint +0x1DC
+80023F80	NuViewSphereOutside	(r, p, m): the sphere outside the view (near / far, side planes 801B1878)
+8012BF24	AILinkSwitchers	per frame: link flags swapped by a special's anim frame bits (link +0x21)
+800C6FB8	DinerInit	Map_E: the block 803ED35C: rooms' areas / paths / door locators, Counter pairs, messages Area / ServingCustomer
+800C7DB4	DinerLevelStart	Map_E level +0x18: specials, 800C6FB8
+800CF1BC	DinerModeStart	Map_E level +0x1C: Room = 0xFFFF, jukebox1 music
+800C8014	DinerLevelUpdate	Map_E level +0x20: the hub update, then 800E1850 and 800C757C
+800C757C	DinerCustomersUpdate	800C78EC while no room; a customer every 5 s; Dexter / waitress in the main room
+800C78EC	DinerFindRoom	the room by player 1's start position: its path current, players re-tracked, customers, tables
+800C72D4	DinerCounterLocator	(dexter): a counter in use's CounterB, else a free counter's CounterA
+800C71AC	DinerTableLocator	a table locator not in use (Table_<n>)
+800C749C	DinerServe	(c): Dexter serves c at its CounterA (ServingCustomer, MainRoom_BeingServed)
+80139278	ScrSetCounterLocator	SetCounterLocator: +0x39C = 800C72D4 (arg Dexter)
+80139324	ScrSetTableLocator	SetTableLocator: +0x39C = 800C71AC
+80139388	ScrCallDexter	CallDexter: 800C749C
+8012C994	AIAreaHoldsPoint	(r, area, p): p in the area's box (own frame, y from -0.1), grown by r
+8008F294	AISetCurrentPath	(aisys, name): +0xC's +8 = the named path (0: the first); 1 when changed
+8008F820	AIFindPath	(aisys, name): the path by name
+800CF198	DinerCustomerGone	a customer's +0xEF4 callback: timer, customers - 1
+8012C1C8	CreatureScriptSpawn	(type, pos, angle, script, path ref, group, no_snap): a creature for an AI script, at Base
+80138500	ScrKill	Kill: the creature (or character=) dies, 800D3054(c, 5); respawn / respawn_at_origin -> +0xF24 0x100 / 0x80
+80083B90	ScrGotLocator	GotLocator: record +0xFC (creature +0x39C) set
+800AB534	HubStreamModel	level 0x7B: one model added a frame: Dexter, waitress, 0x5E, then unlocked hub characters
+800AC85C	HubStreamModelThread	the loader thread's half of 800AB534
+800E3DC4	LevelSoundRequests	the level's sound request bits: users + area / level / character lists, masked
+800ABF60	PadBlockClear	(p): +0x10 = 0, +4 / +0xC = 0
+800AC728	CreatureSetVisibility	(c, on, bit, room): +0xF24 0x40 / 0x20, +0x1078 = room (or the portal room at +0x90)
+800A333C	CreatureSockSpeed	(c, force, turn): AI +0x730 from the sock record's speed, velocity along the facing
+800AC304	CharUnlocked	(type): in the unlocked list 801D56C8
+800AAE44	CharUnlock	(type): a hub character (801D53C8) not listed: appended, bit set in 803E0470, 1
+800AC384	CharUnlocksRebuild	the unlocked list from the bits 803E0470 (new game, after a load)
+800AC444	CharUnlockRange	(start, n): hub table records start.. unlocked (no 0x3F test)
+800AB2B0	CharPickLevelPlayers	(level): the level table's two players (801D6914 + 0xA8 x level) if unlocked
+800AB428	CharPickPlayers	(force, a, b): DAT_80409074 / 78 = a / b where unlocked
+80135DDC	ScrIAmAPartyCharacter	IAmAPartyCharacter: the record's creature has a player number (+0x284 != -1)
+80147F90	ShopBuy	(table, i): 1 bought, 0 had, -1 can't
+800D9BB8	StatusSetup	(area, param): the level-end status screen's state 801DCF5C and step list, at the level change
+800DA478	StatusUpdate	menu 27's update: the status screen's steps (studs, bricks, minikits, characters, choice, save)
+800DD1C8	StatusDraw	menu 27's draw: the status screen's panels, counters, models (802E0C80 shown flags)
+800B3734	StatusUpdateMenu	menu 27 update -> 800DA478
+800B3754	StatusDrawMenu	menu 27 draw -> 800DD1C8
+800DF0D0	StatusExit	(go_hub): players picked, next level: next chapter's first, the hub, or the credits
+800DF25C	StatusKitsTick	(st): the minikit counter's next one past the timer, its pop
+800DF2D4	StatusBricksTick	(st): the gold brick counter's, 1 once it shows the progress count
+800DCB80	StatusBricksBurst	the minikit award: the kept pieces (802E0C94) burst into parts and 1000-stud fly-to items (kind 5)
+800D9824	HudFlyersOfKind	(kind, clear): a fly-to item in use with +0x93 == kind
+800D9AB0	StatusRumble	the players' rumble records 801DCFC8 aged and sent to the pads
+800CC8BC	EpisodesAllDone	DAT_804093E0 = every episode's chapters (but its last) done
+800CC764	EpisodeDone	(e): every chapter of episode e but its last done
+800ABF7C	RumbleAge	(r): a rumble record's timers counted down
+800DF1AC	StatusRumbleKick	(s, b, player, pulse): a status rumble record kicked (player -1: both)
+80141B38	StatusKitModelLoad	world +0x208: the area's minikit vehicle levels\<rec+0x10>\<+0x14>\<+0x14>.gsc
+80141358	StatusKitPieces	the kit model's pieces <name>_<side>_%.2i (0x68-byte records: special, matrix, side, order)
+80141958	StatusBrickPieces	world +0x214: levels\bonus\mini_runner\mini_runner.gsc, pieces mini_runner_<side>_%.2i
+800DBDE0	StatusBricksDraw	(x, y, z, have, grow, pop, count): the gold-brick runner's pieces
+800DC454	StatusKitDraw	(x, y, z, have, grow, pop, count, st): the minikit vehicle's pieces (first ten kept in 802E0C94)
+800DCFC4	StatusChoiceBox	(alpha, cursor, ..): the story / free-play choice's two lines
+800D6F58	HudStudsTotal	(y, scale, show, value, set_target): the studs total between two studs
+800D6C50	HudPrompts	the button prompts at the screen's bottom corners
+800AAF44	HudCharGrid	(y, scale, show, 0, 0): the character grid's icons
+800D9264	HudSpecialAt	a world special at a screen point (no turn)
+8009CD4C	GameTextButtons	text with [X] / [T] .. replaced by the font's button glyphs
+801474EC	ShopSetup	the shop's records (sections, characters, extras, hints), specials, codes, splines
+8014728C	ShopExtrasSetup	the ten extras 801D5994 (text, code, price, icon) and their bought bits
+801473E8	ShopLettersSetup	the letter specials shop_a..z, shop_0..9
+801470B8	ShopSplines	shelf_top / shelf_bottom / shelf_6 points
+801492C4	ShopRun	the shop's state machine (fade, init, state step, pop); true when left
+80148CC4	ShopTop	the top menu: sections left / right, select, back
+801486FC	ShopShelf	the shelf: carousel turns, buy, back; hint panel
+80149420	ShopCode	the code entry: cursor, letters, compare with the codes
+80147E3C	ShopPay	(table, i, pay): bits, studs, bought, pop
+801483F0	ShopRotateUp	the carousel turning one slot (rep left)
+801480E4	ShopRotateDown	the carousel turning one slot (rep right)
+8014ABAC	ShopShelfDraw	the carousel's seven slots
+8014BE90	ShopShelfDrawCall	calls 8014ABAC
+8014A590	ShopLettersDraw	the code's six letters and the four arrows
+8014A040	ShopSignsDraw	the sections' signs on shelf_top
+8014BCCC	ShopDraw3D	Map_E draw: the state's models, then the signs
+8014BD04	ShopDraw2D	Map_E 2D: the state's text
+8014B884	ShopTopText	the section's title
+8014B978	ShopShelfText	slot 3's name and price
+80149F30	ShopCodeText	a found code's name, flashing
+8014BBE0	ShopCanBuy	slot 3's item can be bought (the buy prompt's alpha)
+8014BD40	ShopPrompts	the state's button prompts (800D6C50)
+8014BE18	ShopCameraTarget	camera mode 11's target: the section's shelf_top point or shop_cam 1
+800B00B8	GameCameraBlend	(length, delay, cam): a blend from the current view
+800AAD10	CharShopAvailable	(type): the hub character is on offer (code bit, or its rule)
+800E2770	MenuPlayerIcons	DAT_8040B0D8/DA types, B0DC/DD pad bits of the two players
+800B299C	ShopMenuUpdate	menu 22 update: ShopRun, close / save
+800B359C	ShopMenuDraw	menu 22 draw: the players' icons, the prompts
+800CF214	MapE_Draw	Map_E +0x28: 8014BCCC, 800E1D0C
+800C88E0	MapE_2D	Map_E +0x2C: the 2D parts (level fade text, shop 8014BD04, door signs)
+800D875C	HintShow	(id, force): the hint panel shows this text (once-only bits, delays)
+800D9A60	HintHide	the current hint fades out over its last 0.5 s; delay cleared
+800D88B8	HintUpdate	free-play hint 600, queued hint, delays, fade, shown time
+800D8664	HintCanShow	(id): HintShow(id, 0) would show it
+800D98F0	HintSeen	(id): a once-only hint already seen (803E04A0)
+800D99C8	HintMarkSeen	(id): its once-only bit set
+800D99AC	HintCurrent	the current hint's text id, -1
+800D9878	HintFind	(id): the record in 801DCB5C
+800D98B4	HintResetDelays	every hint's delay 0, none current
+800D9100	GameTextExpandButtons	(in, out): [BUTTON] names replaced by 8009CD4C's glyph runs
+80141DEC	HintQueueTick	DAT_80409AC0 shown after DAT_8040A794 s when nothing is up
+8013AAB0	ScriptSetHint	SetHint "id=": 800D875C(id, 0)
+8013AB40	ScriptSetHintComplete	SetHintComplete "id=": 800D99C8(id)
+8013ABCC	ScriptCancelHint	CancelHint: 800D9A60
+80137984	ScriptCurrentHintId	condition: 800D99AC
+801379F8	ScriptHintAvailable	condition (id in r7): 800D8664
+80137A3C	ScriptHintComplete	condition (id in r7): 800D98F0
+801379C8	ScriptParseHintId	the hint condition's argument: atoi, none 0
+801357CC	ScriptDoorLocked	condition (obstacle in r7): +0x18 & 8
+8013581C	ScriptDoorOpened	condition (obstacle in r7): +0x18 & 0x1000
+801357A8	ScriptParseObstacle	80108E6C: the obstacle by name
+801357F8	ScriptParseObstacle2	80108E6C: the obstacle by name
+801363C0	ScriptForceComplete	condition (force record in r7): +0x20 & 1
+80136398	ScriptParseForce	8012724C(world, name, 0)
+80136084	ScriptEitherPlayerIs	condition (creature in r7): DAT_80409004 or DAT_80409008
+80136044	ScriptParseCreature	8012D23C(aisys, name, 0)
+8013AD6C	ScriptLockDoor	LockDoor: 80108710(args[0], 0)
+8013ADA8	ScriptUnLockDoor	UnLockDoor: 801087C4(args[0], 0)
+8013ADE4	ScriptCloseDoor	CloseDoor: 80106CD8(args[0], 0)
+8013AE20	ScriptOpenDoor	OpenDoor: 80106A30(0, door, 0, stayopen)
+8013AEC8	ScriptDoorSetStayOpen	DoorSetStayOpen: +0x18 |= 0x100 / FALSE &= ~0x120
+80108710	ObstacleLock	(name, record): +0x18 |= 8
+801087C4	ObstacleUnlock	(name, record): +0x18 &= ~8
+8013AF84	ScriptSetDoorFinished	SetDoorFinished: +0x18 |= 0x20 / FALSE &= ~0x20
+800CE834	GrievousAStart	Grievous_A +0x18: rocks_02 hidden after minicuts 0x4B / 0x4C
+800CE8C0	GrievousAMode	Grievous_A +0x1C: boss pointer cleared, ShowHearts
+800C4EA0	GrievousAUpdate	Grievous_A +0x20: type 0x4A down -> minicut 0x4D
+800CE8FC	GrievousA2D	Grievous_A +0x2C: boss hearts while ShowHearts == 1
+800BE118	MaulFStart	Maul_F +0x18: Stage / ShowHearts, throw objects, pipes
+800BE284	MaulFUpdate	Maul_F +0x20: Stage 3 + type 8 down -> minicut 0x25; pipe sounds
+800CD6A8	MaulF2D	Maul_F +0x2C: Maul's hearts while ShowHearts == 1
+8014068C	TurretsAlloc	turret.c: world +0x578 (0xF08 bytes)
+8014072C	TurretAdd	a turret record for a scene special (at most 32)
+801407F8	TurretsWorldStart	each turret's terrain platform (+0x6C)
+8014085C	TurretFind	turret by name (+0x08)
+80140918	TurretsSetTarget	the point turrets aim at this frame (DAT_801E1774)
+8014093C	TurretsStore	destroyed turrets into the level state +0xD8
+801403BC	TurretsModeStart	base pose, hit points, flags / saved destroyed
+80140504	TurretHit	a bolt hit: hit points, blowup break, disabled / destroyed
+8013FCA0	TurretsUpdate	aim (base-pose frame) and fire
+80135BB0	ScriptParseTurret	TurretAlive parse: 8014085C
+80135BD8	ScriptTurretAlive	TurretAlive: found and not destroyed
+80139F30	ScriptActivateTurret	ActivateTurret: name / FALSE
+800CD928	KaminoEStart	Kamino_E +0x18: endblock_b08 force record
+800C0EC0	KaminoEUpdate	Kamino_E +0x20: Jango down -> 0x3B, Slave I, turrets by doors
+800C04C4	KaminoESlave1	Slave I states 0-5, hover, fire
+800C0438	KaminoEResetTurrets	turrets inactive with 10 hit points, doors closed
+800C03BC	KaminoEBoltOnSlave1	a bolt on Slave I's platform: its turret target
+800CD980	KaminoE2D	Kamino_E +0x2C: Jango's hearts while ShowHearts == 1
+800CC558	Level39Area7	level 0x36 / 0x39 area 7 test
+800C67B8	VaderCStart	Vader_C +0x18: FinalFight, Bigjump_0, the rocks' platforms
+800CF02C	VaderCMode	Vader_C +0x1C: players-on-rocks bits cleared
+800C6900	VaderCUpdate	Vader_C +0x20: Bigjump_0 follows player 1; both on rocks -> FinalFight, door_fight
+800CF03C	VaderC2D	Vader_C +0x2C: the other pad player's hearts while FinalFight == 1
+800C9648	LevelDoorGo	through a world +0x240 door: next level / mode restart / hub chapter menu; arrival kept
+800C9AF4	LevelDoorsCheck	per player: segment +0x9C -> +0x6C across a door's plane within its radius
+800C9490	LevelDoorsWorldStart	doors' centre, radius x 1.01, plane normal (points 0-3)
+800C8CE4	LevelDoorArrive	the door named by DAT_801DC964: points 4,6.. -> the 8 start positions
+800CCA04	LevelDoorFind	world +0x240 door by name
+800CCA80	LevelDoorToArea	first door (not do_not_use) whose level is in the area
+800CC31C	LevelDoorKeepCamera	a door's cam_spline points / name, cam_wait / blend, lookatplayers
+800CC6FC	EpisodeOpenAreas	an episode's areas with the open progress byte
+8011E9F8	MinicutIndex	minicut by name (801DF4E0 paths cut\<name>), -1 none
+800B9D2C	GameSetNextMode	DAT_8040913C = mode; DAT_804093C0 = mode == -1
+800E27CC	ChapterMenuEnter	menu 0x18 enter: state 0, cursor on free play when the area is completed
+800DF360	ChapterMenuUpdate	menu 0x18: A story / free play (0x19), 0x10 back to the door, cursor; timed states 1 / 2
+800DF8A8	ChapterMenuDraw	menu 0x18: scale by state, 800E2398, player icons, 800DF6A0, prompts
+800DF6A0	ChapterMenuRows	menu 0x18 rows: story / replay story, free play
+800E2398	ChapterAreaInfo	area name, chapter n or kits count + true-jedi bar
+800E2220	ChapterKitsCount	"%i/%i" minikits + the mini_kit_pickup model
+800E283C	FreePlayMenuSetup	800DFAB0(-1, -1), state 0
+800DFC04	FreePlayMenuUpdate	menu 0x19: grid cursors, pick / confirm, team, free play start (800CC830)
+800E0790	FreePlayMenuDraw	menu 0x19: corner icons, cursors, names, grid, team row, prompts
+800E0518	FreePlayGridCursors	the two players' cursor icons on the grid (wobble, pick animation)
+800DFAB0	FreePlayTeam	800BA87C(a, b, area) + the unlocked others into 802E0FE4, shuffled
+800BA87C	CharFreePlayList	803E82B4 team: players, area list, one per missing ability, 0x49 with 0xF
+800BA74C	CharRandomWithAbility	random unlocked character with all of the mask's ability bits
+800CC830	AreaFirstPlayable	from the level's area place, the first level without flag 0x1000
+800AC340	CharHubIndex	801D53C8 record index of a type, -1
+80095AF8	CharListFind	{type, flag} list: type found (+ its index)
+800A5DBC	CreatureFreePlaySwitch	free play's L / R character switch (801D5358 order, AI +0x764 repeat)
+800A41D8	CreatureSetCharacter	a creature becomes another loaded character in place
+800ABD50	GamePadRecordTimers	the creature's pad record: +0x4C / +0x44 count down, +0x50 byte down
+800AFF48	GamePadDisabled	returns DAT_801D5768 (a pad record no switch is made for)
+800CC6C4	HubSignsReset	the hub's chapter sign reset (DAT_8040B170 / 8040B174 = -1, fade 0)
+800E25A0	HubControlSign	a control-room door's sign (area text / name, or minikits via 800E2220)
+800B01C4	GameCameraScripted	starts the scripted camera (800AD4C4 mode 2, DAT_8040B06C) from two points
+80137DD4	InMiniCut	script word: DAT_8040AFA8 (the camera cut) as a float
+8011E8D4	MinicutsLoad	a level's minicuts: slots cleared, the level entry's +0x30 list loaded
+8011C168	MinicutLoad	one minicut into a slot (world +0x64C): .cc2 / .cct, its .txt, instance at fpsec
+801171A0	MinicutConfig	a minicut's .txt: keywords 801DF348, next_cut_scene, goto_level
+8003A244	NuGCutLoad	loads and relocates a cut file (.cct / .cc2)
+8003A878	NuGCutInstanceCreate	a cut instance (0xEC bytes) on the global list
+8003F5B8	NuGCutCamSysFixUp	relocates a cut's camera system
+8003F7F0	NuGCutLocatorSysRelocate	relocates a cut's locator system
+8003FB30	NuGCutRigidSysRelocate	relocates a cut's rigid system
+80040078	NuGCutCharSysRelocate	relocates a cut's character system
+800404B4	NuGCutTriggerSysRelocate	relocates a cut's trigger system
+80040928	NuGCutRelocPair	relocates a {?, ->, ->} record, returns it
+8003F1D4	NuGCutFixUp	ties a cut to a scene (system fix-ups)
+8003F27C	NuGCutFixUpThings	a cut's rigid fix-up against the things scene
+8011E308	MinicutStart	minicut start; 0x3B: Gunship_B globe3 / poop parts hidden
+8011D6A4	MinicutMakeActive	the active minicut's state (DAT_8040AFAC, draw_world ...)
+8011D78C	MinicutsUpdate	each frame: the active cut, rates, effects, 8003F02C, the end's chain / door / level
+8011EA74	MinicutsRequests	starts the asked-for minicut (DAT_80409940)
+8011E968	MinicutsFrameEnd	a minicut ended this frame stops; camera record reset
+8011D4F8	MinicutsNewMode	NewMode: cut characters rebound, the level's intro cut
+8011EAA8	MinicutSkippable	always 0
+8003AD00	NuGCutReset	cut instance back to the start
+8003AEA4	NuGCutPlay	cut instance plays from the start
+8003ABC4	NuGCutStop	cut instance stops
+8003F2C0	NuGCutPause	cut instance paused bit
+8003F2B0	NuGCutFinished	cut instance finished bit
+8003F31C	NuGCutSetMatrix	cut instance placed by a matrix
+8003F2D0	NuGCutSetPosition	cut instance placed at a position
+8003F63C	NuGCutPlaceCentre	the [8] box's centre through the placement
+8003F02C	NuGCutUpdateAll	one update of every cut instance (new stamp)
+8003BA5C	NuGCutUpdate	one cut instance's update: time, loops, chains, the systems
+8003F12C	NuGCutFlushPending	pending cut instances onto the list
+8003B118	NuGCutFinish	cut instance at its end, finished
+8003B310	NuGCutRewind	cut instance back to time 1, not playing
+8003F6E4	NuGCutCamSysCreate	the camera system's instance (0x10 bytes)
+8003F794	NuGCutCamSysPlay	the camera system's play reset
+800407F4	NuGCutSwitchFind	the camera switch at a time
+800187F4	NuAnimNodeMtx	format-2 animation node matrix (no bind / parent scale / pivot)
+800CC450	LevelAreaExitLevel	the level an area is left for (status level, map or status)
+8011C4B8	CutCharDraw	cut character draw: animation / blend, lights, blob shadow, reflection
+8011EE98	CUT_FindCharacters	cut character fix-up: model slots by name in the level model list
+8011F0F4	CutCharInstance	cut character record at instance creation
+8011EF88	CutCharReset	cut character records reset
+8011D30C	CutRigidReflection	cut rigid entry's reflection
+8011E1EC	MinicutsDraw	the minicuts' draw: blob shadow / reflection values, 8003F0E0
+8011E864	CutActorsRegister	the cut.c callbacks given to gcutscn
+8011C3A8	CutFindModel	a cut character's creature / model by name (mode 2: level model list)
+8003FC1C	NuGCutRigidSysFixUp	rigid entries' specials found in the scene
+8003FD38	NuGCutRigidSysFixUpThings	rigid entries not found looked up in the things scene
+8003DA04	NuGCutRigidSysCreate	rigid system instance records
+8003E5C4	NuGCutCharSysCreate	character system instance records
+8003FF48	NuGCutCharSysReset	character system reset
+8004000C	NuGCutCharSysPlay	character system play
+8003E0B4	NuGCutRigidUpdate	cut rigid entries: switches, placement, then attached locators (+0x5A, +0x59) by kind
+8003FE20	NuGCutRigidSysUpdateAll	rigid system update at a time
+8003DD80	NuGCutRigidEval	rigid entry matrix at a time
+8003E328	NuGCutRigidDraw	scene-drawn rigid entries: switches, matrix, draw, reflection cb, attached locators (8003F4DC kinds)
+8003C754	NuGCutDraw	one cut instance's draw
+8003F0E0	NuGCutDrawAll	every cut instance's draw
+800403FC	NuGCutCharSysDraw	cut characters drawn through the game's callback
+8003E9B8	NuGCutCharEval	cut character entry at a time (matrix, visible, anim, rate, blend, start, layers)
+800131B8	NuSpecialVisible	special drawn by the scene (instance +0xB8 bit 2)
+80013580	NuSpecialName	special's name
+800AC178	CameraFade	fade by camera distance between near and far
+8006C9E0	MusicNext	the next music, started held at volume 0 (state 4 / a cut)
+8006CC1C	MusicLevel	a level's music (held at its volume)
+8006CECC	MusicCutStreamStarted	the cut's soundtrack has started (6 frames, then not opening)
+8006CF50	MusicCutStream	a cut's soundtrack on the other voice, the music paused
+8006D1BC	MusicChange	music change, at once or faded
+8006D4F0	MusicSwap	back to the previous music
+8006D69C	MusicUpdate	per frame: fades, waiting starts, the level music back after a cut
+8006DEE4	MusicStopEffects	the sound effects stopped
+8006DF1C	MusicSetTable	the music table and its count
+8006E288	MusicCutSilent	a cut without a soundtrack: its instance / kind
+8006C65C	SoundTableFinish	sound table end, 80044400, request table
+8006C748	AudioCfgLoad	Audio.cfg: the sound table (music entries first)
+80044400	NuSoundLoadTable	sound table: streams named .gcm, samples sorted and loaded
+80044668	NuSoundPlay	tagged play: voice 2, id 3, volume 6, held 0xC, play 1
+80044B7C	NuSoundStreamStop	stream voice stop (message 7)
+80044BB8	NuSoundStreamResume	stream voice resume (message 5)
+80044BF4	NuSoundStreamPause	stream voice pause (message 6)
+80044C30	NuSoundStreamVolume	stream voice volume
+80044C78	NuSoundStreamState	stream voice: 2 opening, 1 playing, 0 else
+80047078	NGCStreamingInit	stream voice 0: queue, ARAM, the music thread
+80048348	NGCStreaming2Init	stream voice 1: queue, ARAM
+800466E4	NGCStreamingTick	stream voice 0 state machine
+80047978	NGCStreaming2Tick	stream voice 1 state machine
+80047198	NGCStreamingPlay	stream voice 0 play message
+800483D0	NGCStreaming2Play	stream voice 1 play message
+80046168	NGCStreamingStage	next file chunk into a staging buffer (loop / silence)
+80046264	NGCStreamingRefill	staged chunk into the ARAM half the voice left
+80047404	NGCMusicThread	music thread: both voices each retrace
+800E4DF4	LevelMusicRules	the levels' own music rules (Kamino, Maul, pod race, Factory, Gunship, Cruiser, Dogfight, Diner)
+800E5454	LevelMusicCutReturn	after a soundtrack (801DD2F8): the level music staged / brought back
+800E5714	LevelMusicUpdate	per frame: Quiet / Action by the players' fights
+800E595C	LevelMusicStart	a level's music (entry +0x3C): pair 801DD10C or ambience 801DD294
+800E5C14	LevelMusicOptionChanged	the music option changed: the level's music restarted
+800E6320	LevelMusicReset	new game: the level music's one-time flags
+8006E2C0	MusicState	the music player's state (801BB44C)
+8006DF50	MusicCurrent	the level's music (801BB452)
+8006DF5C	MusicPrevious	the music faded from (801BB456)
+8006E328	MusicClearNext	the waiting music dropped
+8006E370	MusicSetStart	the next start's argument (never read by the stream)
+8006E2CC	MusicOpening	a music waiting or a voice opening
+8006DF68	MusicSetVolume	the music volume
+800CC5D8	KaminoInDisco	Kamino_C, trigger area 0x15
+800CC6E4	DinerOutside	Dexter's Diner room 4
+8006DDC4	SfxFindPrefix	a sample by name over n characters (linear over the 800 records)
+8006DCD4	SfxPlayName	(name, pos): 8006B244 then 8006B328 at full volume / pitch
+8006DD1C	SfxPlayNameVol	(vol, name, pos)
+8006DD70	SfxPlayNamePitch	(pitch, name, pos)
+8006DE5C	SfxPlayId	(id, pos)
+8006DE88	SfxPlayIdVol	(vol, id, pos)
+8006DEB8	SfxLoops	the sample's loop flag (-1 for id -1)
+8006DBE8	SfxRequestReset	the request table reset to the GLOBAL samples' bits
+8006BBA8	AudioCfgSample	Audio.cfg "Sample" line
+8006C54C	AudioCfgGroup	Audio.cfg "Group" line
+800451BC	VoiceMix2D	a voice's 2D volumes x fades
+800452FC	VoiceMix3D	a voice's 3D attenuation and side
+800455A4	VoiceCallback	voice states 2 -> 3, ended -> free, 4 -> free
+800457D4	SfxLoadSamples	Audio.fpk samples (DSP header + ADPCM)
+80046124	VoiceFindByKey	a looped voice by its position pointer
+800460C4	VoiceKeepAlive	looped voices not played again stop
+80046090	VoiceStopAll	every voice stopped
+800E3824	CreatureDeathSound	the death sound (info +0xBC, else by flags / variant)
+80103914	CreatureWaterDeep	+0x287 water with the centre at or below the surface
+80103944	CreatureWaterFeet	+0x287 water with the box straddling the surface
+8010B35C	CreatureFootsteps	an anim's footstep frames crossed this frame -> 800E36B4
+800E36B4	CreatureFootstepSound	a footstep at the feet by water / type / metal floor
+80034FD4	NuPadRumble	start a logical pad's motor: sustain, then fade
+80034A9C	NuPadRumbleLevel	hold a pad's motor at a level 0..1; below 0.01 stop
+80035050	NuPadRumbleStop	stop a logical pad's motor
+80044F6C	NuPadRumblePads	the per-pad rumble switches; off stops the pad
+80044F28	NuSoundRumble	80034FD4 on a Nu pad's port when sustain or fade > 0
+800ABFCC	CreatureRumble	a creature's pad fades over x seconds
+800AC0C0	PlayersRumble	every player creature's pad fades over x seconds
+800AC020	CreatureRumbleSustain	80044F28 with sustain = fade = 0 (x unread): never rumbles
+80039CB0	PadRumbleLevel	a pad held at level / 255, else full with buzz, else off
+800984DC	SockWalk	move a sock record a distance along its sock's points (either way, looping)
+80119B00	ForceSoundsConfigure	config forcesfx blocks: Force records' process / complete / return sound ids
+800BE7E0	MaulE_Start	Maul_E +0x18: the pot records
+800BE8E8	MaulE_Update	Maul_E +0x20: laser gates, Ep1_7_RedLaserGateLp
+800CE7F4	CruiserG_Start	Cruiser_G +0x18: coin_door
+800C4DAC	CruiserG_Update	Cruiser_G +0x20: NegA_CoinMDoorUp
+800CD364	RetakeE_Start	Retake_E +0x18: lifts, shutter
+800BD594	RetakeE_Update	Retake_E +0x20: lift / shutter sounds
+800BD8E8	MaulA_Start	Maul_A +0x18
+800BDA3C	MaulA_Update	Maul_A +0x20: racks, starfighters, doors, Maul's run
+800CD608	MaulA_2D	Maul_A +0x2C: Maul's hearts from Hits
+800CDC84	FactoryG_Start	Factory_G +0x18: prison records
+800CDD18	FactoryG_Mode	Factory_G +0x1C
+800C1400	FactoryG_Update	Factory_G +0x20: prisons, Obi-Wan held, restraint loop
+800CDDC4	FactoryD_Start	Factory_D +0x18: buckets
+800C169C	FactoryD_Update	Factory_D +0x20: bucket sounds
+800BB950	NegA_Start	Negotiations_A +0x18: handles, coin door
+800BBAE4	NegA_Update	Negotiations_A +0x20: handle groups, coin door
+8013F0AC	PickupsAppear	gated minikits burst + MK_Appear
+8014C728	MixGame_Start	Factory_B colour game: target, pipes, buttons, valves
+8014C8B0	MixGame_Line	Factory_B: the mix's pipe pours, waits, drains
+8014CAE8	MixGame_Update	Factory_B: valves -> mix, result, next target, win
+8014CF8C	MixGame_ModeReset	Factory_B: the game's flags cleared
+8014CFA4	MixGame_Draw	Factory_B: green lights per right answer
+8014D01C	MixGame_Button	Factory_B: the target colour's button shown
+800CDB98	FactoryB_Start	Factory_B +0x18 = 8014C728
+800CDBBC	FactoryB_Mode	Factory_B +0x1C: 8014CF8C + ConveyorStopped
+800CDBF8	FactoryB_Update	Factory_B +0x20: colour game, FacB_BeltLp, ConveyorStopped
+800CDC64	FactoryB_Draw	Factory_B +0x28 = 8014CFA4
+8011EBF4	MinicutInstance	a minicut's instance in the world
+800C48A4	CruiserD_Start	Cruiser_D +0x18: lift special, platform, r2_lift, area indices
+800C4978	CruiserD_Mode	Cruiser_D +0x1C: lift by Cruiser_E visited
+800C4A8C	CruiserD_Update	Cruiser_D +0x20: lift chase kills, LiftChase, Cru_HugeWallMoveLp
+800C910C	LevelStatesClear	level state records cleared (area change)
+80103590	CreatureSpecialEnd	special part ended: Force record flags, state reset, camera blend
+800D4E70	PlayerDeathRumble	a player's rumble 1.0 + sustain 0.5 (death, obstacle start)
+80108EEC	ObstacleAnimStop	obstacle stopped (parts' animations at start, cut reset)
+801088F4	ObstacleHold	obstacle reset and held (flags 0x2008)
+80109458	ObstaclesResetAll	every obstacle reset, force records released
+801209A4	BlowupsShow	blowup parts shown / hidden by flags and minikits
+800B4C28	OptionsLevelVolumes	area volumes and 3D sound distances
+800CC628	MaulAModeChains	Maul_A mode start: obstacle chains
+800CEE00	TempleBModeStart	Temple_B mode start: big_ball_a4 released
+800CE2F8	CruiserAStart	Cruiser_A start callback
+800CEDC8	TempleBStart	Temple_B start callback
+800C5498	KashyyykDStart	Kashyyyk_D start callback
+800C3FB8	GunshipBStart	Gunship_B start callback
+800CE144	GunshipBMode	Gunship_B mode callback
+800C3A24	LasersReset	laser table hidden, start delays
+80108A34	ObstaclePartsVisible	obstacle's plain parts shown / hidden
+800C42A0	GunshipBUpdate	Gunship_B update: countdown, cubes, lasers
+800C3B54	LasersUpdate	laser blink and player hits
+800CE18C	GunshipB2D	Gunship_B countdown number
+800D7ED8	HudCountdown	level countdown number draw
+800D5378	StudsLose	player studs lose 2000 / 1000
+800E6484	CountdownTick	CountdownTimerTick / Tock alternate
+800C5B9C	KashyyykDUpdate	Kashyyyk_D update callback
+800C5A10	KashyyykDBall	a boulder part riding ball i
+800C5640	KashyyykDBoulderMove	boulder part move: follows its ball
+800C582C	KashyyykDBoulderRemove	boulder part remove: break-up, slot freed
+800BA1E8	SpecialAnimPlay	special's animation set playing
+80120AEC	BlowupSpawn	blowup record's effects + flying Lego pieces at a point
+8013F24C	PartPieceLand	Lego piece hit the ground: LegoSingle by speed, 0.1 s cooldown
+800BA2E8	ExplosionAdd	explosion ring 803EAAA0: next of 4 records
+800BA390	ExplosionsUpdate	explosion ring per frame: time, callback
+800BA2AC	ExplosionsClear	explosion ring zeroed
+800B87BC	ExplosionBlast	explosion sphere: creatures hit once / pushed
+800BB20C	LevelEndFree	free play's level end: records done -> delay -> area exit level
+800CE490	CruiserFStart	Cruiser_F start callback: handle1 / handle2
+800C4C4C	CruiserFUpdate	Cruiser_F update callback: handles -> level 0x5F
+800CEC90	TempleCStart	Temple_C start callback: force_end, dark_pullout records
+800C6094	TempleCUpdate	Temple_C update callback: force_end -> minicut 0x54
+800C61DC	TempleCPreload	Temple_C +0x24 callback: preload level 0x6C / 0x6E by the players' side of split
+800AAC04	PlayersCentre	players' mean position (+ its camera sock)
+800CFD4C	LineSide2D	which side of a line through two points (x, z)
+800CC0F8	LevelPreloadUpdate	starts loading DAT_804093B8 ahead on the loader thread
+800CE6B4	CruiserFPreload	Cruiser_F +0x24 callback: preload level 0x5C / 0x5F (0x61) by the players' side of split
+800BBE10	NegotiationsAPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BBED0	NegotiationsCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BC678	RescueCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BCED8	RetakeBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BD1F4	RetakeDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BE6E4	MaulDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800C10CC	KaminoEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800C12D0	FactoryFPreload	Factory_F +0x24: split preload, Fac_LaserGateLoop by the hidden maze gates
+800CCDE4	GunganBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CCE78	GunganCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CCF0C	GunganEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CCFB8	RescueBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD144	RescueEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD3F0	RetakeEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD4C8	RetakeFPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD55C	RetakeGPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD700	MaulBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD804	MaulEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CD9DC	KaminoDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDA70	KaminoCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDB04	KaminoFPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDD30	FactoryBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDEA8	FactoryDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDF3C	FactoryEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CDFD0	FactoryGPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE064	JediBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE2DC	DookuCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE4EC	CruiserBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE558	CruiserCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE5C4	CruiserDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE658	CruiserEPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CE760	CruiserGPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CEAD4	KashyyykBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CEB68	KashyyykCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CEBFC	KashyyykDPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CED34	TempleBPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CF0B4	VaderCPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800CF138	BonusAPreload	level +0x24 callback: picks the preload level DAT_804093B8
+8014FE74	PodRaceAPreload	level +0x24 callback: picks the preload level DAT_804093B8
+800BE9B0	KaminoERainSplash	Kamino_E rain: random point by the camera yaw, floor type 0x18/0x19 -> effect 1
+800CD8E8	KaminoAPreload	Kamino_A +0x24 callback: emitter command 1 by minicut / camera sock
+80141158	EffectAdd	adds a level config effect (world +0x758 entry) to the effect pool
+80141090	EffectTypeFind	effect_type name -> index (DAT_8040B1A0 table)
+80140ACC	EffectsUpdate	the effect pool's frame update (DAT_804098D8)
+80118E74	EffectsConfigure	level config rippleeffects_start..end -> world +0x758 entries (max 2) + materials
+8010B7D8	EffectMaterial	an effect entry's material: 80024C18(1) + stuff\<name> texture
+8010B940	EffectMatrix	quad matrix from a surface normal (800CFE08 yaw / pitch) at a position
+801409B4	EffectsPoolInit	the effect pool DAT_804098D8: 0x40 instances of 0x80 bytes
+80140E78	EffectDrawInst	one effect instance: 4-vertex strip through nurndr_80027834
+801410F4	EffectsDraw	draws every effect instance of the pool
+8010980C	CreatureSurfaceEffects	per creature: force-field sparks on wall types 0xC/0xD, water ripples at the feet
+800CFBFC	VecTurnAboutAxis	turns a vector about a (normalized) axis by a u16 angle
+800E652C	CreatureLedgeEdge	a player pushing into a wall just above the floor ahead: gravity doubled (800E6638)
+800EA994	CreatureMoveCircle	play type 3 (circle) mover: sideways round the sock, facing its record (+0x626 + sock +0x6A)
+800E6E28	CreatureSockPull	pulls a creature back into its sock past the inner radius (+0x70 / +0x74)
+8011AA7C	ConfigPlaytypeDefault	config playtype=default: entry +0x43 = 0, every sock +0x68
+8011AACC	ConfigPlaytypeIn	config playtype=in: entry +0x43 = 1, every sock +0x68
+8011AB1C	ConfigPlaytypePivot	config playtype=pivot: entry +0x43 = 2, every sock +0x68
+8011AB6C	ConfigPlaytypeCircle	config playtype=circle: entry +0x43 = 3, every sock +0x68
+8011ABBC	ConfigPlaytypeTwist	config playtype=twist: entry +0x43 = 4, every sock +0x68
+800ACCC8	CameraViewPlanes	the camera's six view planes (803E82F8..: near, sides, top / bottom, far) from the record
+800AD23C	CameraPlayersHidden	players hidden from the camera: eye -> random ellipsoid point line, +0xF28 0x80 / 0x40, +0xF20
+800E7684	CreatureEdgePush	circle mover: aim pushed off the view's side planes (area 3 / 0xD, level 0x4D)
+800EC68C	CreatureSwapRoles	character swap: a's player role (pad, slot, studs, hit points) to b
+800EC1C8	CreatureSwapTrailStart	starts the swap sparkle trail of b's player slot from a (803FFE2C)
+800EC2F4	CreatureSwapTrails	the swap trails' three sparkle streams for 0.5 s (effects 0x25 / 0x26)
+800AB98C	CreatureScriptToBase	a creature's script context back to its script's Base state
+8010403C	CreatureSwapModeStart	ends both swap trails (timers 0.5) at the mode start
+800A647C	CreatureKeepInView	two players: a player outside the view's planes pushed back in (+0x210 / +0x218), AI +0x770 time held
+800A616C	CreatureKeepInView4C	level 0x4C in camera mode 6: last outside plane's push along 803E8388 turned, / count
+800D01C4	PlaneOutside	point (moved r along the normal) on or behind a plane (centre, normal); optional distance / clamp
+800D1840	CreatureDropOut	co-op: a player drops out (player bit off, script to Base, hit points kept in DAT_8040AFBC, camera blend 1 s)
+8009F224	GamePlayersUpdate	pad reads + co-op rejoin: Start or the rejoin timer DAT_804099B0 gives a pad its character (or one on screen) back
+800EC9B8	CreatureSwapToOther	rejoin onto another character: the target if fit, else the first free non-player; roles swapped by 800EC68C
+800ABCAC	CreatureRestoreDropHp	rejoin: +0x1085 = the dropped player's kept hit points, at most +0x1084
+800E7CE0	CreatureMoveFly	play type 1 flyer: aim from the stick in the sock's frame + scroll push, all axes eased; steered socks (+0x64 0x100)
+800E7870	CreatureMoveTrack	play type 1, char variant 8 in a sock (Gunship_A): facing the track, sideways stick + scroll push
+800E83E4	CreatureMovePod	play type 1 in area 3 (pod races): throttle 80409760/68 by player slot, floor tilt, scroll push; idle at AI +0x708 0
+80103D18	PlayersSpeedSum	DAT_8040AFE8 = sum of the players' AI +0x708, x 1/n for n > 1
+8014FD18	PodRaceA_Start	PodRace_A start: race block (world +0x198C) cleared, 80142BA8, 8014D490
+8014ECEC	PodRaceA_Mode	PodRace_A mode start: race number 3/6/9 by the lap DAT_8040B108, marker records cleared
+8014FD9C	PodRaceA_Update	PodRace_A update: lead marker, clock, 8014DA40, 8014D7C8
+8014FDC8	PodRaceA_Draw	PodRace_A draw: marker records (DAT_80407300) with special DAT_804072F4
+8014FE90	PodRaceB_Start	PodRace_B start: race block, countdown 3 on lap 1
+8014EF58	PodRaceB_Mode	PodRace_B mode start: race number 1/4/7, collapsing_mush, minicut 0x18 reset
+8014F058	PodRaceB_Update	PodRace_B update: lap-2 cut machine (minicuts 0x17..0x19), clock, hint 0x27E
+8014F270	PodRaceC_Start	PodRace_C start: race block, boost01..boost010 hidden / shown by minicut 0x1A
+8014FF48	PodRaceC_Mode	PodRace_C mode start: race number 2/5/8, 8014D0A8
+8014FFE8	PodRaceC_Update	PodRace_C update: clock, 8014D1F8, boosts shown at end state 1
+8014E734	PodRace_2D	pod races' 2D: lap sign (special 0xD1 + lap), time left / countdown digits
+8014E468	PodRaceClock	pod race start countdown (+0xB000: engine / light / go sounds, pods held) and race clock
+8014EBBC	PodRaceLeadMarker	HUD flyer (special 0xD1) pulsing over the lead pod DAT_80409C90
+8014E9B8	PodRaceHudFades	pod race HUD fades DAT_8040A814 / 818 / 81C, tick at each second under 10 s
+80100478	PodControl	pods' control callback: hover, speed factor AI +0x708 toward the throttle (A), boost, catch-up, engine loops
+800FC39C	PodBoost	boost on surface 0x11: AI +0x708 2, +0x774 1, PodX_Booster once; +0x774 decays
+800E7238	PodCatchUp	AI +0x724 = trailing distance along the shared sock / 0.025, at most 3
+80100378	PodWallHit	wall contact with speed loss (AI +0x824 / +0x828, demo only): hit, factor halved
+80142BA8	PodRaceLoadSplines	race splines from <base>.FSP into block +0x524 (32 x 0x530; LE, version 5)
+801425D0	PodSplineEval	Catmull-Rom point at t over count-1 spans, end tangents 10 out, w lerped
+80142A10	PodSplineSpanLengths	running span lengths, 10 steps a span (FSP version 4)
+80146B8C	PodSplineAtDistance	spline point at a distance via the running lengths (t = (span + part) / count)
+8014DB7C	PodRecordOrient	pod record matrix turned toward a direction: yaw, pitch, bank from point w
+8014DDEC	PodRecordUpdate	pod record follows its spline; matrix to AI +0x594, position to the creature
+8014F3EC	Script_CreatePod	CreatePod: pod record + creature (8012C1C8) on a race spline, mode 5
+8015022C	Script_SetLapTime	SetLapTime: race block +0xB00C/B010/B014/B018 while the limit is 0
+8013761C	ScriptCond_RaceLap	RaceLap condition: DAT_8040B108
+8012CD50	AIScriptCharIndex	DAT_80408D08: name -> index in DAT_804093EC (Everyone 0x40, none 0xFF)
+8012CE4C	AIScriptCharType	DAT_80408D10: index -> type from DAT_804093EC
+8012A5D0	AIGameCallbacksInit	installs the AI system's game callbacks (DAT_80408D08..)
+8014D490	PodRaceMinesSetup	mine special in the vehicle scene, radius, nomine_%d areas, MINE_POP, POD_MINE_PART
+8014DA40	PodRaceMinesDrop	PodRace_A: a mine 100 ahead of player 1 per camera progress step (laps < 4)
+8014D5A0	PodRaceMinePlace	mine record on the floor unless in a nomine area or behind a wall
+8014D7C8	PodRaceMinesUpdate	mines grow, kill non-players, hit players (80104144), cleared behind the camera
+80103BC8	BallisticLob	velocity to lob from a point to a moving target at a speed under gravity
+80104144	CreatureMineHit	800D407C hit, 800D4EC8 rumble, AI +0x708 halved (min 0.333)
+800D4F70	CreatureForceKill	unless dead: +0x102C 0 when forced, then 800D3054
+800D4EC8	CreatureRumbleHit	800ABFCC + 800AC020 on the AI pad
+801501C8	PodMinePartRemoved	MINE_POP + POD_MINE_PART at a thrown mine
+8014F86C	Script_Sebulba	sebulba.scp: rotational pod chasing the nearer player, lobs mines
+800EA630	CreatureMoveRotational	+0x351 mover: pitch/yaw from the stick, speed along the facing
+80013764	NuSpecialRadius	special radius: |inst +0xA0| + inst +0xAC
+8009CB2C	SocksDistance	distance along the socks of a sock record
+8014D0A8	PodRaceSnipersSetup	PodRace_C: snipers from spline Sniper<lap> (muzzle / spot pairs, up to 10)
+8014D1F8	PodRaceSnipersUpdate	PodRace_C: snipers fire kind-6 bolts at players near their spots
+800B97DC	ForceThrowPartRemove	remove callback of the bosses' Force-thrown parts (800F5C34): effects by level
+80139C90	ScpRemoveForceThrowParts	removes every alive part with the remove callback 800B97DC
+800F5C34	ForceThrow	AI Force throw: pick a throwable record, state 0x16, throw a part at the target
+80134574	ScpUseForce	script UseForce: record by name / nearest, pad flag 0x2000, +0x620 target
+801272FC	ForceNearestRecord	nearest Force record to a creature (throwable / in range filters)
+800B8DD0	PartBlocked	a part blocked by a creature: removed, block anim, rumble 0.75, saber sparks
+800F1220	CreatureSaberSparks	effect info +0xE4 at each blade's two locators and middle
+800AFFD8	GameCameraShake	camera jolt: amount, axis, optional position (fades within 10)
+800AC8C8	CameraShakeNoise	camera noise shake: eased amount, random points, turns about x / y
+800B02E0	CameraShakeTimed	timed camera noise shake: amount, time, speed
+8013A6E0	ScpJudderGameCamera	script JudderGameCamera: axis=, time= (amount)
+8013A7E8	ScpCameraShake	script CameraShake: mul=, time=, speed=
+800FB6B0	CreatureHeadTurn	head joint turn toward the look-at point (clamped, eased)
+800FBB08	CreatureHeadTurnB	head pitch / yaw turn for char flag 0x100000 (f28 0x1000 outside the yaw limit)
+800FBF98	CreatureCloakEase	cloak joint z eased toward a range while the fall anim plays (clears at 0)
+800FC1BC	CreatureCloakEase2	second cloak joint ease (keeps flags at 0)
+8001AF8C	NuAnimJointTurns	add joint-turn records to decoded ANI4 keys (rotation, scale, translation)
+8013C2E8	ScpFaceCamera	script FaceCamera: look_at_camera or a time
+800F68D8	ForceFreeze	jedi callback: ForceFreeze draw (3 s / 0.2) and hold (state 0x22, victim 0x23), hit 1
+800F4E8C	ForceLift	jedi callback: the Force on a part (+0x64C, state 0x21): pick, pull, boulder shot
+800F5504	ForceGrip	jedi callback: the grip (+0x678, state 0x1F, victim 0x20): hurt at 0.8 s or a wall
+800F72B8	ForceLightning	jedi callback (char flag 4): lightning part at +0x654 after 1 s (state 0x27)
+800F6C98	LightningPartMove	lightning part: fly to the target's hands (held: to the owner's), trail fx 0x29
+800F7160	LightningPartDraw	lightning part filter: draws the bolt (800282DC), part not drawn
+800B96A8	ForceLiftPartRemove	part remove: holders cancel; a hit on a held part rumbles its players
+800B99D0	PartPick	nearest alive part with the flags (mode > 0: within sqrt(mode); else by velocity)
+801034C4	ForceFreezeSetTarget	ForceFreeze victim (+0x650) + hint 0x26B
+80103494	ForceFreezeState	2 in state 0x22, 1 with a victim, else 0
+80138C90	ScpForceFreeze	script ForceFreeze: player toggle / character=, follow the victim
+8013C1F4	ScpSetForceLightningTarget	script SetForceLightningTarget: character= / target=
+80137AF8	ScpUsingForceFreeze	script condition UsingForceFreeze (80103494)
+801362E8	ScpPlayerDeflectingPart	script condition: player 1 holds a part by the Force (+0x64C)
+8013BF90	ScpDeflectPlayersPart	script DeflectPlayersPart: f28 0x80000 on (FALSE: off)
+80136BFC	ScpBeenHit	script condition BeenHit: after-hit time +0x1044 > 0 or +0xF24 bit 31
+800F7B44	ForceHighlight	the Force highlight's fade (+0x740) toward the latched target and its box (+0x604, size +0x74C)
+800F78FC	ForceHighlightDraw	the Force highlight: specials idx / idx+1 as spinning camera-facing billboards
+800282DC	LightningBoltDraw	empty in this build (blr): the Force lightning bolt draw, compiled out
+80106398	ObstaclesTouched	per creature: plain obstacles reached start (any_contact) or push it back from +0xA8 (no ter_type)
+800CCC98	GunganBStart	Gungan_B +0x18: obstacles column1..4 -> 803EAE44..50
+800CCD14	GunganBMode	Gungan_B +0x1C: AI area JarJarHint -> 803EB004
+800BC4FC	GunganBUpdate	Gungan_B +0x20: columns fall by sock 1 distance; Jar Jar hint 0x275
+8015015C	PodRaceMusicTusken	PodRace_B lap 1: camera +0xAC past 182 and clock < limit - 2.8 + (at - 182)
+801500F0	PodRaceMusicSebulba	PodRace_C lap 3: camera +0xAC past 195 and clock < limit - 2.8 + (at - 195)
+80150068	PodRaceMusicExplode	PodRace_B lap 2, clock > 1, DAT_80409CFC: camera +0xAC within D00 - 15 .. + 5
+8014EDCC	ScriptMushroomCollapse	action MushroomCollapse: D00 / D04 / D0C / D08 / D14 / A824 from arguments, DAT_80409CFC = 1
+8013A608	ScriptEnableSock	action EnableSock: ix = sock, FALSE = off (8009CB88 / 8009CBC4)
+8009CB88	SocksEnable	sock s +0x64 &= ~0x200
+8009CBC4	SocksDisable	sock s +0x64 |= 0x200
+801025A8	ControlCloneWalker	clone walker control callback: weapon out, head turn, state 0x19 timer, 800F99D4, 800F3A84
+80104DA4	AnimCloneWalker	clone walker anim callback: 0x19 +0x7A6, idle 1, 0xB +0x79C, walk 0, 800F8618
+8010286C	ControlPalpatine	Palpatine control callback: jump, Force 0xEE, landing, joint turns
+80102A3C	AnimPalpatine	Palpatine anim callback: 800FC4F4, 800FB024, 800FB26C, state 9 idle, 800F8414(c, 1, 1)
+800A5C64	CreatureIdleVariants	anim callbacks' tail: idle (1) timers, variant or plain idle into +0x4E
+800A5A3C	CreatureIdlePick	idle variant: random slot anim with list flag 0x10, not the last, minreps..maxreps
+800ABEB0	CreatureIdleReset	idle variants reset: +0x50 = 1, +0x24 = 0, +0x28 = 8..15 s; n > 0 +0x20, n > 1 +0x52
+8011AD30	LevelKeyBlobShadowAlpha	blobshadow_alpha=: level entry +0x42 = value clamped 0..255
+8011AD58	LevelKeyBlobShadowFadeNear	blobshadow_fadenear=: level entry +0x80 = value, at least 0
+8011AD78	LevelKeyBlobShadowFadeFar	blobshadow_fadefar=: level entry +0x84 = value, at least 0
+801237E4	ForceRecordSounds	a Force record's moving sound: own +0xE0 or the level default, once / per frame by loop
+801236A8	ForceGroupDefaultSound	a type 8 group member's default sound at the group centre, or LegoForm
+800E64DC	LevelSoundUsersReset	world sound users: ids -1, count 0
+800E3A74	LevelCharSounds	a loaded character type's samples added to the request list
+800E6504	LevelSoundRequestsApply	request table = DAT_802E1C74 (each frame)
+8011A678	LevelSfxRemoveConfigure	sfxremove_start blocks: request bits cleared in world +0x1D9C
+8013560C	AIScriptsSoundUsers	PlaySfx actions' name= arguments added as sound users
+8006DC1C	SfxRequestList	request each id of a -1-ended list, group members too
+80094FA0	CreatureSpeeds	creature +0x230 = horizontal speed, +0x22C = full speed (|vy| with no x / z)
+801326F0	SetRunSpeed	AI script word: creature +0xF10 run speed (value / multiply= / max=)
+80139D84	SetWalkSpeed	AI script word: creature +0xF14 walk cap (value; "default" = 0)
+800A30A8	AIRecordReset	AI record spawn set-up (from 800A3224): AI fields, pad record, locator shadows
+800ABC50	CreatureEntrySizes	scale / radius / bottom / top from the character entry, then 800D4D64
+80103EA8	ForceHighlightReset	AI +0x740..+0x748 / +0x788 fades, +0x6A0 / +0x6A4 none
+8010A0D8	CreatureGroundTrail	area 10: effect 0x2B along the floor at 75 x hspeed / run speed; area 3: 80109C50
+80109C50	PodGroundTrail	area 3: effect 0x17 under pod locators 1 / 2, players' 0x36 / 0x37 instances
+8010BD90	PodTrailReset	801DEC0C..28 (the pod trail's debris instance ids) = -1
+80064670	DebrisInstSetMatrixAt	instance matrix A = m (translation 0) and origin = m row 3
+800C1F54	JediBStart	Jedi_B +0x18: droid spawn records on a jittered grid, columns
+800C1DA8	JediBPlace	a point out of the AI circles, on the floor, on a path link -> locator
+800C239C	JediBMode	Jedi_B +0x1C: records reset, pillars, rescuees, messages
+800C3054	JediBUpdate	Jedi_B +0x20: rescuees, masks, phases, droid records
+800C28AC	JediBNextPhase	phase droids at phase%d_%d / six picked types
+800C2D14	JediBRunPhase	phase done test, attacker pick
+800C2F20	JediBEndPhase	after phase 7 the level end
+800C267C	JediBDroidGone	droid +0xEF4: slot cleared, type done, next type
+800C38E8	JediB2D	Jedi_B +0x2C: phase icons / boss hearts
+8008B4D8	AILocatorTrack	a locator ref's link on the current path from node 0
+800AB85C	RemoveScriptCreatures	creatures in use with +0x208 0x400 taken out
+800C11AC	FactoryFStart	Factory_F +0x18: maze_a1..maze_e1 specials, hidden count 0
+800BFDFC	KaminoDStart	Kamino_D +0x18: lever / switch Force records, InPods area, close_vents obstacle
+800BFF08	KaminoDUpdate	Kamino_D +0x20: levers -> minikits 0xF, vents by the pods, emitter command 0xA
+800BEE34	KaminoCStart	Kamino_C +0x18: disco floor tiles, DISCO area, turrets, jangofield02
+800BF160	KaminoCMode	Kamino_C +0x1C: disco floor reset, disco_off chain started
+800BF2CC	KaminoCUpdate	Kamino_C +0x20: disco floor pairs, minikits 10, force field sounds
+800BC048	GunganAStart	Gungan_A +0x18: records, origin / target locator pairs, branch1, treebit_1a
+800BC1A8	GunganAUpdate	Gungan_A +0x20: minikits 0 / 1, wildlife / droid spawns, tree fall sounds and jolt
+80100A30	KaaduControl	Kaadu control (char +0x14): Kaminoan control + KaaduBark / KaaduGrowl wait +0x77C
+80100C38	FalumpasetControl	Falumpaset control (char +0x14): the Kaminoans' control
+80104738	KaaduAnim	Kaadu anim (char +0x18): 0x19 +0x7A6, else idle / 800F8414(c, 1, 0)
+801047C0	FalumpasetAnim	Falumpaset anim (char +0x18): 0x19 +0x7A6, else idle / walk 0 / run 4
+800BE054	MaulBUpdate	Maul_B +0x20: all ten doors open -> reopened kept with camera, minikits 10
+800CF3D8	SplineLerpPoint	point at t (0..1) along a spline: 16.16 index, linear to the next point (+ angles)
+800AC534	CreatureAttackValues	by creature type: saber kind and Force special (type 0x75 by +0xF28 0x40000)
+800D3C18	CreatureDeathDebris	creature's dead-layer rigid pieces as parts (only / except a piece number)
+800D532C	CreatureDebrisAll	800D3C18 for all pieces (Grievous below 2 HP without piece 60)
+80092F94	CreaturePoseLayers	pose of the anim state (+ record list 80019634, optional joint turns)
+8013B048	ActivateGadget	script action: last argument's obstacle started as a gadget (80107A6C(o, 0))
+80080800	RetreatFromOpponent	system action: back off from the opponent to the range (8008F45C mode 2)
+80083190	PathConnectionMaxLength	system action: link +0x24 = length, flag 0x08000000 when the link is longer
+80083AC8	LocatorRange	condition: floor centre to the named (or own) locator, 3-D distance
+80083B2C	LocatorRangeXZ	condition: as LocatorRange in x and z (8000CD68)
+80083A94	ParseLocatorArg	condition parse: the locator by name (8008F720)
+80084200	Player2InTriggerArea	condition: player 2 (aisys +0x1384) in the named / record's area
+800844B0	OpponentInTriggerArea	condition: the record's opponent (+0x64) in the named / record's area
+80084430	GoodyInTriggerArea	condition: area +0x2A bit 2 (a non-baddie creature inside)
+800845B0	OpponentOnSamePath	condition: the record and its opponent on the same path (+0x10C)
+8007FC1C	FollowOpponent	system action: close in on the opponent to the range (8008F45C mode 1)
+8008474C	OriginRange	condition: floor centre to the spawn record's position (0.0 without)
+800847B8	OpponentToOrigin	condition: the opponent to the spawn record's position (FLT_MAX without)
+80084824	PlayerToOrigin	condition: player 1 to the spawn record's position (FLT_MAX without)
+800848C4	OpponentToLocator	condition: the opponent to the named (or own) locator, 3-D distance
+80084928	OpponentToLocatorXZ	condition: as OpponentToLocator in x and z
+8008498C	OpponentToLocatorY	condition: the opponent's y less the locator's
+80084890	ParseOpponentLocatorArg	condition parse: the locator by name (8008F720)
+80084FB0	NoTerrain	system action: +0x20C 0x4000000 (no terrain sweep); false clears
+80085044	NoLosCheck	system action: +0x20C 0x200000 (sightings without line of sight); false clears
+8008516C	ShadowTerrain	system action: +0x20C 0x10000000 (no-sweep floor query); false clears
+800CF238	SplinePointAngles	a spline point's pitch / yaw from (p - prev) + (next - p)
+80044FD4	NuPadRumbleStopAll	both pads' motors stopped (80035050(0), 80035050(1))
+8002163C	NuAnimAni4Relocate	ANI4 header: +0x24..+0x38 pointers + base (the animation itself); ANI3 by its +4
+80020788	NuAnimCutAni4Decode	a cut ANI4 joint's channels at t: codes 6 (6-bit keys), 7 (80020478), constants; end extra at finish
+80020478	NuAnimAni4Code7	ANI4 code 7: u16 start / end, four 12-bit keys / 4095, sub 3 into the next block
+8001BE94	NuGCutAni4CameraNode	camera node matrix from 80020788 at t - 1: rotation / scale by joint flags, translate, z mirror
+8001BFC4	NuGCutAni4Values	80020788 at t - 1 into DAT_80407C38 + 8; returns the buffer
+8003DC14	NuGCutRigidAni4Matrix	rigid entry ANI4 matrix (node 0, scale flag 8) + entry +0x30
+8003E6EC	NuGCutCharAni4Eval	character entry from ANI4: visible int(v6 + 0.1), anim int(v7 + 0.5), matrix, rate / blend / start / layers
+800ED36C	CreatureSlamPoints	the slam's two ground points (blade locators info +0xD2 / +0xD3, floor y)
+8014626C	BlastHitFighter	one fighter record: swept sphere hit, end effect, studs, DogBits, sound; +0x118 hits
+80146194	FighterKillNew	records a fighter's first kill (pairs at +0x63738, at most 0x100); 1 if new
+80126584	ForceAimTarget	a player's shot with no creature: the nearest blaster Force record in a cone; 0 none
+8013417C	ScpActGoToLevelPath	GoToLevelPath: onto the level's current path (aisys +0xC's +8)
+8013C414	ScpActFaceCharacter	FaceCharacter: face the creature named by character= (record +0x19C = its +0x6C)
+8012D8F8	ScpActGoToDoorTrigger	GoToDoorTrigger: walk to a free trigger pad of a door; done when the door opens
+801039DC	CreatureShipMatrix	the creature's world matrix (+0xC8) turned 0x8000 about its own y (the ship gun's direction)
+8013A900	ScpActResetGameCamera	ResetGameCamera: the camera record reset (800AFF58) on the first run; done
+80076CF0	SaveMenuEnter	menu 1000 enter: card checks -> 1002 / 1021 / 1006 / 1003 / 1019
+80079198	SaveMenuDraw	menu 1000 draw: Save Game, slots, Cancel
+800798EC	SaveMenuUpdate	menu 1000 update: slot chosen -> 1008; Cancel -> 1016
+8007907C	ConfirmSaveEnter	menu 1008 enter: overwrite = slot used (DAT_80408A38)
+80077D54	ConfirmSaveDraw	menu 1008 draw: overwrite / Confirm Save?, Yes / No
+80079FA0	ConfirmSaveUpdate	menu 1008 update: Yes = save request, 1009
+80077E9C	SavingDraw	menu 1009 draw: saving / Game Saved / failed
+8007A044	SavingUpdate	menu 1009 update: 1.5 s after the write, back two levels
+80077C34	CreateFileDraw	menu 1019 draw: no file, create one?
+80079D48	CreateFileUpdate	menu 1019 update: Yes = create request, 1020
+800778F0	CreatingDraw	menu 1020 draw: creating / created / failed
+80079EBC	CreatingUpdate	menu 1020 update: 1.5 s after the create, back
+800FF784	ControlStarfighter	char +0x14 control callback of the Dogfight_A starfighters: shots, speed factor, catch-up, engine
+80146E94	DogfightDraw	Dogfight_A level draw callback: 80145BCC, 80146588, 801470AC
+80145BCC	ChrisDraw	Dogfight_A block draw: ship slots, fighters 80144A88, table specials, the 4 engine trails 801E1830
+80146588	ChrisDrawUnused	computes into its own locals only (no effect)
+80146D34	DogfightTrailsReset	the engine trails' debris instances 801E1830..3C = -1
+80146DF8	DogfightUpdate	Dogfight_A level update callback: speed, clock, shots, splines, fighters, doors, shake, hint
+80145F18	ChrisSpeedUpdate	game speed from a {time, speed} table, eased by dt x 0.25
+80145914	ChrisClockUpdate	advances the block clock +0x6371C..28 by the scaled dt
+80143828	ChrisFighterSpawn	spawns a fighter record on a spline: model and speed by type id
+80143ED8	ChrisFighterUpdate	fighter: hits / death spin, spline following, engine sounds, firing, missiles
+80143A54	ChrisFighterAim	aim point at a target for a shot speed
+80142380	ChrisShotSpawn	adds a shot record (matrix, velocity, life) to the +0x636D0 table
+80142168	ChrisShotsUpdate	moves the shots; within 1 of a player's origin -> 800D407C hit
+8014564C	ChrisTerrainShake	camera shake in area 0xD
+801435B8	ChrisFighterOrient	fighter matrix from pitch +0xC0 / yaw +0xC4 (as pod_orient)
+80144A88	ChrisFighterDraw	Dogfight_A fighter record draw: world special -model (scaled 1.15) or character model; missile effect 0x32
+80104628	StarfighterAnim	Jedi starfighter anim callback: idle 1, 800A5C64, effect 5 from slot locators 2 / 3 when posed
+801336A0	CycleCharacter	script action: free play player not of the wanted category -> after time= press switch 0x100
+80139620	PressJumpButton	script action: the creature's pad pressed |= 0x20 (jump); 1
+8006E1EC	MusicStopAll	every sound stopped: music voices + state 801BB44C.. cleared (sound on), effects, stream 0, 800460C4, 80044D4C
+8008F1F0	AIGroupFree	a spawn group slot (0x134 bytes) zeroed: free for 8008F180 again
+8013B18C	EndLoopingAnimation	script action: the last argument's obstacle -> 80108930(o, 0, 0)
+80108930	ObstacleEndLooping	(o, a, b; none: chain= a, b) non-trigger parts' animations playing, waiting / looping / 0x08000000 cleared
+8012D7E0	MaulShouldRunAway	script condition: a live player within 5 of (5.5, 3.65) at a bearing <= 0xE37 past Maul's (+0x90) -> 1
+8013B384	CanCollectCoins	script action: +0x105C mask 2, set first, then TRUE sets / FALSE clears; never read
+801369E0	CollectedCount	script condition: the creature's studs (AI record +0x140, unsigned) as a float; none 0
+8012D56C	LocatedCollectable	script condition: nearest active type-0 pick-up not given up (+0x3B 1) -> +0x660; 8008B4D8 one node a call: link found 1.0 (+0x3B 2, +0x3D), full cycle gives up
+80139154	GoToCollectable	script action: RUN / WALK / TIPTOE or radius (+0x134); 8008F45C(0, 0, rec, stud +0x660, ref +0x66C, 1) each frame; never done
+80136604	PlayerOnGround	script condition: player 1 (DAT_80409004) +0x284 & 0xFFFF00 (+0x285 / +0x286) -> 1.0, else 0.0
+800B836C	ExplosionSlam	explosion callback (big jump slam): a ring of 5 effect points, then the first other-side creature in r hit (one a frame); none: 80125EA8 + 800B6BBC
+800B0120	GameCameraSpline	scripted camera on a spline record (DAT_8040B06C = the spline: mode 2 eye / target = points 0 / 1); null spline: nothing
+800A45BC	CreatureCarryPlayers	level change: the players' types / pad bits / weapon / studs / hover / hit points into 8040B024.. (carried by 800A489C)
+800CCAFC	LevelEndStore	level change: 800AB8C8, 8013DE58, 80105C74, 801205AC, 8014093C into the level state record (world +0x1B4)
+800AB8C8	AISysStoreState	level state +0x08: record creatures (+0x208 0x400) alive with +0x40C 3 (gone); 800A53DC keeps them gone
+80105C74	ObstaclesStoreState	level state +0x78: obstacles done; +0x98: chain steps (world +0x250); read by 80105A04
+8012073C	ForceCompleteSaved	a saved record done: type 8 group done; else +0x20 |= 1, anim at its end, slide types moved by the area length
+8011F8E4	ForcePoseEnd	a record's (and shadow's) animation at its end time, at the drawn position (level state restack)
+800CC610	LevelMusicKaminoDancing	DAT_802DA6BD == 2: Kamino_C's disco floor done (800BF2CC's stage)
+801375D0	ScriptCutScenePlaying	AI script word CutScenePlaying: a minicut started (8040B25C) or asked for (80409940), any or the named one
+8007FDBC	ScriptMoveAwayFromOpponent	AI script word MoveAwayFromOpponent: back off from the opponent (mode 2); face -> +0x352, +0x43C
+80101F04	GonkControl	the Gonk droid's control callback (char +0x14): C-3PO's 800FFD70 without the panel
+801020C8	GonkAnim	the Gonk droid's anim callback (char +0x18): 0x19 / 0x1B +0x7A6, 0x20 0x2F, fall, idle, walk 0
+801040CC	VehicleDropOutAnim	a vehicle area's player dropping out: with anim 0x31, state 0x2A for its length
+80104054	VehicleJoinAnim	a vehicle area's player joining: with anim 0x30, state 0x29 for its length
+800EA4B4	MovePivot	play type 2's mover: pitch / +0x7AE by the stick, x / z eased back to the start position
+800ABA50	CreatureStartPosOf	803E8284[AI +0x7B1 & 7], else [0]: the creature's start position
+80139594	PressActionButton	script action: AI pad pressed |= 0x40, +0xF24 |= 0x8400000
+80139550	PressTagButton	script action: AI pad pressed |= 0x10 (Jango: rocket)
+8013A2C4	SetGravityHeight	script action: +0x1058 hover height (FLT_MAX = none), +0xF28 &= ~0x20000000
+8013A014	SetHoverPhase	script action (type 7): presses jump until hovering (+0x7CB) matches the argument
+80138818	SetLastSafePathPos	script action: named creature's +0x1DC / +0x1C4 = its position
+80138618	SetScriptState	script action: named creature's own script to the named state
+80136C54	ScriptCond_HoverPhase	HoverPhase condition: AI +0x7CB
+80135B70	ScriptCond_UsingForceLightning	UsingForceLightning condition: AI state (+0x7DF) == 0x27
+8013BE98	TagCharacter	script action: character= hands its player role to tag_to= (800EC9B8, 800ABCC8)
+8013BD64	TakeDamage	script action: 800D407C(hitter=, character= or own creature, damage= (1))
+8013A9BC	SetLevelPath	script action: 8008F294(name=) and, when it changed, every player onto the path
+800C5D68	BoulderSection	script action (Kashyyyk_D): free-play pad timer, follow player 1 or face / attack the nearest ball
+801393E0	SetCircleDirection	script action: +0x440 0x400000 (Clockwise / AntiClockwise / Reverse / Random)
+80135FCC	Side	script condition: 1.0 when +0x208 shows the parsed side
+80135F2C	SideParse	baddy / baddie -1, goody / goodie 1, else 0
+80136974	OnSameObjectAsPlayer	script condition: both standing on the same platform (+0x282)
+8013B8FC	CanShootObstructions	script action: +0xF24 |= 1 (FALSE clears)
+8013923C	DumpCollectables	script action: AI +0x140 (studs) = 0
+80137E10	ResetDoorTrigger	script action: 801091AC on the argument after a name token
+80138020	ImmuneToKillTerrain	script action: +0xF24 |= 0x200 (false clears)
+801091AC	DoorTriggerReset	door trigger by door name: door locked and closed, triggers' 0x20 cleared
+8008F660	AIPickPathSet	next path set (from +0x40B) the creature +0x408 and its link +0x16 share -> +0x40A / +0x40B
+801018F4	SuperDroidAnim	super battle droid anim picker (states, magnet pull 0x2F, fall / idle, shots, walk / run)
+801049D0	KaminoDroidAnim	Kaminoan droid anim picker (0x1B, 0x20, 0x23, magnet pull 0x2F, idle)
+800F8FA0	JangoRocketMove	Jango's rocket part move: homing on the target, locks within 1, roll, trail
+801045B0	JangoRocketTumble	Jango's rocket +0x19C callback: flags 0x4000 off / 0x80 on, spin axes (never called)
+80104534	JangoRocketRemove	Jango's rocket remove: effect 0x1A, camera jolt, 800B96A8, rumble 0.7
+80074934	PartRollSpinAxes	a part's two flag-0x80 spin axes and speeds rolled
+8000E8A4	MtxPointZAt	matrix row 2 toward a point from its translation (normalized), 8000D95C
+8000D95C	MtxAlignZ	matrix row 2 = a direction, rows 0 / 1 rebuilt square at their lengths (order by cos 30)
+800137D0	NuSpecialInView	the special's box (display instance +0x80 / +0x90, else its object's) through a matrix against the camera (80023628, far DAT_8018F9EC 0.0)
+8000BCB0	QuatLerp	(1 - t) a + t b per component, unnormalized
+8000BAFC	QuatSlerp	b onto a's side; weights sin((1-t)A)/sin A, sin(tA)/sin A with A = acos16(dot), else 1-t, t
+8000B5F4	QuatCubic	the flips as 8000B8CC, then a cubic through q1 and q2 per component
+8000B20C	NuACos16	acos as a 16-bit angle: 0x4000 - 8000AEC4
+800E2BA4	CrawlTextsOf	area record +0x30 / +0x3B / +0x3C / +0x2C -> the crawl's texts; area 0x14 special (port crawl.cpp)
+800E2D08	CrawlDraw	the loading screen's crawl: DAT_80408C88, mode 4, timer DAT_80408CA0, 8002043C paragraphs
+800E3278	CrawlMatrixSet	802E18B4 = RotX/Y/Z(DAT_804096B8..) + 801DD100; arg -> timer 0
+8001FD98	QFontDrawWrapped	"Wordbuff overflow"; words, line fit, justification, kind 2 with a matrix
+8002043C	QFontDrawWrappedCall	8001FD98(0, ..)
+8002CD0C	QFontSetMatrix	0x40 bytes into state +0x10
+8002CDCC	QFontDraw3D	8002C644 kind 2
+8002CDA8	QFontDraw2D	8002C644 kind 0
+8002CDF0	QFontCopy	font file copy + own material (80024C18), flag 8 of the second argument
+8007BD64	GameTextGlyphs	UTF-8 text -> glyph indices of DAT_80408C7C, ~ skips, ? for unknown
+800B9B6C	FadeColoursReset	DAT_80409178..8C = 0, DAT_80409190 = 1e-4, then 800B57DC
+800B57DC	FadeRandomsReset	six GameRand x 1/65535 x 16 into DAT_80409160..74
+800385A4	NuResetToMenu	DAT_804080F8 0 -> 4: the reset to the IPL's menu (port ngc_reset.cpp)
+800385BC	NuResetActive	DAT_804080F8 != 0
+80038210	NuResetTick	the reset machine: waits, fade DAT_804080FC, OSResetSystem; from 80036858's end
+80035A24	NuResetFadeDraw	black screen quad at alpha DAT_80407F78 x 255
+8003735C	NuResetDimSet	DAT_80407F78 = arg
+800385D4	NuResetButtonAlarm	periodic alarm: OSGetResetButtonState -> DAT_804080F8 = 1
+8010CA18	AttractDemo	movies\pal\<801DEC2C name>.h4m, sounds stop, mode clock 0, 8004901C, 800A1C70(2)
+8010C920	AttractMovieFrame	the movie's per-frame callback: pads, pad bit 0x10 after 0.2 s ends it (DAT_8040B24C)
+8004901C	NuFmvPlay	tagged call: rumble off, setup 80048E48, loop 80048B04, stop; plays an .h4m
+80048E48	NuFmvSetup	name \ -> /, header size, RGBA8 picture, layer-10 material texture id -100, state 1
+80048B04	NuFmvLoop	skip callback, 80048998 step, ortho quad (x 1.1 overscan), frame end, pads; until state 0
+80048998	NuFmvStep	1 open -> 2 play (due frame -> 8004BE2C) -> 3 close -> 0 (1 again unless DAT_8040A558)
+8004876C	NuFmvOpen	player 8004A6A4(4 video bufs), silent AI buffer, audio-start callback, thread start
+80049B04	NuFmvBindTexture	texture id -100 bind: picture RGBA8 (black 16x16 before the first), clamp, NEAR
+8004BE2C	NuFmvYuvToRgba8	Y/U/V planes -> GX RGBA8 tiles via tables 801BA620.. and clip 801BAE20
+800485EC	NuFmvAiCallback	AI DMA end: next ready audio buffer (master volume < 1 scales) or the silent one
+80049A14	NuFmvAudioStart	AISetDSPSampleRate by rate (32028 -> 0), AI callback 800485EC
+80049BE4	NuFmvStop	DAT_8040A558 = 1; state 1 -> 0, 2 -> stop request, step until 0
+8004A6A4	Hvqm4PlayerOpen	header check HVQM4 1.5, field mode, decoder, pools, thread
+8004A2AC	Hvqm4PlayerThread	GOP walk; at the end waits for the queues, +0x3A0 = 0
+80049F24	Hvqm4PlayerGop	a GOP's records: video buffer wait / decode / queue, audio decode
+80049DC0	Hvqm4PlayerDecodeVideo	reference rotation +0x3EC/+0x3E8/+0x3F0 and the I / P / B call
+80049C5C	Hvqm4PlayerVideoOpen	frame size, video pool, three reference structs
+8004ABE0	Hvqm4PlayerFrameDue	display clock + retrace (or the frame on the field); due -> next += us/frame
+8004ACF0	Hvqm4PlayerNextFrame	pops the display queue (latest only with +0x3B8)
+8004AF70	Hvqm4PlayerStopRequest	+0x3B0 = +0x3BC = 1
+8018432C	Hvqm4InitTables	clip 8030F168, 8030F368, 8030F3A8
+8018468C	Hvqm4PlaneInit	a plane's sizes, block counts and macroblock offsets
+801847A8	Hvqm4BuildTree	Huffman tree from a bit stream (leaf: 8-bit index, value signed / shifted)
+80184AD8	Hvqm4ITypes	I frame block types with zero runs
+80184D9C	Hvqm4IDc	I frame DCs: prediction + escape-summed deltas + zero runs
+80184F88	Hvqm4IWindow	the luma DC >> 4 window, mirrored past the edges
+8018532C	Hvqm4SmoothBlock	4x4 gradient from the DC and four neighbours
+801854C4	Hvqm4VqBlock	type 6 raw, else n basis blocks around the DC
+801859FC	Hvqm4Basis	a basis block from the DC window: position / steps, scale x 8030F368[max - min]
+80186004	Hvqm4IPlane	an I frame plane's blocks
+80188C74	Hvqm4DecodeI	I frame
+80189184	Hvqm4DecodeP	P frame: 801891A8 with ref2 = the output frame (mr r7, r5)
+801891A8	Hvqm4DecodePB	P / B frame
+8018831C	Hvqm4PbMacroblocks	intra or motion-compensated macroblocks, motion vectors
+80187EEC	Hvqm4PbKinds	macroblock kinds (801B061C) and skip runs
+801868FC	Hvqm4PbTypes	a macroblock's block types
+80186D18	Hvqm4PbResidual	prediction + basis residual + DC / contrast correction
+80187744	Hvqm4PbBasis	a basis block from the luma reference (pixels >> 4)
+801897DC	Hvqm4DecodeAudio	format 0 ADPCM / 1 PCM / 4 DPCM into AI frames
+800B3648	ControlMenuUpdate	menu 0x17's update: 800E2894
+800E2894	ControlMenuLeave	no control area, or a shown player's Y (0x10): MenuBack, 80078E40, DAT_8040B0A8 -1
+800B2ADC	ControlMenuDraw	menu 0x17's draw: players' icons (800D6968) and Exit prompts (800D6C50, 0x2C5)
+8007BE44	MenuShadowText	8007AC80 in the second font DAT_80408C80 (none: DAT_80408C90 0), current font swapped
+8011AA30	KeyCurrentSpeed	current_speed=: entry +0x64, socks +0x6C
+8011AC0C	KeyStartX	start_x=: entry +0x68
+8011AC18	KeyStartY	start_y=: entry +0x6C
+8011AC24	KeyStartZ	start_z=: entry +0x70
+8011AC30	KeyCamposSeek	campos_seek=: entry +0x74 = |v|, socks +0x8C
+8011AC98	KeyCamangSeek	camang_seek=: entry +0x78 = |v|, socks +0x90
+8011AD00	KeyFarclipHack	farclip_hack=: entry +0x7C clamped 0.1..50
+8011AF98	KeyWaterRippleLife	waterripple_life=: entry +0xA4
+8011F124	CutStreamJob	loader job: a streamed cut's waiting block loaded (8003B5F8)
+8011F118	CutStreamJobDone	loader done: DAT_80409970 = 0
+8003B5F8	NuGCutStreamLoad	streamed cut: the waiting block read into the free buffer
+80077340	SaveNoCardDraw	menu 1002 draw: no usable card in Slot A (Save Game)
+80079A30	SaveNoCardUpdate	menu 1002 update: Retry / Continue without Saving (1016)
+80077480	SaveNoRoomDraw	menu 1003 draw: not enough free space (Save Game)
+80079B58	SaveNoRoomUpdate	menu 1003 update: Retry / Continue without Saving (1016)
+80128D58	AIUpdateAll	the AI pass: side lists (players off the inner screen left out while DAT_804099B0 runs), per-creature 8008794C, 8008FCD0, 80127FF8
+8012A3F4	AIEquivalentSpecial	missing-special callback (DAT_80408D4C via 8008F28C): a hidden special replaced by the first drawn member of its equivalentobject group
+80137E08	AICondDropBackInTimer	script DropBackInTimer: DAT_804099B0 as a float
+8008A914	AINodeSpecial	a path node's special once a frame: off -> links 0x10000000; follows its matrix; link length / angle / 0x8000000; +0x2B 2 moving
+80013890	NuSpecialSame	two special handles hold the same instance
+80085A50	AISysBufferAlloc	the AI file read (paths, nodes: specials looked up, 80012D00), into the level buffer
+800D4D64	CreatureCylinder	+0xB4 / +0xBC radius, +0xC0 x yscale, +0xC4 = (+0x1018 - +0x1014) x +0x1024

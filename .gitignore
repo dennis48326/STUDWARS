@@ -1,0 +1,28 @@
+# Stud Wars: only the port's source, tools and docs are kept here. Not the disc image, nothing taken from it,
+# no raw decompiler output, no build folders, no Ghidra project, no play logs or screenshots.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/decomp/
+/decomp/*
+!/decomp/build_lsw.bat
+!/decomp/tools/
+!/decomp/docs/
+/decomp/docs/*
+!/decomp/docs/*.md
+!/decomp/analysis/
+/decomp/analysis/*
+!/decomp/analysis/*.tsv
+!/decomp/analysis/ghidra_symbols.txt
+!/decomp/port/
+/decomp/port/*
+!/decomp/port/src/
+!/decomp/port/include/
+!/decomp/port/tools/
+!/decomp/port/CMakeLists.txt
+!/decomp/port/README.md
+*.bak*
+__pycache__/
+*.pyc
+*.iso
+*.gcm
