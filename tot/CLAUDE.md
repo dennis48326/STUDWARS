@@ -39,5 +39,10 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
   per index). `tools/callpair.py` + `analysis/manual_pairs.tsv` -> `analysis/callpair.tsv` = TOT <-> LSW1 pairs. PC
   aids: scene viewer `src/platform/scene_view.cpp` (orbit over the items' median, stand-in lights, portal culling off
   while the eye is in no room; TOT_VIEW_ZOOM), TOT_WINDOW_PNG(_AT). Levels draw textured, nothing refused.
-- Next: the level's own lights and camera (rest of WorldLoad, WorldLoadAnm), the remaining nudlist pairs (8013B024 view
+- Level lights (2026-12-15; `docs/stage3.md` "Level lights"): `port/src/game/rtl.*` = TOT's rtl.c from Stud Wars'
+  copy: loader 8018B238 (v3 / v4 defaults for +0x79..+0x7B), light grid 8018AE38 (16 cells on the longer side),
+  composite chains 8018C6C4, summed direction + wobble in the gather 8018BC3C, main-light blend rule 8018C4B8.
+  800E0778 loads `<path>.rtl` in WorldLoad; 800DFF88 samples it at the camera before the level scene (viewer: orbit
+  camera stands in for 803362C8; TOT_STANDIN_LIGHTS). `.bur` (8018DEEC) not ported.
+- Next: the level camera = the player camera (needs the player), rest of WorldLoad / WorldLoadAnm, the remaining nudlist pairs (8013B024 view
   test, 80143F1C render records, 80122B98), then gameplay; later the shared start-up launcher with a game choice.

@@ -2,6 +2,8 @@
 #include "platform/scene_view.hpp"
 
 #include "tot/port.hpp"
+#include "game/rtl.hpp"
+#include "game/world.hpp"
 #include "nu2/ngc_light.hpp"
 #include "nu2/ngc_mtl.hpp"
 #include "nu2/nudlist.hpp"
@@ -21,7 +23,8 @@ namespace tot {
 
 namespace {
 
-// Three coloured directional lights and white ambient (the game's own lights are not ported yet).
+// Three coloured directional lights and white ambient: for a level without a light set (TOT_STANDIN_LIGHTS=1 forces
+// them).
 void default_lights() {
   static const float c1[3] = {1.0f, 0.5f, 0.5f}, c2[3] = {0.5f, 1.0f, 0.5f}, c3[3] = {0.5f, 0.5f, 1.0f};
   static const float d1[3] = {-1.0f, 0.0f, 0.0f}, d2[3] = {0.0f, 1.0f, 1.0f}, d3[3] = {0.0f, 0.0f, -1.0f};
@@ -73,7 +76,26 @@ void SceneViewFrame(NuGScn& s, long frame) {
   // then turns portal culling off.
   const float e[3] = {float(eye.x), float(eye.y), float(eye.z)};
   NuPortalsSetOff(s.has_portals && NuPortalRoomOfPoint(s.portals, e) == -1);
-  default_lights();
+  // The level's lights, as the frame draw 80003E70 does before the level scene (80102084): the game update's light
+  // clock and animation (80003594 -> 8018DE80 / 8018D808, here at 1/60 s a frame: the frame time isn't ported),
+  // then 800DFF88(1.0) sampling at the camera. The camera = the viewer's orbit (803362C8 stands in: the game camera
+  // isn't ported).
+  float cam[4][4];
+  for (int k = 0; k < 3; ++k) {
+    cam[0][k] = view[0][k], cam[1][k] = view[1][k], cam[2][k] = -view[2][k];  // right, up, forward (+z, Nu)
+    cam[k][3] = 0.0f;
+  }
+  cam[3][0] = e[0], cam[3][1] = e[1], cam[3][2] = e[2], cam[3][3] = 1.0f;
+  static const bool standin = std::getenv("TOT_STANDIN_LIGHTS") != nullptr;
+  if (g_worldCur && g_worldCur->rtl && !standin) {
+    const float dt = 1.0f / 60.0f;
+    RtlClockTick(dt);
+    RtlUpdate(dt, g_worldCur->rtl.get());
+    RtlSetCamera(cam);
+    RtlSampleLevel(1.0f);
+  } else {
+    default_lights();
+  }
   NuDlRenderScene(s);
   const int layer = NuDlFlushViewport();
   NuDlUpdate();

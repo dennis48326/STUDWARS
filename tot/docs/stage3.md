@@ -160,3 +160,33 @@ captured textured in the window.
 
 Not yet: the level's lights and camera, the view test 8013B024 (0.2 similar to LSW1's), render records 80143F1C, the
 display scene's new material-record fields +0x28 / +0x2C / +0x30, ngc_shadow / nurndr against TOT.
+
+## Level lights (2026-12-15)
+
+`port/src/game/rtl.{hpp,cpp}` = TOT's rtl.c (8018A000..8018DFFF), copied from Stud Wars' and changed where the code
+differs (pairs in `analysis/callpair.tsv`).
+
+- File: still 0x4F84 bytes, LSW1's light layout (all 755 lights in the 172 disc .RTL files decode plausibly). Disc
+  versions: 5 x125, 4 x46, 3 x1. Loader 8018B238: v3 widens 64 -> 128 lights; v3 / v4 set +0x79 / +0x7A = 0xFF,
+  +0x7B = 0 (v5 keeps the file's bytes); uid from DAT_804029C8; intensity at least 1; +0x7C = the set's light array;
+  head = 5. Then the grid 8018AE38: the lights' X / Z radius extent, 16 cells on the longer side, each cell a list of the
+  lights touching it plus every global (type 5) light.
+- Gather 8018BC3C: a sample with a position walks only its grid cell (outside the grid: every light); lights with
+  +0x7A != 0xFF are skipped; types 2/3/4/6/8 need a colour A to be inserted; the summed direction (bit 0x20) moved here
+  from the build, with a wobble for intensity > 16 (int(intensity): speed x 16 + amplitude, clock DAT_804029EC +=
+  2500 x dt in 8018DE80); a main light out of reach gets weight 1e-7; sum_w restarts at 0 per call.
+- Main light 8018C4B8: the blend toward the new direction runs only when the previous direction has x == y and z == 1,
+  or x != y and z == 0 (read from the machine code); otherwise the new one is taken at once.
+- Update 8018C848: composites (+0x79 != 0xFF, +0x7A == 0xFF) first rebuild colours A / B and the direction from their
+  +0x79 chain (8018C6C4; weights table 804029D0 = {1, 0}). No disc light is in a chain.
+- Reset 8018B4B0 zeroes the sum; dynamic add 8018A62C sets the new bytes (0xFF, 0xFF, 0, no set).
+- Level: 800E0778 (WorldLoad, flag 4) loads `<path>.rtl` into world +0x113C and the id-1 light into +0x1140 / +0x1144;
+  `<path>.bur` (8018DEEC -> world +0x8A0, read by 8009D260 at the camera) is a stub. The frame draw 80003E70 calls
+  800DFF88(1.0) before the level scene 80102084: the set sampled AT THE CAMERA (803362F8, mask 0x10), the summed weight
+  kept when the new sample has none, applied (8018D688), the summed direction as the environment light (8018D64C ->
+  8013C980), the ambient again through 801441FC (its 4th value 128 goes to 80362730, which nothing reads).
+- Port: the scene viewer runs 8018DE80 / 8018D808 at 1/60 s and 800DFF88 with its orbit camera standing in for
+  803362C8 (TOT_STANDIN_LIGHTS=1 = the old three coloured lights). Checked: 12 levels across both episodes load their
+  sets and draw, 0 refused; Mos Eisley in its own warm light.
+- The level camera is the player camera (Stud Wars: socksys, stage 6 part 10, built on the player), so it waits for
+  TOT's player.

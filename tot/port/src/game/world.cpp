@@ -2,6 +2,7 @@
 
 #include "game/chapter.hpp"
 #include "game/main.hpp"
+#include "game/rtl.hpp"
 #include "game/tables.hpp"
 #include "nu2/nufile.hpp"
 #include "nu2/nugscn.hpp"
@@ -116,6 +117,11 @@ int WorldInit(World& w, int level) {  // 80036D58
   return 1;
 }
 
+World::World() = default;
+World::~World() = default;
+World::World(World&&) noexcept = default;
+World& World::operator=(World&&) noexcept = default;
+
 void WorldLoad(World& w) {  // 80037388
   LevelLoadConfigText(w);  // 8009DFF8
   if (!g_loadAbort) LevelConfigSettings(w);  // 8009E150
@@ -153,6 +159,7 @@ void WorldLoad(World& w) {  // 80037388
     if (!(w.level == kLevelStatus /* && DAT_80400964 == 0 */)) w.scene.reset(NuGScnLoad(name.c_str()));  // 801411D4
     stub_hit(0x80036FA4, "WorldLoad: the scene's animation set (+0x148)");
     stub_hit(0x800F43D8, "WorldLoad: +0x150");
+    RtlLevelLoad(w);  // 800E0778 (with the light lookup: +0x113C / +0x1140 / +0x1144)
   }
   stub_hit(0x80037388, "WorldLoad: after the scene (effects, AI, terrain, creatures, ... not ported)");
   w.loaded = 1;  // +0x110 (PC: set although the rest of the load is not ported)

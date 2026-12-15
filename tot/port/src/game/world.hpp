@@ -8,6 +8,7 @@
 namespace tot {
 
 struct NuGScn;
+struct RtlSet;
 struct LevelEntry;
 struct AreaEntry;
 struct EpisodeEntry;
@@ -27,6 +28,13 @@ struct World {
   int saveSlot = -1;      // +0x138: the area's save record (8033B7F8 + slot x 0x3E0; the level's +0x31 < 12)
   std::unique_ptr<NuGScn> scene;  // +0x144
   std::string scenePath;  // (PC: the scene file asked for)
+  std::unique_ptr<RtlSet> rtl;     // +0x113C: the level's light set (800E0778)
+  int rtl_main_index = -1;         // +0x1140: its light with id 1
+  const float* rtl_main = nullptr; // +0x1144: that light's direction
+  World();
+  ~World();
+  World(World&&) noexcept;
+  World& operator=(World&&) noexcept;
 };
 
 World& WorldA();  // 8031FBC8
