@@ -32,6 +32,12 @@ inline std::uint16_t be16(const void* p) {
   const auto* b = static_cast<const std::uint8_t*>(p);
   return std::uint16_t((b[0] << 8) | b[1]);
 }
+inline float bef32(const void* p) {
+  const std::uint32_t u = be32(p);
+  float f;
+  std::memcpy(&f, &u, 4);
+  return f;
+}
 inline void put_be32(void* p, std::uint32_t v) {
   auto* b = static_cast<std::uint8_t*>(p);
   b[0] = std::uint8_t(v >> 24), b[1] = std::uint8_t(v >> 16), b[2] = std::uint8_t(v >> 8), b[3] = std::uint8_t(v);

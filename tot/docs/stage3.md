@@ -82,14 +82,28 @@ renamed (namespace `tot`), nothing compiles from `decomp/port`.
   levels\status\status.txt; comments removed into the shared text buffer 8033E9D4), 8009E150 (mipmapmode=,
   fix_strobing_anims, max_ter_groups=, max_ter_platforms= into the level entry), the scene (flag 4): <path>.gsc, or
   titles / status scenes by language, through 8013FF10 (extension -> "csc", 80116CA8) -> NuGScnRead 80140B20
-  (`src/nu2/nugscn.cpp`, memory file + block reader 801113F0 / 801148D4 in `numemfile.cpp`). Blocks kept so far:
-  LBTN names, HNIB / 0NIB, SDNB (both forms), PSID offset, 3ALA library count; the rest are named stubs (0TST
-  textures 80140108, 00SM 8013EF60, 0TSS 8013F9AC, 0SAT 8013F0A4, DINI 80135768, PSID's display scene 80140254, LBAI
-  8013F2E4, TROP 8013F7A0, PSBA / ONYD / TDKN 80119804, BILA NuGScnReadAnims). 2OND has no case in TOT's reader.
+  (`src/nu2/nugscn.cpp`, memory file + block reader 801113F0 / 801148D4 in `numemfile.cpp`).
   WorldLoad past the scene (80036FA4 onward: effects, AI, terrain, creatures, ...) is not ported.
+- Scene blocks (2026-12-15): TOT's block readers set against LSW1's (normalised decompile diffs; lsw1_match had them
+  "new" because the record fields moved). Same code, scene record fields moved: textures 0TST 80140108 (= 800294C8),
+  splines 0TSS 8013F9AC, texture animations 0SAT 8013F0A4, instance animations LBAI 8013F2E4 (count now a short at
+  +0x48), BILA 8013F478 (= NuGScnReadAnims), portals TROP 8013F7A0 (= 80028B88, same layout). Changed: materials 00SM
+  8013EF60 are 0x124 bytes (LSW1 0x11C; texture index +0xFC, was +0xF4; next +0xB4 unchanged); the display scene
+  80140254 no longer resolves header +4, and its +0x4C item records gain offsets at +0x28 / +0x2C / +0x30 (the field
+  they set moves +0xCC -> +0xD4); instances stay 0xD0. New: 3ALA = {short count, unused, offsets} of "ANI4" / "ANI3"
+  animations relocated by NuAnimAni4Relocate 80135248 (= LSW1 8002163C, the cutscene animation format) at +0x54 (BILA's
+  slot: BILA keeps LSW1's format, first word a float); DINI 80135768 {count, unused, data} at +0x58 / +0x5C; PSBA /
+  ONYD / TDKN = relocatable blobs 80119804 ({offset to {count, field offsets}}, self-relative fields) at +0x108 / +0x150
+  / +0x14C; SDNB with a negative first count = only the 32-byte records (+0x74 bit 0x20000 of the display scene).
+  2OND: no code in main.dol names it (dead on the GameCube). Texture table 0x602 slots (NuInitHardware tag 0x18;
+  LSW1 0x400); flag-8 textures carry no image data. Ported as data readers; not yet: the display scene's set-up
+  (80140254: material compile, display lists), texture-animation programs, the renderer.
+  Check: all 480 .csc on the disc read to their last byte with consistent cross-references (9074 textures, 20742
+  materials, 13972 animations, 37 portal sets); BlockadeRunner_A 65 textures, 145 materials, 49 splines, 455 instances,
+  100 3ALA animations, 8 portal rooms.
 - `src/nu2`: NuFileLoadBuffer 80110E90 over the disc, nustring (80117208 / 8011710C / 801174E8: identical to LSW1's).
 - Boot checks (`[check] N passed`): disc GL7E64; 177 levels in an area with slots pointing back; 27 areas in an
   episode, list counts sum 177; every chapter file present read (+ BlockadeRunner's coins / time); a scene file's
   02UN v2 container; chapter residents (225; BlockadeRunner 12, first RebelScum); the music list (336 streams, 28 / 45
   pairs, BlockadeRunner = Qui_BR_Tantive); BlockadeRunner_A's scene walked block by block to its last byte (12 blocks,
-  2058080 bytes, 100 library animations). 8 / 8.
+  2058080 bytes, 100 library animations); every scene on the disc. 9 / 9.

@@ -27,5 +27,8 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
   world records 8031FBC8 / 80321680, LevelStart 8010A8B4 -> WorldInit 80036D58 -> WorldLoad 80037388 (config text,
   its settings, the scene via 8013FF10 -> NuGScnRead 80140B20 walking every block; block contents are stubs).
   Boot checks 8 / 8.
-- Next: NuGScnRead's blocks (textures 0TST, materials 00SM, the display scene PSID, the new 3ALA), then the rest of
-  WorldLoad and WorldLoadAnm; later the shared start-up launcher with a game choice.
+- Scene blocks (2026-12-15; `docs/stage3.md`): every NuGScnRead block read (LSW1's readers with moved fields;
+  materials 0x124 bytes, texture index +0xFC; new 3ALA = ANI4 animations, DINI, PSBA / ONYD / TDKN relocatable blobs;
+  2OND unread by the game; 0x602 texture slots). All 480 scenes consistent. Boot checks 9 / 9.
+- Next: the renderer (Stud Wars' GX path copied: display scene set-up 80140254, material compile, display lists),
+  then the rest of WorldLoad and WorldLoadAnm; later the shared start-up launcher with a game choice.

@@ -15,6 +15,7 @@
 #include "game/world.hpp"
 #include "nu2/nugscn.hpp"
 
+#include <algorithm>
 #include <memory>
 
 namespace tot {
@@ -72,24 +73,85 @@ bool RunBootChecks() {
   const int n = NuFileLoadBuffer("chars\\droidstarfighter\\droidstarfighter.csc", buf.data(), int(buf.size()));
   check(n > 16 && buf[0] == '0' && buf[1] == '2' && buf[2] == 'U' && buf[3] == 'N' && be32(&buf[8]) == 2,
         "scene file container 02UN v2 (" + std::to_string(n) + " bytes)");
-  // a level's scene through the scene loader 8013FF10 / NuGScnRead 80140B20: every top-level block walked, the
-  // walk ends at the file's end, and the blocks the reader keeps are found
+  // every scene on the disc through the scene loader 8013FF10 / NuGScnRead 80140B20: each walked block by block to its
+  // last byte, and what the block readers keep agrees (texture mips inside the file, material texture / next
+  // indices, texture-animation frames, 3ALA animations ANI4 / ANI3 (BILA keeps LSW1's format), portal indices)
   {
-    World w;
-    WorldInit(w, 2);  // BlockadeRunner_A
-    std::unique_ptr<NuGScn> s(NuGScnLoad((w.path + ".gsc").c_str()));
-    int sum = 16;
-    std::string tags;
-    if (s)
-      for (const auto& b : s->blocks) {
-        sum += b.second;
-        tags += std::string{char(b.first >> 24), char(b.first >> 16), char(b.first >> 8), char(b.first)} + " ";
+    int files = 0, walked = 0, bad = 0, textures = 0, materials = 0, anims = 0, portals = 0;
+    std::string firstBad;
+    std::vector<std::string> paths;
+    for (const std::string& p : Disc().paths())
+      if (p.size() > 4 && p.compare(p.size() - 4, 4, ".csc") == 0) paths.push_back(p);
+    std::sort(paths.begin(), paths.end());
+    for (const std::string& p : paths) {
+      ++files;
+      std::unique_ptr<NuGScn> s(NuGScnLoad(p.c_str()));
+      if (!s) { ++bad; if (firstBad.empty()) firstBad = p + ": not loaded"; continue; }
+      const std::uint8_t* lo = s->data.data();
+      const std::uint8_t* hi = lo + s->data.size();
+      const auto in = [&](const std::uint8_t* q, std::size_t n) { return q && q >= lo && q + n <= hi; };
+      std::string why;
+      int sum = 16;
+      for (const auto& b : s->blocks) sum += b.second;
+      if (s->version != 2 || sum != int(s->data.size())) why = "walk ends at " + std::to_string(sum);
+      for (std::size_t i = 0; why.empty() && i < s->tids.size(); ++i) {
+        const std::uint8_t* h = s->texHeaders + i * 0x3C;
+        if (!in(h, 0x3C) || !s->tids[i] || !be16(h + 4) || !be16(h + 6) || be16(h + 0xA) > 11) why = "texture header";
+        for (int m = 0; why.empty() && !(be32(h) & 8) && m < be16(h + 0xA); ++m)  // (flag 8: no image data)
+          if (!in(Rel(h + 0xC + m * 4), 32)) why = "texture " + std::to_string(i) + " mip " + std::to_string(m);
       }
-    check(s && s->version == 2 && sum == int(s->data.size()) && s->names >= 0 && s->display >= 0 &&
-              s->bdnsCount1 > 0 && s->animCount > 0,
-          "scene " + (s ? s->path : w.path + ".csc (missing)") + ": " + std::to_string(s ? s->blocks.size() : 0) +
-              " blocks to byte " + std::to_string(sum) + " of " + std::to_string(s ? s->data.size() : 0) + " (" +
-              tags + "), " + std::to_string(s ? s->animCount : 0) + " library animations");
+      for (const NuMtl* m : s->mtls) {
+        const std::int32_t t = std::int32_t(be32(m->src + 0xFC)), n = std::int32_t(be32(m->src + 0xB4));
+        if (why.empty() && ((t != -1 && (t < 0 || t >= int(s->tids.size()))) ||
+                            (n != -1 && (n < 0 || n >= int(s->mtls.size())))))
+          why = "material " + std::to_string(m->index);
+      }
+      for (const NuTexAnim& a : s->texAnims)
+        for (int fr : a.frames)
+          if (why.empty() && !fr) why = "texture animation frame";
+      for (const NuSpline& sp : s->splines)
+        if (why.empty() && (!in(sp.points, std::size_t(sp.count) * 12) || !in(reinterpret_cast<const std::uint8_t*>(sp.name), 1)))
+          why = "spline";
+      for (const std::uint8_t* a : s->anims)
+        if (why.empty() && a && (!in(a, 8) || (s->animsAni4 && be32(a) != 0x414E4934 && be32(a) != 0x414E4933)))
+          why = "animation tag";
+      const NuPortalSet& ps = s->portals;
+      for (int r = 0; why.empty() && r < ps.room_count; ++r) {
+        const std::uint8_t* room = ps.rooms + r * 0x18;
+        if (int(be32(room + 4)) + room[0xE] > ps.plane_count || int(be32(room + 8)) + room[0xF] > ps.list_b_count)
+          why = "portal room " + std::to_string(r);
+      }
+      for (int k = 0; why.empty() && k < ps.portal_count; ++k) {
+        const std::uint8_t* pt = ps.portals + k * 0x20;
+        if (int(be32(pt + 0x10)) + std::int16_t(be16(pt + 0x14)) > ps.vert_count) why = "portal " + std::to_string(k);
+      }
+      if (why.empty() && s->disp && DispInstanceCount(*s) > 0 && !in(DispInstances(*s), std::size_t(DispInstanceCount(*s)) * 0xD0))
+        why = "display instances";
+      if (!why.empty()) {
+        ++bad;
+        if (firstBad.empty()) firstBad = p + ": " + why;
+        continue;
+      }
+      ++walked;
+      textures += int(s->tids.size()), materials += int(s->mtls.size()), anims += int(s->anims.size());
+      portals += s->hasPortals;
+    }
+    check(files > 50 && bad == 0,
+          "scenes: " + std::to_string(walked) + " of " + std::to_string(files) + " .csc read and consistent (" +
+              std::to_string(textures) + " textures, " + std::to_string(materials) + " materials, " +
+              std::to_string(anims) + " animations, " + std::to_string(portals) + " portal sets)" +
+              (firstBad.empty() ? "" : "; first bad " + firstBad));
+  }
+  {  // BlockadeRunner_A in detail
+    World w;
+    WorldInit(w, 2);
+    std::unique_ptr<NuGScn> s(NuGScnLoad((w.path + ".gsc").c_str()));
+    check(s && s->names && s->disp && s->boundsCount > 0 && s->anims.size() == 100 && s->animsAni4 && s->hasPortals,
+          std::string("scene ") + (s ? s->path : w.path) + ": " + std::to_string(s ? s->tids.size() : 0) + " textures, " +
+              std::to_string(s ? s->mtls.size() : 0) + " materials, " + std::to_string(s ? s->splines.size() : 0) +
+              " splines, " + std::to_string(s ? DispInstanceCount(*s) : 0) + " instances, " +
+              std::to_string(s ? s->anims.size() : 0) + " 3ALA animations, " +
+              std::to_string(s ? s->portals.room_count : 0) + " portal rooms");
   }
   std::fprintf(stderr, "[check] %d passed, %d failed\n", passed, failed);
   return failed == 0;
