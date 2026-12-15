@@ -1,5 +1,5 @@
 """Find code that forms given addresses with lis/addi/ori chains (naive constant tracking per instruction stream).
-Usage: python tools/find_refs.py ADDR [ADDR...]"""
+Usage: python tools/find_refs.py ADDR [ADDR...]   (NU_DOL=<main.dol> for another game)"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dol
@@ -7,7 +7,7 @@ from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 from capstone.ppc import PPC_OP_REG, PPC_OP_IMM
 
 want = {int(a, 16) for a in sys.argv[1:]}
-d = dol.Dol(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'extracted', 'sys', 'main.dol'))
+d = dol.Dol(os.environ.get('NU_DOL') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'extracted', 'sys', 'main.dol'))  # NU_DOL: another game's (TOT)
 md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN)
 md.detail = True
 for sec in d.text:

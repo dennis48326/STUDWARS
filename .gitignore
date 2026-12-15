@@ -36,6 +36,9 @@
 !/tot/docs/
 /tot/docs/*
 !/tot/docs/*.md
+!/tot/port/
+/tot/port/build/
+/tot/port/gen/
 *.bak*
 __pycache__/
 *.pyc

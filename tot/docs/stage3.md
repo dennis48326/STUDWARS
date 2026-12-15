@@ -14,12 +14,17 @@ Same shape as LSW1's main (800A0844):
    0x40 are tested where LSW1 tested its own exits.
 
 ## Tables (`analysis/levels.tsv`, `analysis/areas.tsv`)
-- **Levels: 802290A8, 180 entries x 0x78** (LSW1: 127 x 0xA8). +0x00 flags (0x40 tested by main), +0x04 directory,
-  +0x08 name (LSW1 had them at +0x08 / +0x0C). Episode IV 64, V 59, VI 51, Bonus 2, Map, titles, credits, status.
-  Byte +0x2C (the area) is 255 in the DOL for every level: set at run time (not traced yet).
-- **Areas: 8022E508 (right after the levels), 29 entries x 0x6C** (LSW1 0x68). +0x00 directory, +0x04 name, +0x08 the
-  chapter code ("e4_01"), +0x0C control, +0x10 mini camera, +0x18 lock, flags bytes +0x2E / +0x3B / +0x3C (as main
-  reads them). 6 chapters per episode + ending, character bonus, vehicle bonus (x3), then bonus and map.
+- **Levels: 802290A4, 180 entries x 0x78** (LSW1: 127 x 0xA8). +0x04 flags (0x40 tested by main), +0x08 directory,
+  +0x0C name, +0x2C / +0x4E music id (run time), +0x30 area (byte; 255 in the DOL). Episode IV 64, V 59, VI 51,
+  Bonus 2, Map, titles, credits, status.
+- **Areas: 8022E504 (right after the levels), 29 entries x 0x6C** (LSW1 0x68). +0x00 the area's level list
+  (halfwords ending at -1), +0x04 directory, +0x08 name, +0x0C chapter code ("e4_01"), +0x10 control, +0x14 mini
+  camera, +0x1C lock, +0x2A flags, +0x37 level count (run time), +0x64 characters, +0x68 music (run time).
+  6 chapters per episode + ending, character bonus, vehicle bonus (x3), then bonus and map.
+- **Run time** (found after the first write-up, which had both bases 4 bytes late): GameDataInit 8001C890 sets every
+  level's area from the areas' lists (177 levels; titles / credits / status in none); ChapterInfoLoad 800AD48C reads
+  each area's `Levels\<dir>\<name>.txt` (characters, coins, timetrial_time=, music= -> the area and its levels whose
+  flags & 0x462 == 2); ChapterCharactersLoad 800ADBE4 the character= lines; NuGScnRead = 80140B20.
 - New per chapter: `Levels/<episode>/<chapter>/<chapter>.txt` (e.g. BlockadeRunner.txt): music, the chapter's
   characters (player / resident / cutscene), a **streaming** list (which levels are kept loaded next to which: TOT
   streams between a chapter's levels), story / free-play coin targets, time trial time.
@@ -49,3 +54,24 @@ No PC leftovers this time (no .nus / .ter / .gsc duplicates, no backups but some
 - Where levels get their area (+0x2C) and how the chapter .txt / streaming lists are read.
 - The scene reader (LSW1 NuGScnRead 80029EC8 is not matched: changed) and the new blocks 3ALA / 2OND.
 - Then the port scaffold (`tot/port`, its own exe) booting into this main with named stubs.
+
+# Stage 4 start: the port scaffold (2026-12-15)
+`tot/port` builds `tot.exe` (`build_tot.bat`, or `cmake -S port -B port/build -A x64` then
+`cmake --build port/build --config RelWithDebInfo --target tot --parallel`). It is its own code base: aurora and the
+SIMMY dependency sources are shared with Stud Wars, the disc reader / stub log / crash reporter were copied and
+renamed (namespace `tot`), nothing compiles from `decomp/port`.
+
+- `tools/gen_tables.py` writes `port/src/game/{level,area,episode}_table.inc` from main.dol (checked in, as Stud Wars'
+  level_table.inc): the entries' bytes as in the DOL, with their strings and level lists resolved.
+- `src/game/main.cpp` = main 80004218 as far as ported: GameInit 8010A434 -> GameDataInit 8001C890 (the area pass:
+  counts, status level +0x3A, episode +0x38 / +0x39 / +0x36 from the episodes 8022F1A0 (whose counts and bonus areas it sets first), coin defaults 10000 / 20000, time trial
+  300; the level pass: area +0x30 / slot +0x31, flag 0x200, +0x46 / +0x47) -> 80035C74 -> ChapterInfoLoad 800AD48C
+  (comment stripping, characters_start / end, story_coins=, freeplay_coins=, timetrial_time=, music=). Then the start
+  level (0xB1 titles, or `--level <index | name>`) and its area; "NewLevel" is the first unported step, so a window
+  run shows empty frames.
+- Logged as unported: the save / card / sound parts of GameDataInit, the music list (audio\music.txt; music ids by
+  name 80068A70), the character table (APICharacterSysInit: chapter characters are not matched yet), the level loop.
+- `src/nu2`: NuFileLoadBuffer 80110E90 over the disc, nustring (80117208 / 8011710C / 801174E8: identical to LSW1's).
+- Boot checks (`[check] N passed`): disc GL7E64; 177 levels in an area with slots pointing back; 27 areas in an
+  episode, list counts sum 177; every chapter file present read (+ BlockadeRunner's coins / time); a scene file's
+  02UN v2 container.

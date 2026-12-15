@@ -1,2 +1,6 @@
 # hand-kept names: address<TAB>name<TAB>evidence
 80004218	main	called by __start (80003100) at 8000324C, as LSW1's main 800A0844
+80140B20	NuGScnRead	reads the scene blocks (LBTN, 0TST, 00SM, 0TSS, DINI, SDNB, PSID, LBAI, 0SAT, 3ALA, BILA ...) as LSW1's 80029EC8; "Scene file out of date"
+800AD48C	ChapterInfoLoad	from 80035xxx at boot: every area's Levels\<dir>\<name>.txt (characters_start/end, coins, timetrial_time=, music=) into the area table
+800ADBE4	ChapterCharactersLoad	(area, level): the chapter .txt's character= lines (player / resident / cutscene)
+8001C890	GameDataInit	save ids (BASLUS / BESLES), area flags, then every level's area byte (+0x30) from the areas' level lists

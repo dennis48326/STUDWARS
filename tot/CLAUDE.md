@@ -14,8 +14,14 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
   80004218 (manual), 346 carried from LSW1's names and 139 from the LSW1 port's C++ names (`tools/carry_names.py`,
   `tools/port_names.py`; `analysis/carried.tsv`). `analysis/dec/all.c` = every function decompiled; `analysis/calls.tsv`.
   Helpers `decompile.bat`, `ghidra_run.bat` (project TOT).
-- Stage 3 done (2026-12-15): see `docs/stage3.md`. Levels 802290A8 (180 x 0x78: +4 dir, +8 name, +0x2C area set at
-  run time), areas 8022E508 (29 x 0x6C: dir, name, code e4_01 ...) -> `analysis/levels.tsv` / `areas.tsv` (`tools/tables.py`).
+- Stage 3 done (2026-12-15): see `docs/stage3.md`. Levels 802290A4 (180 x 0x78: +8 dir, +0xC name, +0x30 area set at
+  run time), areas 8022E504 (29 x 0x6C: level list, dir, name, code e4_01 ...) -> `analysis/levels.tsv` / `areas.tsv` (`tools/tables.py`).
   main 80004218: NewLevel / NewMode loops as LSW1. File API at 8011xxxx, same names. Chapter .txt files with
   streaming lists (new). Scenes: same `02UN` v2 container + new blocks 3ALA / 2OND. 183 .fpk packs (one per character).
-- Next: the area assignment and chapter .txt reader, the scene reader (changed from LSW1), then the port scaffold.
+- Port scaffold (2026-12-15; `docs/stage3.md` "Stage 4 start"): `port/` -> `tot.exe` (`build_tot.bat`), its own code
+  (namespace tot; aurora + SIMMY deps shared with Stud Wars). Tables generated from main.dol (`tools/gen_tables.py`;
+  episodes are at 8022F1A0, list +4, count +0x11). main 80004218 -> GameInit 8010A434 -> GameDataInit 8001C890 (episode,
+  area and level passes) -> 80035C74 -> ChapterInfoLoad 800AD48C; start level 0xB1 titles or `--level`. Boot checks
+  5 / 5. NuGScnRead = 80140B20. `decomp/tools/find_refs.py` takes NU_DOL=<main.dol> for TOT.
+- Next: the level loop (NewLevel 800052F4 onward: level load, NuGScnRead, the new blocks 3ALA / 2OND), the music list
+  and the character table; later the shared start-up launcher with a game choice.
