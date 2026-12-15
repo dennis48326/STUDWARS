@@ -86,3 +86,5 @@ log, and the code layout.
 Stud Wars is an unofficial fan project, not affiliated with or endorsed by LEGO, Lucasfilm, Disney,
 TT Games, Eidos or Nintendo. *LEGO*, *Star Wars* and the game itself belong to their owners. No game
 code or data is included here; you need your own copy of the game to play.
+
+The project's own code, tools and docs are under the MIT License (see `LICENSE`).
