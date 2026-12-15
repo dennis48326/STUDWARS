@@ -31,7 +31,12 @@ decomp\build_lsw.bat
 
 The script configures and builds `decomp\port\build\RelWithDebInfo\StudWars.exe`, then runs a short
 start-up test without a window. On the first build, CMake downloads the dependencies (aurora, Dawn,
-SDL3 and others), which takes a while.
+SDL3 and others), which takes a while, and applies the port's small changes to aurora
+(`decomp/port/cmake/aurora_patches`).
+
+Put your disc image (`.iso`) in the repository's top folder before building, and the build uses it as
+the default: the start-up test runs on it, and the launcher starts with it already chosen. Otherwise
+the test stops with "No disc image given", and you pick the image in the launcher.
 
 ## Playing
 

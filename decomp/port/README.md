@@ -12,6 +12,8 @@ A port of the GameCube game (GL5E4F) built from its decompilation (`decomp/`), o
 `StudWars.exe` (RelWithDebInfo) and runs the headless boot test into `decomp\port_boot_log.txt`.
 Dependency sources (aurora, Dawn, SDL3, ...) are reused from the Sims 2 port's build
 (`LSW_DEPS_FROM`, default `Q:/Claude/SIMMY/decomp/build/_deps`); empty = download.
+A downloaded aurora gets the port's patches at configure time (`cmake/LswAuroraPatches.cmake`, the Sims 2 port's
+five `cmake/aurora_patches`; the port needs 0003, `aurora_card_set_base_dir`). A reused tree already has them.
 
 ## Run
 `port\build\RelWithDebInfo\StudWars.exe [--iso <image>] [--headless] [--frames N] [--level <name>] [--scene <path.csc>]`
