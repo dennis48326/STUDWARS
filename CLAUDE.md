@@ -1846,3 +1846,6 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
   4 x 4 product; the original multiplies the 3 x 3 parts and sets row 3 to (0, 0, 0, 1), so a bolt spawned with a
   positioned matrix (turrets 8013FCA0) was drawn at twice its position. Kamino_C's dark start (camera rail
   sock_cam_05 from x 22.4, outside the hall's window) is as on the GameCube (user: Dolphin does it too).
+- Part 568 (2026-12-15, PC only): a full-screen window (display=2) that lost the focus was minimized by SDL's
+  SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS "auto" and minimized again when restored from the taskbar. pc_gfx.cpp sets the
+  hint to "0" and raises the window after going full screen. Not in the original.

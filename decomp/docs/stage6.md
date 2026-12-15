@@ -20658,3 +20658,20 @@ product, row 3 (0, 0, 0, 1) (as nuanim.cpp's mul33).
 
 Check (turrets forced on with a temporary hook, removed): bolts spawn at (40.35 1.04 -0.74) and the window shows them
 flying down the hall at Obi-Wan. Boot check 5 passed.
+
+## Stage 6 part 568: the full-screen window minimizing itself (PC only) (2026-12-15)
+
+Report (user): sometimes, started from the launcher, the window isn't made active; clicking its taskbar icon shows it
+for a second, then it minimizes again.
+
+Not in the original (the PC window). studwars.ini display=2 = exclusive full screen (pc_gfx.cpp apply_display). SDL
+3.4's SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS defaults to "auto": an exclusive full-screen window is minimized whenever
+it loses the focus. A window that didn't get the focus at the switch (Windows' foreground rules), or lost it once,
+went to the taskbar and minimized again on restore.
+
+Fix (pc_gfx.cpp): PcGfxConfigure sets the hint to "0" before the window is made (full-screen windows stay up and go
+behind whatever took the focus), and apply_display calls SDL_RaiseWindow after going full screen.
+
+Check: a temporary test raised a second window at frame 200 of a display=2 run: before, the game window went to
+minimized / no focus at once and stayed so; after, it stays up (not minimized). Launcher start (LSW_LAUNCHER_TEST)
+and boot check 5 passed. The user's own case ("sometimes") wasn't reproduced directly.

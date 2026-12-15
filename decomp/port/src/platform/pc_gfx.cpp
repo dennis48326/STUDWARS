@@ -6,6 +6,7 @@
 #include "platform/pc_frame.hpp"
 
 #include <SDL3/SDL_timer.h>
+#include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_video.h>
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
@@ -108,6 +109,7 @@ void apply_display(const LauncherSettings& s) {
   SDL_SetWindowFullscreenMode(w, s.display == 2 ? pick : nullptr);  // (null: borderless at the desktop's size)
   SDL_SetWindowFullscreen(w, true);
   SDL_free(modes);
+  SDL_RaiseWindow(w);  // (asks for the focus: a full-screen window started without it stayed behind)
 }
 
 void update_aspect() {
@@ -128,6 +130,10 @@ void update_aspect() {
 
 void PcGfxConfigure(AuroraConfig& c, const LauncherSettings& s) {
   g_s = s;
+  // SDL's default ("auto") minimizes an exclusive full-screen window (display=2) whenever it loses the focus; started
+  // without the focus, or after a click elsewhere, it went to the taskbar and minimized again each time it was
+  // restored. Full-screen windows stay up instead (they simply go behind the window that took the focus).
+  SDL_SetHint(SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS, "0");
   g_start_msaa = clamp_pow2(s.msaa, 1, 8);
   // (port tooling) aurora has no readback with MSAA: LSW_WINDOW_PNG runs start without it.
   if (std::getenv("LSW_WINDOW_PNG")) g_start_msaa = 1;
