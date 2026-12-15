@@ -167,9 +167,11 @@ void read_nu(const std::uint8_t* p, float m[4][4]) {
 void read_vec3(const std::uint8_t* p, float v[3]) {
   for (int i = 0; i < 3; ++i) v[i] = bef32(p + i * 4);
 }
-float dist_to_eye(const float c[3]) {  // 8002406C -> 8000CD08
+// 8002406C -> 8000CD08 -> 8000EE58: the SQUARED distance (paired singles, no square root); the LOD tables hold
+// squared distances.
+float dist_sq_to_eye(const float c[3]) {
   const float dx = c[0] - g_cam.eye[0], dy = c[1] - g_cam.eye[1], dz = c[2] - g_cam.eye[2];
-  return std::sqrt(dx * dx + dy * dy + dz * dz);
+  return dx * dx + dy * dy + dz * dz;
 }
 
 // LSW_DL_CHECK=1 (port check): every rejection of 80023628 is recomputed through the GX view (column vectors,
@@ -280,7 +282,7 @@ void cull_items(Scene& sc) {
       int sel = rec;
       if (drawn) {
         const float c[3] = {(mn[0] + mx[0]) * 0.5f, (mn[1] + mx[1]) * 0.5f, (mn[2] + mx[2]) * 0.5f};
-        float dist = std::max(0.0f, dist_to_eye(c));
+        float dist = std::max(0.0f, dist_sq_to_eye(c));
         while (dist < lod_at(sel)) ++sel;
         // An empty LOD record that isn't the last: take the next non-empty one.
         while (be32(records + sel * 0xC) == 0 && lod_at(sel) != 0.0f) ++sel;
@@ -440,7 +442,7 @@ bool add_instance(Scene& sc, const std::uint8_t* inst, const float (*m)[4], cons
     const float c0[3] = {(mn[0] + mx[0]) * 0.5f, (mn[1] + mx[1]) * 0.5f, (mn[2] + mx[2]) * 0.5f};
     float c[3];
     nu_xform(m, c0, c);
-    const float dist = std::max(0.0f, dist_to_eye(c));
+    const float dist = std::max(0.0f, dist_sq_to_eye(c));
     int k = 0;
     while (dist < bef32(lods + k * 4)) ++k;
     recs += k * 0xC;

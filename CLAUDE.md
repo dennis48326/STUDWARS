@@ -1858,3 +1858,7 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
   the lock spline's point 0 at 3 x the distance (the stick moved R2 off panels), 0x19 / 0x13 / 0x10 / vent 0x12 stage 1 /
   swing 5 / knock-back 0x26, still in 0x1B / 0x1E / 0x24 / 0x20 without a gripper and the listed states (0xA, 0xB, 0x1A,
   0x11, 0x17, 0x18, ...), blocking 0xD / 0x1C by the stick with a bolt coming. These fell to the stick speed before.
+- Part 571 (2026-12-15): LOD distances are SQUARED. 8002406C -> 8000CD08 -> 8000EE58 is x^2 + y^2 + z^2 in paired
+  singles (no fsqrt); the item cull 80011214 and the instance path 800119C8 compare it with the LOD tables as is. The
+  port took the square root, so LOD records switched too far out (Negotiations_A: 108 records at 7..17 now switch at
+  2.6..4.1 units). Found while porting TOT's 801222A8, which does the same. nudlist.cpp dist_sq_to_eye.
