@@ -1849,3 +1849,6 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
 - Part 568 (2026-12-15, PC only): a full-screen window (display=2) that lost the focus was minimized by SDL's
   SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS "auto" and minimized again when restored from the taskbar. pc_gfx.cpp sets the
   hint to "0" and raises the window after going full screen. Not in the original.
+- Part 569 (2026-12-15): GoToLocator (800820DC) with a missing locator (+0xB4 0) is done at once (first and later
+  runs); the port never finished it. Kamino_A's Kaminoan (Kamino.scp GoToLocator "broken_pole"; the level has BROKENPOLE)
+  stalled there and never walked to the bridge after walkway1 finished.

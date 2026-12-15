@@ -3882,12 +3882,14 @@ int a_goto_locator(float dt, AiSys* s, ScriptCtx& ctx, ScriptCtx* rec, const std
       const AiPathRef ref = locator_ref(*loc);
       AISetDestination(0.0f, c->x3d4, *c, loc->pos, &ref, 1);
       ahead_point(*c, loc->pos, loc->angle);
-    } else if (trace()) {
-      std::fprintf(stderr, "[script] %d GoToLocator: no locator\n", c->index);
+      return 0;
     }
-    return 0;
+    // No locator (+0xB4 0, e.g. Kamino_A's "broken_pole": the level has BROKENPOLE): done at once, both here and on
+    // later runs (800820DC falls through to its final return 1).
+    if (trace()) std::fprintf(stderr, "[script] %d GoToLocator: no locator: done\n", c->index);
+    return 1;
   }
-  if (c->x354 < 0 || std::size_t(c->x354) >= s->locators.size()) return 0;  // (no locator: never done)
+  if (c->x354 < 0 || std::size_t(c->x354) >= s->locators.size()) return 1;
   loc = &s->locators[std::size_t(c->x354)];
   const AiPathRef ref = locator_ref(*loc);
   AISetDestination(0.0f, c->x3d4, *c, loc->pos, &ref, 1);

@@ -20675,3 +20675,22 @@ behind whatever took the focus), and apply_display calls SDL_RaiseWindow after g
 Check: a temporary test raised a second window at frame 200 of a display=2 run: before, the game window went to
 minimized / no focus at once and stayed so; after, it stays up (not minimized). Launcher start (LSW_LAUNCHER_TEST)
 and boot check 5 passed. The user's own case ("sometimes") wasn't reproduced directly.
+
+## Stage 6 part 569: GoToLocator with a missing locator (800820DC) (2026-12-15)
+
+Report (user, F9 on Kamino_A): after the Force build that extends the bridge, the Kaminoan stands still instead of
+heading to the facility's entrance.
+
+Kamino_A/AI/Kamino.scp: Base -> GoToBrokenPole { GoToLocator "name" "broken_pole"; SetMessage; SetState
+"WaitByBrokenPole" } -> WaitByBrokenPole (ObstacleFinished "walkway1" -> WaitBeforeGoToBridge: Idle 3.5, then
+GoToBridge / GoToBridgeDoor / GoToEndDoor). KAMINO_A.AI2's locators: BRIDGE, BRIDGEDOOR, BROKENPOLE, ENDDOOR, TAUNWE,
+THROUGHENDDOOR; no "broken_pole".
+
+800820DC: the first run looks the name up (8008F720) into record +0xB4; with a locator it sets the destination and
+returns 0, else it falls through to the final return 1. Later runs test +0xB4 != 0 before the distance test; with
+0 they also reach return 1. So a missing locator ends the action at once. The port returned 0 both times ("no
+locator: never done"): the Kaminoan's script never left GoToBrokenPole. Fixed (aiscript.cpp a_goto_locator).
+
+Check: Kamino_A with LSW_GADGET_START=walkway1 and LSW_TRACE_SCRIPTS: GoToBrokenPole's GoToLocator is done at once,
+WaitByBrokenPole -> WaitBeforeGoToBridge (ObstacleFinished) -> Idle -> GoToBridge. Boot check 5 passed. The change
+reaches every script naming a missing locator.
