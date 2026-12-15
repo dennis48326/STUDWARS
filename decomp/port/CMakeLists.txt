@@ -36,6 +36,13 @@ else ()
     GIT_TAG ${LSW_AURORA_TAG}
     SOURCE_SUBDIR lsw-populate-only)
   FetchContent_MakeAvailable(aurora)
+  # A downloaded aurora (inside this build folder) gets the port's patches (cmake/LswAuroraPatches.cmake);
+  # a tree reused through LSW_DEPS_FROM is another build's and already has them.
+  cmake_path(IS_PREFIX CMAKE_BINARY_DIR "${aurora_SOURCE_DIR}" NORMALIZE _lsw_aurora_ours)
+  if (_lsw_aurora_ours)
+    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/LswAuroraPatches.cmake)
+    lsw_patch_aurora(${aurora_SOURCE_DIR})
+  endif ()
   add_subdirectory(${aurora_SOURCE_DIR} ${aurora_BINARY_DIR})
 endif ()
 

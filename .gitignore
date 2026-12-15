@@ -20,6 +20,7 @@
 !/decomp/port/src/
 !/decomp/port/include/
 !/decomp/port/tools/
+!/decomp/port/cmake/
 !/decomp/port/CMakeLists.txt
 !/decomp/port/README.md
 *.bak*
