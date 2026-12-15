@@ -20609,3 +20609,31 @@ options window, error boxes and the disc reader's messages, Quit to launcher's r
 tools/sweep_deep.sh, README. Kept: aurora appName "LSW" (%APPDATA%\LSW holds the memory card), LSW_* switches,
 the lsw namespace / include folder, the original game's own strings (the memory card comment "LEGO STAR WARS").
 Boot check 5 passed; the launcher run read the old settings and wrote an identical studwars.ini.
+
+## Stage 6 part 566: the thrusters (the draw callbacks 800FEA64, 800FCC00) (2026-12-14)
+
+Report (user): R2-D2 shows no flames from his thrusters while flying.
+
+Cause: 800AA92C (CreatureDraw) ends each creature with the character table's +0x1C callback (unless DAT_8040912C, a
+menu flag the port never sets), drawn or not. The port left it out ("not ported" in a comment, no stub_hit, so the
+sweeps never listed it). Only two types have one (801D2DD0 scanned): Jango Fett (7) 800FCC00 and R2-D2 / R4-P17 (0xA,
+0x2C) 800FEA64. R2's .txt has no effect blocks: the flames are this code.
+
+800FEA64: alive (+0x28F 0), state 0 (the jump and its hover), drawn (+0x28C) and posed (+0x290); at the hover's end
+(+0x7CB 3) only while pad +0x04 0x20 is held (rate 0.25, DAT_801A9734), else rate 1 (DAT_801A9738). Count =
+80095750(rate, DAT_80408E9C); when > 0, 800959D4(world +0x1B8, 10, AI +0x244 / +0x284 = locators 2 / 3's translation
+rows (AI +0x194 + i x 0x40 + 0x30), count, 0x71C7 / 0x8E38, +0x1066) for each locator the model has (slot +0x14 + i x 4
+= model slot +0x1C / +0x20). Then 8006DD1C("R2Thrust", +0x90) at volume 1 (0.5 at the hover's end, DAT_801A973C). Else
+on the ground (+0x285), in the plain state with the stick pushed (pad +0x28 > 0): 8006DCD4("R2Move").
+
+800FCC00: alive, in the plain state or the shots (0x19 with +0x7A6 0x44, 0x18 / 0xB with +0x79C 0x5C / 0x42),
+flying (+0x7CB 1) and posed: 800959D4(world +0x1B8, 0x19, locators 7 / 8 (AI +0x384 / +0x3C4), 800957E0(100,
+DAT_80408E9C), 0, +0x1066) and 8006DCD4("JgThrust"). No drawn test.
+
+Port (creature.cpp): CreatureDraw's loop body became draw_one (its two continues -> returns); the loop now calls
+draw_callback after it for every creature without +0x208 0x800. Effects 10 = R2D2THRUSTER, 0x19 = JANGOTHRUSTER in the
+level tables.
+
+Checks: Retake_D with LSW_PLAYER1=A and A held: R2D2THRUSTER from both locators (0.2-0.3 above the floor) through the
+jump and hover; the window shot shows white-blue jets under him. Kamino_F with LSW_PLAYER1=7, jump twice and hold:
+JANGOTHRUSTER from both nozzles while he hovers (566 calls). Boot check 5 passed.

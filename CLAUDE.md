@@ -1839,3 +1839,6 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
 - Part 565 (2026-12-14): the port is renamed Stud Wars (user's choice): StudWars.exe (CMake OUTPUT_NAME; target
   stays lsw), studwars.ini (lsw.ini read when it is missing), window / launcher / F1 / error titles. LSW_* switches,
   code names and %APPDATA%\LSW (memory card) unchanged. Earlier lines that say lsw.exe now mean StudWars.exe.
+- Part 566 (2026-12-14): the character table's draw callback (char +0x1C, run by 800AA92C after each creature's draw)
+  ported: R2-D2 / R4-P17 800FEA64 (R2D2THRUSTER effect 10 at locators 2 / 3 in state 0, "R2Thrust", "R2Move") and
+  Jango Fett 800FCC00 (JANGOTHRUSTER 0x19 at locators 7 / 8 while flying, "JgThrust"). CreatureDraw split (draw_one).

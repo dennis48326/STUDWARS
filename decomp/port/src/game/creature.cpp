@@ -10534,175 +10534,233 @@ static void draw_parts(Creature& c) {
   if (c.type == 0xF) draw_saucer(c);  // (the Saucer under Yoda)
 }
 
+// 800AA92C's body for one creature: 800A8DAC (the pose, the draw, the shadow) and, when drawn, 800AA4A8.
+static void draw_one(Creature& c, bool render) {
+  if (!c.slot || !c.slot->model) return;
+  NuHGobj& hg = *c.slot->model;
+  // 800A8DAC -> 800944CC: the simple path (no second set, not blending): anim +0x42 at the state's time
+  // (80019F08 -> 80019248 -> 8001BD70 / 8001B22C) unless its record has flag 0x20; no anim -> the rest pose
+  // (80018F78). The layers = the set bits of +0x1060 below the model's layer count.
+  std::vector<float> jbuf(std::size_t(hg.njoints ? hg.njoints : 1) * 16);
+  auto* joints = reinterpret_cast<float(*)[4][4]>(jbuf.data());
+  const AnimState& a = c.anim;
+  auto anim_data = [&](int idx) -> const NuAnim* {
+    return idx >= 0 && idx < kCharAnims && c.slot->anims[idx] ? c.slot->data[idx] : nullptr;
+  };
+  // The single pose (80019F08; with record flag 0x20, 80019248 with the callback 80095B7C (+0x200) or
+  // 80095B58: not ported) of anim idx at t.
+  auto pose_single = [&](int idx, float t) {
+    const NuAnim* data = anim_data(idx);
+    if (c.slot->anims[idx]->flags & 0x20) {
+      stub_hit(0x800944CC, "creature draw: anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
+      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+    } else if (!data->ani4) {
+      if (!NuAnimPoseCan(hg, *data, t, joints, c.turns, c.nturns)) {
+        stub_hit(0x80016A98, "creature draw: old-format anim (not .can; none on the disc: LSW_CHAR_SURVEY)");
+        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+      }
+    } else {
+      NuAnimPose(hg, *data, t, joints, c.turns, c.nturns);
+    }
+  };
+  const NuAnim* data = anim_data(a.cur);
+  if (a.x52 != -1) {
+    // +0x52 (the pods, 80100910): +0x46 and +0x52 both at +0x10, blended by +0x54 (80019F30; no record flag 0x20
+    // test), else the rest pose (80018F78). 800944CC's end then sets +0x52 = -1 (DAT_80408E04 = DAT_80409048:
+    // never written, 0).
+    const NuAnim* d0 = anim_data(a.want);
+    const NuAnim* d1 = anim_data(a.x52);
+    if (d0 && d1) {
+      if (!NuAnimPoseBlend(hg, *d0, a.from_time, *d1, a.from_time, a.x54, joints, c.turns, c.nturns)) {
+        stub_hit(0x80019A54, "creature draw: blend of old-format / mixed-format anims (none on the disc: LSW_CHAR_SURVEY)");
+        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+      }
+    } else {
+      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+    }
+    c.anim.x52 = -1;
+  } else if (a.blending) {
+    // Both anims: blended at their own times by +8 / +0xC (80019F30; with either record's flag 0x20, 80019A54
+    // with the callback 80093F68: not ported). Else the new one alone at +0x14, else the old one at +0x10.
+    const NuAnim* from = anim_data(a.from);
+    const NuAnim* to = anim_data(a.to);
+    if (from && to) {
+      if ((c.slot->anims[a.from]->flags | c.slot->anims[a.to]->flags) & 0x20)
+        stub_hit(0x80093F68, "creature draw: blend with anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
+      if (!NuAnimPoseBlend(hg, *from, a.from_time, *to, a.to_time, a.blend_t / a.blend_len, joints, c.turns,
+                           c.nturns)) {
+        stub_hit(0x80019A54, "creature draw: blend of old-format / mixed-format anims (none on the disc: LSW_CHAR_SURVEY)");
+        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+      }
+      // LSW_TRACE_BLEND (not in the original): each blended pose.
+      static const bool trace_blend = std::getenv("LSW_TRACE_BLEND") != nullptr;
+      if (trace_blend) {
+        // With the largest joint-element distance from each anim's own single pose.
+        std::vector<float> pa(jbuf.size()), pb(jbuf.size());
+        auto* ja = reinterpret_cast<float(*)[4][4]>(pa.data());
+        auto* jb = reinterpret_cast<float(*)[4][4]>(pb.data());
+        if (from->ani4) {
+          NuAnimPose(hg, *from, a.from_time, ja);
+          NuAnimPose(hg, *to, a.to_time, jb);
+        } else {
+          NuAnimPoseCan(hg, *from, a.from_time, ja);
+          NuAnimPoseCan(hg, *to, a.to_time, jb);
+        }
+        float da = 0.0f, db = 0.0f;
+        for (std::size_t e = 0; e < jbuf.size(); ++e) {
+          da = std::max(da, std::fabs(jbuf[e] - pa[e]));
+          db = std::max(db, std::fabs(jbuf[e] - pb[e]));
+        }
+        std::fprintf(stderr, "[blend] type 0x%02X anim %d (t %.2f) -> %d (t %.2f) w %.3f (%.3f / %.3f) off old %.3f new %.3f\n",
+                     c.type, a.from, a.from_time, a.to, a.to_time, a.blend_t / a.blend_len, a.blend_t, a.blend_len,
+                     da, db);
+      }
+    } else if (to) {
+      pose_single(a.to, a.to_time);
+    } else if (from) {
+      pose_single(a.from, a.from_time);
+    } else {
+      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+    }
+  } else if (!data) {
+    NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+  } else if (c.slot->anims[a.cur]->flags & 0x20) {
+    stub_hit(0x800944CC, "creature draw: anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
+    NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+  } else if (!data->ani4) {
+    if (!NuAnimPoseCan(hg, *data, a.time, joints, c.turns, c.nturns)) {
+      stub_hit(0x80016A98, "creature draw: old-format anim (not .can; none on the disc: LSW_CHAR_SURVEY)");
+      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
+    } else {
+      // LSW_TRACE_CAN (not in the original): the .can pose's joints vs the rest pose, every 15th draw.
+      static const bool trace_can = std::getenv("LSW_TRACE_CAN") != nullptr;
+      static long can_draws = 0;
+      if (trace_can && (can_draws++ % 15) == 0) {
+        std::vector<float> rbuf(jbuf.size());
+        auto* rest = reinterpret_cast<float(*)[4][4]>(rbuf.data());
+        NuHGobjRestPose(hg, rest);
+        int bad = 0;
+        float far = 0.0f, diff = 0.0f;
+        for (int j = 0; j < hg.njoints; ++j) {
+          for (int e = 0; e < 16; ++e) {
+            const float v = (&joints[j][0][0])[e];
+            if (!std::isfinite(v)) ++bad;
+            diff = std::max(diff, std::fabs(v - (&rest[j][0][0])[e]));
+          }
+          far = std::max(far, std::sqrt(joints[j][3][0] * joints[j][3][0] + joints[j][3][1] * joints[j][3][1] +
+                                        joints[j][3][2] * joints[j][3][2]));
+        }
+        std::fprintf(stderr, "[can] type 0x%02X anim %d t %.2f joints %d bad %d farthest %.3f max diff vs rest %.3f\n",
+                     c.type, a.cur, a.time, hg.njoints, bad, far, diff);
+      }
+    }
+  } else {
+    NuAnimPose(hg, *data, a.time, joints, c.turns, c.nturns);
+  }
+  // 800944CC's end: the slot locators (+0x14) in the world for this pose (8002B49C) -> AI +0x194 + i x 0x40.
+  for (int k = 0; k < 16; ++k)
+    if (c.slot->locators[k]) NuHGobjLocatorMatrix(hg, k, c.world, joints, c.ai.loc[k]);
+  c.posed = 1;  // (+0x290)
+  if (!render) {
+    c.drawn = true;  // (STAND-IN: the headless runs draw nothing; the original's +0x28C = drawn)
+    return;
+  }
+  short layers[32];
+  int n = 0;
+  for (int l = 0; l < 32 && l < hg.nlayers; ++l)
+    if (c.layers & (1u << l)) layers[n++] = short(l);
+  // 800944CC: unless +0x208 0x200, the model's box (+0x48 / +0x54) at the creature's matrix against the view
+  // (80023628, DAT_8019DFA4 = 0); outside (and no shadow to draw) it returns 0 at once, so an unseen creature
+  // never reaches the light callback and leaves the light state as it was. Else the character system's light
+  // callback (+0x34 = 8013F548) on the creature before its layers.
+  if (!(c.f208 & 0x200) && !NuDlFrustumTest(0.0f, hg.bmin, hg.bmax, c.world)) {
+    c.drawn = false;
+    return;
+  }
+  static const bool no_rtl = std::getenv("LSW_NO_RTL") != nullptr;  // (not in the original)
+  if (!no_rtl) RtlCreatureLights(c);
+  // 800A8DAC: the model's +0x81 (its shadow records skipped) = 0 only for a character with flag 0x40000 and no
+  // reflection matrix (both draws then skip them).
+  static const bool no_refl0 = std::getenv("LSW_NO_REFLECTIONS") != nullptr;  // (not in the original)
+  hg.x81 = (c.chr && (c.chr->flags() & 0x40000) && !(c.refl && !no_refl0)) ? 0 : 1;
+  static const bool all = std::getenv("LSW_JOINT_SHADOW_ALL") != nullptr;  // (not in the original: test hook)
+  if (all && !(c.refl && !no_refl0)) hg.x81 = 0;
+  c.drawn = NuHGobjDraw(hg, c.world, n, layers, joints, nullptr) != 0;
+  // 800944CC's end, with a reflection (800AA92C passes +0x148 when +0x1080): the layers again at the mirrored
+  // matrix, the skinned copies reused (8001AF60 / 8001AF70: the port makes them again, the same), the forced LOD
+  // DAT_80407D6C = 1 around it unless +0x208 0x1000, and the model's +0x81 = 1 (set above). Drawn while the
+  // creature itself is in view, whatever the first draw returned.
+  static const bool no_refl = std::getenv("LSW_NO_REFLECTIONS") != nullptr;  // (not in the original)
+  if (c.refl && !no_refl) {
+    if (!(c.f208 & 0x1000)) NuDlSetForcedLod(1);
+    NuHGobjDraw(hg, c.refl_m, n, layers, joints, nullptr);
+    NuDlSetForcedLod(0);
+  }
+  if (c.drawn) main_shadow(c);  // (800A8DAC after 800944CC)
+  static const bool no_parts = std::getenv("LSW_NO_PARTS") != nullptr;  // (not in the original)
+  if (c.drawn && !no_parts) draw_parts(c);   // 800AA4A8 (800AA92C, when drawn)
+  if (c.drawn) c.f28 |= 0x100u;  // (800AA92C: drawn at least once; 800A647C needs it)
+}
+
+// The character table's draw callbacks (char +0x1C), run by 800AA92C after each creature's draw (drawn or not).
+// Only two types have one: Jango Fett's jetpack (800FCC00) and the astromechs' thrusters (800FEA64).
+constexpr std::uint32_t kDrawJango = 0x800FCC00;  // char +0x1C of Jango Fett (7)
+constexpr std::uint32_t kDrawR2 = 0x800FEA64;     // char +0x1C of R2-D2 (0xA) and R4-P17 (0x2C)
+
+static void draw_callback(Creature& c) {
+  if (!c.chr) return;
+  const std::uint32_t cb = be32(c.chr->raw + 0x1C);
+  if (cb != kDrawJango && cb != kDrawR2) return;
+  CreatureAI& ai = c.ai;
+  const LevelWorld* w = CurrentWorld();
+  const EffectTable* t = w ? LevelEffects(*w) : nullptr;  // (DAT_80409410 +0x1B8)
+  const float dt = g_frame_dt;                            // (DAT_80408E9C)
+  if (cb == kDrawJango) {
+    // 800FCC00: alive (+0x28F 0), in the plain state, the flying shot (0x19 with anim 0x44), the shots 0x18 /
+    // 0xB with anims 0x5C / 0x42, flying (+0x7CB 1) and posed (+0x290): effect 0x19 at the locators 7 and 8
+    // (AI +0x384 / +0x3C4: their matrices' translation rows), 100 a second (800957E0), angle 0, the facing
+    // (+0x1066) (800959D4), and "JgThrust".
+    if (c.dead) return;
+    const int st = ai.state;
+    if (!(st == -1 || (st == 0x19 && ai.x7a6 == 0x44) || (st == 0x18 && ai.x79c == 0x5C) ||
+          (st == 0xB && ai.x79c == 0x42)))
+      return;
+    if (ai.x7cb != 1 || !c.posed) return;
+    const int n = EffectCountPerFrame(100.0f, dt);  // (DAT_80409884)
+    if (slot_locator(c, 7)) EffectTrail(t, 0x19, ai.loc[7][3], n, 0, c.yaw);
+    if (slot_locator(c, 8)) EffectTrail(t, 0x19, ai.loc[8][3], n, 0, c.yaw);
+    SfxPlayName("JgThrust", c.mid);  // 8006DCD4(.., +0x90)
+    return;
+  }
+  // 800FEA64: alive, in state 0 (the jump and its hover), drawn (+0x28C) and posed, and either not the hover's end
+  // (+0x7CB not 3: rate 1) or, at its end, holding pad button 0x20 (rate 0.25): effect 10 at the locators 2 and 3
+  // (AI +0x244 / +0x284), rate a second (80095750), angles 0x71C7 / 0x8E38 and the facing (800959D4); then
+  // "R2Thrust" at volume 1 (0.5 at the hover's end) (8006DD1C). Else on the ground (+0x285), in the plain state
+  // and the stick pushed (pad +0x28 > 0): "R2Move".
+  bool on = !c.dead && ai.state == 0 && c.drawn && c.posed;
+  float rate = 1.0f;  // (DAT_801A9738)
+  if (on && ai.x7cb == 3) {
+    rate = 0.25f;  // (DAT_801A9734)
+    on = ai.pad && (ai.pad->held & 0x20u);
+  }
+  if (on) {
+    const int n = EffectCount(rate, dt);
+    if (0 < n) {
+      if (slot_locator(c, 2)) EffectTrail(t, 10, ai.loc[2][3], n, 0x71C7, c.yaw);
+      if (slot_locator(c, 3)) EffectTrail(t, 10, ai.loc[3][3], n, 0x8E38, c.yaw);
+    }
+    SfxPlayNameVol(ai.x7cb == 3 ? 0.5f : 1.0f, "R2Thrust", c.mid);  // (DAT_801A973C / DAT_801A9738)
+  } else if (c.grounded && ai.state == -1 && ai.pad && 0.0f < ai.pad->speed) {  // (DAT_801A9740)
+    SfxPlayName("R2Move", c.mid);
+  }
+}
+
 void CreatureDraw(bool render) {  // 800AA92C
   for (int i = 0; i < g_count; ++i) {
     Creature& c = g_creatures[i];
     if (c.f208 & 0x800) continue;
-    if (!c.slot || !c.slot->model) continue;
-    NuHGobj& hg = *c.slot->model;
-    // 800A8DAC -> 800944CC: the simple path (no second set, not blending): anim +0x42 at the state's time
-    // (80019F08 -> 80019248 -> 8001BD70 / 8001B22C) unless its record has flag 0x20; no anim -> the rest pose
-    // (80018F78). The layers = the set bits of +0x1060 below the model's layer count.
-    std::vector<float> jbuf(std::size_t(hg.njoints ? hg.njoints : 1) * 16);
-    auto* joints = reinterpret_cast<float(*)[4][4]>(jbuf.data());
-    const AnimState& a = c.anim;
-    auto anim_data = [&](int idx) -> const NuAnim* {
-      return idx >= 0 && idx < kCharAnims && c.slot->anims[idx] ? c.slot->data[idx] : nullptr;
-    };
-    // The single pose (80019F08; with record flag 0x20, 80019248 with the callback 80095B7C (+0x200) or
-    // 80095B58: not ported) of anim idx at t.
-    auto pose_single = [&](int idx, float t) {
-      const NuAnim* data = anim_data(idx);
-      if (c.slot->anims[idx]->flags & 0x20) {
-        stub_hit(0x800944CC, "creature draw: anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
-        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-      } else if (!data->ani4) {
-        if (!NuAnimPoseCan(hg, *data, t, joints, c.turns, c.nturns)) {
-          stub_hit(0x80016A98, "creature draw: old-format anim (not .can; none on the disc: LSW_CHAR_SURVEY)");
-          NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-        }
-      } else {
-        NuAnimPose(hg, *data, t, joints, c.turns, c.nturns);
-      }
-    };
-    const NuAnim* data = anim_data(a.cur);
-    if (a.x52 != -1) {
-      // +0x52 (the pods, 80100910): +0x46 and +0x52 both at +0x10, blended by +0x54 (80019F30; no record flag 0x20
-      // test), else the rest pose (80018F78). 800944CC's end then sets +0x52 = -1 (DAT_80408E04 = DAT_80409048:
-      // never written, 0).
-      const NuAnim* d0 = anim_data(a.want);
-      const NuAnim* d1 = anim_data(a.x52);
-      if (d0 && d1) {
-        if (!NuAnimPoseBlend(hg, *d0, a.from_time, *d1, a.from_time, a.x54, joints, c.turns, c.nturns)) {
-          stub_hit(0x80019A54, "creature draw: blend of old-format / mixed-format anims (none on the disc: LSW_CHAR_SURVEY)");
-          NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-        }
-      } else {
-        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-      }
-      c.anim.x52 = -1;
-    } else if (a.blending) {
-      // Both anims: blended at their own times by +8 / +0xC (80019F30; with either record's flag 0x20, 80019A54
-      // with the callback 80093F68: not ported). Else the new one alone at +0x14, else the old one at +0x10.
-      const NuAnim* from = anim_data(a.from);
-      const NuAnim* to = anim_data(a.to);
-      if (from && to) {
-        if ((c.slot->anims[a.from]->flags | c.slot->anims[a.to]->flags) & 0x20)
-          stub_hit(0x80093F68, "creature draw: blend with anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
-        if (!NuAnimPoseBlend(hg, *from, a.from_time, *to, a.to_time, a.blend_t / a.blend_len, joints, c.turns,
-                             c.nturns)) {
-          stub_hit(0x80019A54, "creature draw: blend of old-format / mixed-format anims (none on the disc: LSW_CHAR_SURVEY)");
-          NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-        }
-        // LSW_TRACE_BLEND (not in the original): each blended pose.
-        static const bool trace_blend = std::getenv("LSW_TRACE_BLEND") != nullptr;
-        if (trace_blend) {
-          // With the largest joint-element distance from each anim's own single pose.
-          std::vector<float> pa(jbuf.size()), pb(jbuf.size());
-          auto* ja = reinterpret_cast<float(*)[4][4]>(pa.data());
-          auto* jb = reinterpret_cast<float(*)[4][4]>(pb.data());
-          if (from->ani4) {
-            NuAnimPose(hg, *from, a.from_time, ja);
-            NuAnimPose(hg, *to, a.to_time, jb);
-          } else {
-            NuAnimPoseCan(hg, *from, a.from_time, ja);
-            NuAnimPoseCan(hg, *to, a.to_time, jb);
-          }
-          float da = 0.0f, db = 0.0f;
-          for (std::size_t e = 0; e < jbuf.size(); ++e) {
-            da = std::max(da, std::fabs(jbuf[e] - pa[e]));
-            db = std::max(db, std::fabs(jbuf[e] - pb[e]));
-          }
-          std::fprintf(stderr, "[blend] type 0x%02X anim %d (t %.2f) -> %d (t %.2f) w %.3f (%.3f / %.3f) off old %.3f new %.3f\n",
-                       c.type, a.from, a.from_time, a.to, a.to_time, a.blend_t / a.blend_len, a.blend_t, a.blend_len,
-                       da, db);
-        }
-      } else if (to) {
-        pose_single(a.to, a.to_time);
-      } else if (from) {
-        pose_single(a.from, a.from_time);
-      } else {
-        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-      }
-    } else if (!data) {
-      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-    } else if (c.slot->anims[a.cur]->flags & 0x20) {
-      stub_hit(0x800944CC, "creature draw: anim record flag 0x20 (none on the disc: LSW_CHAR_SURVEY)");
-      NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-    } else if (!data->ani4) {
-      if (!NuAnimPoseCan(hg, *data, a.time, joints, c.turns, c.nturns)) {
-        stub_hit(0x80016A98, "creature draw: old-format anim (not .can; none on the disc: LSW_CHAR_SURVEY)");
-        NuHGobjRestPose(hg, joints, c.turns, c.nturns);
-      } else {
-        // LSW_TRACE_CAN (not in the original): the .can pose's joints vs the rest pose, every 15th draw.
-        static const bool trace_can = std::getenv("LSW_TRACE_CAN") != nullptr;
-        static long can_draws = 0;
-        if (trace_can && (can_draws++ % 15) == 0) {
-          std::vector<float> rbuf(jbuf.size());
-          auto* rest = reinterpret_cast<float(*)[4][4]>(rbuf.data());
-          NuHGobjRestPose(hg, rest);
-          int bad = 0;
-          float far = 0.0f, diff = 0.0f;
-          for (int j = 0; j < hg.njoints; ++j) {
-            for (int e = 0; e < 16; ++e) {
-              const float v = (&joints[j][0][0])[e];
-              if (!std::isfinite(v)) ++bad;
-              diff = std::max(diff, std::fabs(v - (&rest[j][0][0])[e]));
-            }
-            far = std::max(far, std::sqrt(joints[j][3][0] * joints[j][3][0] + joints[j][3][1] * joints[j][3][1] +
-                                          joints[j][3][2] * joints[j][3][2]));
-          }
-          std::fprintf(stderr, "[can] type 0x%02X anim %d t %.2f joints %d bad %d farthest %.3f max diff vs rest %.3f\n",
-                       c.type, a.cur, a.time, hg.njoints, bad, far, diff);
-        }
-      }
-    } else {
-      NuAnimPose(hg, *data, a.time, joints, c.turns, c.nturns);
-    }
-    // 800944CC's end: the slot locators (+0x14) in the world for this pose (8002B49C) -> AI +0x194 + i x 0x40.
-    for (int k = 0; k < 16; ++k)
-      if (c.slot->locators[k]) NuHGobjLocatorMatrix(hg, k, c.world, joints, c.ai.loc[k]);
-    c.posed = 1;  // (+0x290)
-    if (!render) {
-      c.drawn = true;  // (STAND-IN: the headless runs draw nothing; the original's +0x28C = drawn)
-      continue;
-    }
-    short layers[32];
-    int n = 0;
-    for (int l = 0; l < 32 && l < hg.nlayers; ++l)
-      if (c.layers & (1u << l)) layers[n++] = short(l);
-    // 800944CC: unless +0x208 0x200, the model's box (+0x48 / +0x54) at the creature's matrix against the view
-    // (80023628, DAT_8019DFA4 = 0); outside (and no shadow to draw) it returns 0 at once, so an unseen creature
-    // never reaches the light callback and leaves the light state as it was. Else the character system's light
-    // callback (+0x34 = 8013F548) on the creature before its layers.
-    if (!(c.f208 & 0x200) && !NuDlFrustumTest(0.0f, hg.bmin, hg.bmax, c.world)) {
-      c.drawn = false;
-      continue;
-    }
-    static const bool no_rtl = std::getenv("LSW_NO_RTL") != nullptr;  // (not in the original)
-    if (!no_rtl) RtlCreatureLights(c);
-    // 800A8DAC: the model's +0x81 (its shadow records skipped) = 0 only for a character with flag 0x40000 and no
-    // reflection matrix (both draws then skip them).
-    static const bool no_refl0 = std::getenv("LSW_NO_REFLECTIONS") != nullptr;  // (not in the original)
-    hg.x81 = (c.chr && (c.chr->flags() & 0x40000) && !(c.refl && !no_refl0)) ? 0 : 1;
-    static const bool all = std::getenv("LSW_JOINT_SHADOW_ALL") != nullptr;  // (not in the original: test hook)
-    if (all && !(c.refl && !no_refl0)) hg.x81 = 0;
-    c.drawn = NuHGobjDraw(hg, c.world, n, layers, joints, nullptr) != 0;
-    // 800944CC's end, with a reflection (800AA92C passes +0x148 when +0x1080): the layers again at the mirrored
-    // matrix, the skinned copies reused (8001AF60 / 8001AF70: the port makes them again, the same), the forced LOD
-    // DAT_80407D6C = 1 around it unless +0x208 0x1000, and the model's +0x81 = 1 (set above). Drawn while the
-    // creature itself is in view, whatever the first draw returned.
-    static const bool no_refl = std::getenv("LSW_NO_REFLECTIONS") != nullptr;  // (not in the original)
-    if (c.refl && !no_refl) {
-      if (!(c.f208 & 0x1000)) NuDlSetForcedLod(1);
-      NuHGobjDraw(hg, c.refl_m, n, layers, joints, nullptr);
-      NuDlSetForcedLod(0);
-    }
-    if (c.drawn) main_shadow(c);  // (800A8DAC after 800944CC)
-    static const bool no_parts = std::getenv("LSW_NO_PARTS") != nullptr;  // (not in the original)
-    if (c.drawn && !no_parts) draw_parts(c);   // 800AA4A8 (800AA92C, when drawn)
-    if (c.drawn) c.f28 |= 0x100u;  // (800AA92C: drawn at least once; 800A647C needs it)
-    // (Then the type's draw callback (char +0x1C): not ported.)
+    draw_one(c, render);
+    draw_callback(c);  // (unless DAT_8040912C: not set by the port)
   }
 }
 
