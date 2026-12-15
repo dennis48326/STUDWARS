@@ -14,4 +14,8 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
   80004218 (manual), 346 carried from LSW1's names and 139 from the LSW1 port's C++ names (`tools/carry_names.py`,
   `tools/port_names.py`; `analysis/carried.tsv`). `analysis/dec/all.c` = every function decompiled; `analysis/calls.tsv`.
   Helpers `decompile.bat`, `ghidra_run.bat` (project TOT).
-- Next: stage 3 proper: main's level loop and level / area tables, the file API, data formats vs LSW1's.
+- Stage 3 done (2026-12-15): see `docs/stage3.md`. Levels 802290A8 (180 x 0x78: +4 dir, +8 name, +0x2C area set at
+  run time), areas 8022E508 (29 x 0x6C: dir, name, code e4_01 ...) -> `analysis/levels.tsv` / `areas.tsv` (`tools/tables.py`).
+  main 80004218: NewLevel / NewMode loops as LSW1. File API at 8011xxxx, same names. Chapter .txt files with
+  streaming lists (new). Scenes: same `02UN` v2 container + new blocks 3ALA / 2OND. 183 .fpk packs (one per character).
+- Next: the area assignment and chapter .txt reader, the scene reader (changed from LSW1), then the port scaffold.
