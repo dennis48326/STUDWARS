@@ -7,6 +7,7 @@
 #include "tot/port.hpp"
 
 #include <aurora/aurora.h>
+#include "platform/png.hpp"
 #include <aurora/event.h>
 #include <aurora/main.h>
 #include <dolphin/gx.h>
@@ -19,6 +20,7 @@
 #include <filesystem>
 #include <memory>
 #include <string>
+#include <vector>
 
 #ifndef TOT_DEFAULT_ISO
 #define TOT_DEFAULT_ISO ""
@@ -59,8 +61,32 @@ void fatal(const std::string& message) {
 bool PcHeadless() { return g_headless; }
 long PcFrameCount() { return g_frames; }
 
+// TOT_WINDOW_PNG=<path> (PC tooling): a readback of frame TOT_WINDOW_PNG_AT (default 60), written when it arrives.
+void capture_frame() {
+  static const char* shot = std::getenv("TOT_WINDOW_PNG");
+  if (!shot) return;
+  static const long at = std::getenv("TOT_WINDOW_PNG_AT") ? std::atol(std::getenv("TOT_WINDOW_PNG_AT")) : 60;
+  static AuroraReadbackStream stream = 0;
+  static u32 w = 0, h = 0;
+  static bool requested = false, done = false;
+  if (done) return;
+  if (!stream) stream = AuroraReadbackCreateStream();
+  if (!requested && g_frames >= at) requested = AuroraReadbackCaptureColor(stream, 1, &w, &h) != 0;
+  if (requested && w && h) {
+    std::vector<std::uint8_t> px(std::size_t(w) * h * 4);
+    AuroraReadbackDest d{1, px.data(), u32(px.size()), GX_FALSE};
+    if (AuroraReadbackGet(stream, &d, 1) && d.found) {
+      for (std::size_t i = 3; i < px.size(); i += 4) px[i] = 255;  // (the frame buffer alpha is the game's own)
+      WriteRgbaPng(shot, int(w), int(h), px);
+      std::fprintf(stderr, "[window] frame %ld: %ux%u written to %s\n", g_frames, w, h, shot);
+      done = true;
+    }
+  }
+}
+
 bool PcFrameBoundary() {
   ++g_frames;
+  if (!g_headless && g_inFrame) capture_frame();
   if (g_headless) return aurora::gx::fifo::clear_buffer(), true;
   if (g_inFrame) aurora_end_frame();
   g_inFrame = false;

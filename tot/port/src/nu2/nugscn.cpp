@@ -1,5 +1,8 @@
 #include "nu2/nugscn.hpp"
 
+#include "nu2/ngc_mtl.hpp"
+#include "nu2/ngc_tex.hpp"
+#include "nu2/nudlist.hpp"
 #include "nu2/nufile.hpp"
 #include "nu2/numemfile.hpp"
 #include "tot/port.hpp"
@@ -11,8 +14,6 @@
 namespace tot {
 
 namespace {
-
-const std::uint8_t* g_textures[kTexSlots] = {};  // DAT_80403A70 (DAT_80403A6C slots)
 
 constexpr std::uint32_t kAni4 = 0x414E4934, kAni3 = 0x414E4933;
 
@@ -142,45 +143,26 @@ NuRelocBlob read_blob(NuMemFile& f) {
   return b;
 }
 
-// 8013F7A0: the portal set (TROP), as LSW1's 80028B88.
-void read_portals(NuMemFile& f, NuGScn& s) {
-  NuPortalSet& ps = s.portals;
-  f.readInt();
-  ps.portal_count = f.readShort();
-  ps.room_count = f.readShort();
-  ps.list_a_count = f.readShort();
-  ps.plane_count = f.readShort();
-  ps.vert_count = f.readShort();
-  ps.list_b_count = f.readShort();
-  // (+0xE4 = 0x100)
-  ps.list_a = f.addr(), f.seek(ps.list_a_count * 2, 1);
-  ps.planes = f.addr(), f.seek(ps.plane_count * 16, 1);
-  ps.list_b = f.addr(), f.seek(ps.list_b_count * 2, 1);
-  ps.verts = f.addr(), f.seek(ps.vert_count * 12, 1);
-  ps.rooms = f.addr(), f.seek(ps.room_count * 0x18, 1);
-  ps.portals = f.addr(), f.seek(ps.portal_count * 0x20, 1);
-  s.hasPortals = true;
-}
-
 }  // namespace
 
-int NuTexCreate(const std::uint8_t* header) {  // 8013C1A8 -> 8014B83C
-  for (int i = 0; i < kTexSlots; ++i)
-    if (!g_textures[i]) {
-      g_textures[i] = header;
-      return i + 1;
-    }
-  std::fprintf(stderr, "No textures left\n");
-  return 0;  // (-1 + 1)
-}
-
-const std::uint8_t* NuTexHeader(int id) { return id >= 1 && id <= kTexSlots ? g_textures[id - 1] : nullptr; }
-
-void NuTexDestroy(int id) {
-  if (id >= 1 && id <= kTexSlots) g_textures[id - 1] = nullptr;
+void NuGScnReadDisplay(const std::uint8_t* disp, NuGScn& s) {  // 80140254's part
+  s.disp = disp;
+  for (const std::uint8_t* c = DispCommands(s); c && c[0] != NUDL_END_ITEM; c += 8) {
+    if (c[0] != NUDL_MTL) continue;  // (0x80: 8013BEC8)
+    const std::uint8_t* src = CmdTarget(c);
+    for (NuMtl* m : s.mtls)
+      if (m->src == src) {
+        if (!m->compiled) NuMtlCompile(*m);
+        ++m->uses;  // 8013BEC8: +0xAC += 1
+        break;
+      }
+  }
+  NuDlRegisterScene(s);  // 8012130C
 }
 
 NuGScn::~NuGScn() {
+  if (disp) NuDlUnregisterScene(*this);
+  for (const auto& m : mtlStorage) NuMtlForget(m.get());
   for (int id : tids) NuTexDestroy(id);
 }
 
@@ -260,23 +242,22 @@ NuGScn* NuGScnRead(NuGScn* s) {  // 80140B20
       case 0x53444E42: {  // "SDNB"
         const int a = f.readInt(), b = f.readInt();
         if (a < 0) {
-          s->boundsCount0 = 0, s->boundsCount = b, s->boundsA = nullptr, s->boundsB = f.addr(), s->boundsPacked = true;
+          s->bounds_count0 = 0, s->bounds_count = b, s->bounds_a = nullptr, s->bounds_b = f.addr(), s->bounds_packed = true;
         } else {
           f.readInt(), f.readInt();
-          s->boundsCount0 = b, s->boundsA = f.addr();
+          s->bounds_count0 = b, s->bounds_a = f.addr();
           f.seek(b * 16, 1);
-          s->boundsCount = b, s->boundsB = f.addr();
+          s->bounds_count = b, s->bounds_b = f.addr();
         }
-        f.seek(s->boundsCount * 32, 1);
+        f.seek(s->bounds_count * 32, 1);
         break;
       }
       case 0x50534944:  // "PSID": the display scene (80140254: its offsets resolved, materials compiled, registered)
         if (std::getenv("TOT_OSREPORT")) std::fprintf(stderr, "Reading Display Scene.....\n");
-        s->disp = f.addr();
-        stub_hit(0x80140254, "NuGScnRead: PSID (display scene set-up: materials, display lists)");
+        NuGScnReadDisplay(f.addr(), *s);
         break;
       case 0x54444B4E: s->tdkn = read_blob(f); break;   // "TDKN"
-      case 0x54524F50: read_portals(f, *s); break;      // "TROP" 8013F7A0
+      case 0x54524F50: NuPortalSetRead(f, s->portals), s->has_portals = true; break;  // "TROP" 8013F7A0
       default: break;  // (e.g. "2OND": no case in TOT's reader)
     }
     NuFileendBlockRead(f);

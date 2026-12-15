@@ -10,6 +10,8 @@
 #include <string>
 #include <vector>
 
+#include "nu2/nuportal.hpp"
+
 namespace tot {
 
 // A self-relative offset field: 0 = null, else the field's own address + the value.
@@ -19,14 +21,7 @@ inline const std::uint8_t* Rel(const std::uint8_t* field) {
   return v ? field + v : nullptr;
 }
 
-// A material (00SM, 8013EF60): the file's 0x124-byte record (LSW1: 0x11C). +0xFC texture index (LSW1 +0xF4),
-// +0xB4 next material index. Compiling for GX is not ported yet.
-struct NuMtl {
-  const std::uint8_t* src = nullptr;
-  int index = 0;
-  int tid = 0;             // +0xFC as a texture id (0: none)
-  NuMtl* next = nullptr;   // +0xB4
-};
+struct NuMtl;  // ngc_mtl.hpp (the file record is 0x124 bytes in TOT; LSW1 0x11C)
 
 // A spline (0TSS, 8013F9AC): the 0xC record {s16 point count, s16 stride, -> name, -> points}.
 struct NuSpline {
@@ -42,16 +37,6 @@ struct NuTexAnim {
   const char* name = nullptr;    // +0x18
   const char* script = nullptr;  // +0x1C
   NuMtl* mtl = nullptr;          // +0x10
-};
-
-struct NuPortalSet {  // TROP (8013F7A0): scene +0x6C .. +0x98 (+0x138 points at it); the same layout as LSW1's
-  int portal_count = 0, room_count = 0, list_a_count = 0, plane_count = 0, vert_count = 0, list_b_count = 0;
-  const std::uint8_t* list_a = nullptr;  // shorts
-  const std::uint8_t* planes = nullptr;  // 16 bytes
-  const std::uint8_t* list_b = nullptr;  // shorts
-  const std::uint8_t* verts = nullptr;   // 12 bytes
-  const std::uint8_t* rooms = nullptr;   // 0x18 bytes: +0 list_a index, +4 plane index, +8 list_b index
-  const std::uint8_t* portals = nullptr; // 0x20 bytes: +0x10 vertex index
 };
 
 // A relocatable blob (PSBA / ONYD / TDKN, 80119804): {offset to the fix-up table, data...}; the table = {count,
@@ -76,11 +61,11 @@ struct NuGScn {  // the 0x16C-byte record (DAT_80403A20)
   const std::uint8_t* dini = nullptr;           // +0x5C
   std::vector<NuTexAnim> texAnims;              // +0x60 / +0x64 (0SAT), linked in order
   NuPortalSet portals;                          // +0x6C .. (TROP)
-  bool hasPortals = false;                      // +0x138 != 0
-  int boundsCount0 = 0, boundsCount = 0;        // +0xF0 / +0xF4 (SDNB)
-  const std::uint8_t* boundsA = nullptr;        // +0xF8: 16-byte records (null in the packed form)
-  const std::uint8_t* boundsB = nullptr;        // +0xFC: 32-byte records
-  bool boundsPacked = false;                    // (a negative first count: the display scene's +0x74 bit 0x20000)
+  bool has_portals = false;                     // +0x138 != 0
+  int bounds_count0 = 0, bounds_count = 0;      // +0xF0 / +0xF4 (SDNB)
+  const std::uint8_t* bounds_a = nullptr;       // +0xF8: 16-byte records (null in the packed form)
+  const std::uint8_t* bounds_b = nullptr;       // +0xFC: 32-byte records
+  bool bounds_packed = false;                   // (a negative first count: the display scene's +0x74 bit 0x20000)
   NuRelocBlob psba;                             // +0x108 (PSBA)
   const std::uint8_t* disp = nullptr;           // +0x110 (PSID)
   int binhCount = 0;                            // +0x114 (HNIB / 0NIB)
@@ -113,11 +98,23 @@ inline int DispInstanceCount(const NuGScn& s) {
 }
 inline const std::uint8_t* DispInstances(const NuGScn& s) { return s.disp ? Rel(s.disp + 0x70) : nullptr; }
 
-// The GX texture table (NuTexCreate 8013C1A8 -> 8014B83C): 0x602 slots in TOT (GameInit's NuInitHardware tag 0x18;
-// LSW1 0x400); the id is slot + 1, 0 when full ("No textures left").
-constexpr int kTexSlots = 0x602;
-int NuTexCreate(const std::uint8_t* header);
-const std::uint8_t* NuTexHeader(int id);
-void NuTexDestroy(int id);
+// Display-list commands (8 bytes {u8 op, u8 kind, u16, s32 offset}); names from nudlist.c's dump (LSW1 80011EC4).
+enum NuDlOp : std::uint8_t {
+  NUDL_MTL = 0x80, NUDL_TXTRLOAD = 0x81, NUDL_GEOMCALL = 0x82, NUDL_MTXLOAD = 0x83, NUDL_TERMINATE = 0x84,
+  NUDL_MTL_CLIP = 0x85, NUDL_CLUT = 0x86, NUDL_DUMMY = 0x87, NUDL_DLIST = 0x88, NUDL_DYNAMIC_GEOMETRY = 0x8B,
+  NUDL_TRANSFORM_REF = 0x8C, NUDL_NEXT = 0x8D, NUDL_END_ITEM = 0x8E, NUDL_FACEON = 0x8F,
+  NUDL_FACEON_TRANSFORM = 0x90, NUDL_GEOMCALL2D = 0x93, NUDL_LIGHTS = 0x94, NUDL_CAMERA = 0x9A,
+};
+// The command's payload: the offset is relative to the command itself (80140254: pbVar12 + *(pbVar12 + 4)).
+inline const std::uint8_t* CmdTarget(const std::uint8_t* cmd) {
+  const std::int32_t v = std::int32_t((std::uint32_t(cmd[4]) << 24) | (std::uint32_t(cmd[5]) << 16) |
+                                      (std::uint32_t(cmd[6]) << 8) | cmd[7]);
+  return v ? cmd + v : nullptr;
+}
+inline const std::uint8_t* DispCommands(const NuGScn& s) { return Rel(s.disp + 0x08); }
+
+// 80140254's part: the display scene's MTL commands' materials compiled and the scene registered with the
+// display-list manager (8012130C).
+void NuGScnReadDisplay(const std::uint8_t* disp, NuGScn& s);
 
 }  // namespace tot

@@ -107,3 +107,56 @@ renamed (namespace `tot`), nothing compiles from `decomp/port`.
   02UN v2 container; chapter residents (225; BlockadeRunner 12, first RebelScum); the music list (336 streams, 28 / 45
   pairs, BlockadeRunner = Qui_BR_Tantive); BlockadeRunner_A's scene walked block by block to its last byte (12 blocks,
   2058080 bytes, 100 library animations); every scene on the disc. 9 / 9.
+
+## Renderer 1 (2026-12-15)
+
+Stud Wars' GameCube graphics layer (`decomp/port/src/nu2`) was copied into `port/src/nu2` and renamed (namespace tot,
+TOT_ env names, LSW1 addresses mapped to TOT through `analysis/callpair.tsv`, unmatched ones kept as "LSW1 xxxxxxxx").
+Then each part was diffed against TOT's decompile (scratchpad `cmpfn.py`) and changed where TOT differs.
+
+Material record (0x124 bytes): the compiled GX state is its first 0xA0 bytes (LSW1 0x9C). The description bytes
++0xB8..+0xC4 did not move (alpha mode +0xB8, wrap +0xBB / +0xBC, cull +0xBD, z mode +0xBE, light kind +0xBF, vertex
+colour +0xC0, new +0xC1, alpha test +0xC2..C4). Everything after is LSW1 + 8: colour +0xD8.., alpha +0xF8, texture
++0xFC, scroll modes +0x102 / +0x103 with offsets +0x104 / +0x108 and speeds +0x10C / +0x110, special kind +0x119,
+indirect strength +0xE4, wave amplitude +0xF0.
+
+Compile 8014A22C (LSW1 80032CB4):
+- +0xCE destination-alpha mode (1 when +0xC1 is set): the bind's alpha update on with dst alpha 0x3F / 0, or off.
+- Blend mode 11 = 0. A second alpha test +0x4C (the complement) for TOT's two-pass draw (flag 0x10: draw; second test
+  with no z write; draw again).
+- Cull value 3 = none, and the bind sets the cull mode (LSW1 left it to the caller).
+- New special kinds: 0x85 (as 0x81, skipped by the draw), 0xA0 (no culling), 0xA3 (screen texture + flag 0x2000; grey
+  through swap tables 1-3 with TEV reg0 0x555555). 0x83 counts as textured.
+- Constants: k 127 textured / 255 not, alpha 63 for 0x81 / 0x85; 0x84 scales r, g x 0.5 and b x 0.7.
+- TEV defaults from 80148170 (160 stores at 802ABAB0; `port/tools/gen_tev_init.py` writes `ngc_tev_init.inc`),
+  channel records from 802ABD80.
+- Indirect textures: kind 3 802AC028 (64 x 64, ITM 1, strength +0xE4); kinds 4 / 6 802B0060 (128 x 128, sin / cos
+  bytes; matrix 0.02 / 0.01 at 80238E40).
+
+Bind 80148AFC: the material colour only when a channel record takes it from the register; geometry flag 0x80000 gives
+the geometry's own colour (8014B8E0, else 8014B954). Fog 80149C78 from the record in use (8014B7A8): additive
+materials
+get black fog, type 0 = off. Mode globals 80401EE0 / EB0 / EB4 / EB8 are 0 with no writers: kept as false.
+
+Item cull 801222A8 (LSW1 80011214): an item without flag 8 is seen only when the portal walk marked it (LSW1: flags
+& 0xC == 4). LOD by SQUARED distance to the box centre (8012F324 -> NuVecDistSq 8011D258); packed boxes (+0x74 &
+0x20000) use the min corner and 8013B4A8 (not reached; a one-time note). No empty-LOD skip. If the eye is in no portal
+room the walk marks nothing (faithful). NOTE: LSW1's cull also compares squared distances (80011214 -> 8002406C ->
+8000CD08); Stud Wars uses the plain distance there (a bug in Stud Wars, not fixed here: separate code base).
+
+Instances 801230AC: the LOD distance squared too; one material per index (LSW1 followed the material's +0xB4 chain);
+wind sway when +0xCA is non-zero: 8012C424 gives x / z from three sines of a phase (seed +0xC8 through NuRandFloat_2
+8011C4D4, wind clock DAT_80401BF4 read by 8012CD20 and written by no code: 0) and 8012CD30 leans the matrix's Y row.
+
+PC aids (not in the original): `src/platform/scene_view.cpp` draws the loaded scene from an orbit camera (centre = the
+median of the item boxes' centres, radius = their 80th-percentile distance; TOT_VIEW_ZOOM; three coloured
+directional lights + white ambient) and turns portal culling off while the eye is in no room (NuPortalsSetOff).
+TOT_WINDOW_PNG=<path> (+ TOT_WINDOW_PNG_AT=<frame>, default 60) saves the window frame. TOT_NO_PORTALS,
+TOT_DL_ITEMS_ALL, TOT_DL_INSTANCES_ALL, TOT_DL_CHECK as in Stud Wars.
+
+Checked: boot checks 9 / 9; BlockadeRunner_A 215 / 689 items, 440 instances, 1338 geometries, 0 refused; ten levels
+over the four episodes draw with nothing refused (SpeederChase_A 6334 geometries); BlockadeRunner_A and MosEisley_A
+captured textured in the window.
+
+Not yet: the level's lights and camera, the view test 8013B024 (0.2 similar to LSW1's), render records 80143F1C, the
+display scene's new material-record fields +0x28 / +0x2C / +0x30, ngc_shadow / nurndr against TOT.

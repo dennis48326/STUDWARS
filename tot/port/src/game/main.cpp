@@ -4,6 +4,7 @@
 
 #include "game/music.hpp"
 #include "game/world.hpp"
+#include "platform/scene_view.hpp"
 
 #include "game/boot_checks.hpp"
 #include "game/chapter.hpp"
@@ -76,8 +77,11 @@ int GameMain(const GameMainOptions& opt) {  // 80004218
   g_worldPreloaded = -1;
   g_worldCur = g_worldNext;
   stub_hit(0x80037E74, "NewLevel: WorldLoadAnm and the mode loop");
-  for (long f = 0; opt.frames < 0 || f < opt.frames; ++f)
+  for (long f = 0; opt.frames < 0 || f < opt.frames; ++f) {
     if (!PcFrameBoundary()) break;
+    // (PC aid, not in the original: the level's scene from an orbit camera until the mode loop is ported.)
+    if (g_worldCur && g_worldCur->scene) SceneViewFrame(*g_worldCur->scene, f);
+  }
   return 0;
 }
 

@@ -32,6 +32,7 @@
 !/tot/analysis/
 /tot/analysis/*
 !/tot/analysis/manual_names.tsv
+!/tot/analysis/manual_pairs.tsv
 !/tot/tools/
 !/tot/docs/
 /tot/docs/*

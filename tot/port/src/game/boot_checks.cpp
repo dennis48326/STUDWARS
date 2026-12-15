@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "game/world.hpp"
+#include "nu2/ngc_mtl.hpp"
 #include "nu2/nugscn.hpp"
 
 #include <algorithm>
@@ -134,7 +135,7 @@ bool RunBootChecks() {
       }
       ++walked;
       textures += int(s->tids.size()), materials += int(s->mtls.size()), anims += int(s->anims.size());
-      portals += s->hasPortals;
+      portals += s->has_portals;
     }
     check(files > 50 && bad == 0,
           "scenes: " + std::to_string(walked) + " of " + std::to_string(files) + " .csc read and consistent (" +
@@ -146,7 +147,7 @@ bool RunBootChecks() {
     World w;
     WorldInit(w, 2);
     std::unique_ptr<NuGScn> s(NuGScnLoad((w.path + ".gsc").c_str()));
-    check(s && s->names && s->disp && s->boundsCount > 0 && s->anims.size() == 100 && s->animsAni4 && s->hasPortals,
+    check(s && s->names && s->disp && s->bounds_count > 0 && s->anims.size() == 100 && s->animsAni4 && s->has_portals,
           std::string("scene ") + (s ? s->path : w.path) + ": " + std::to_string(s ? s->tids.size() : 0) + " textures, " +
               std::to_string(s ? s->mtls.size() : 0) + " materials, " + std::to_string(s ? s->splines.size() : 0) +
               " splines, " + std::to_string(s ? DispInstanceCount(*s) : 0) + " instances, " +

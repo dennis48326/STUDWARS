@@ -30,5 +30,14 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
 - Scene blocks (2026-12-15; `docs/stage3.md`): every NuGScnRead block read (LSW1's readers with moved fields;
   materials 0x124 bytes, texture index +0xFC; new 3ALA = ANI4 animations, DINI, PSBA / ONYD / TDKN relocatable blobs;
   2OND unread by the game; 0x602 texture slots). All 480 scenes consistent. Boot checks 9 / 9.
-- Next: the renderer (Stud Wars' GX path copied: display scene set-up 80140254, material compile, display lists),
-  then the rest of WorldLoad and WorldLoadAnm; later the shared start-up launcher with a game choice.
+- Renderer 1 (2026-12-15; `docs/stage3.md` "Renderer 1"): Stud Wars' GX path copied and renamed (ngc_mtl, ngc_geom,
+  ngc_light, ngc_shadow, ngc_tex, nudlist, nurndr, nuportal, numath), then adapted to TOT. Material compile 8014A22C /
+  bind 80148AFC: state 0xA0 bytes, fields from +0xC8 on +8, specials 0x85 / 0xA0 / 0xA3, dst-alpha mode +0xCE, second
+  alpha test +0x4C (two-pass draw for flag 0x10), cull from the bind, geometry colour (flag 0x80000), TEV tables 802ABAB0
+  (`port/tools/gen_tev_init.py`), indirect kinds 3 / 4 / 6, fog 80149C78. Item cull 801222A8 (flag-8 portal rule,
+  SQUARED LOD distance) and instances 801230AC (wind sway 8012C424 / 8012CD30 with a clock nobody writes, one material
+  per index). `tools/callpair.py` + `analysis/manual_pairs.tsv` -> `analysis/callpair.tsv` = TOT <-> LSW1 pairs. PC
+  aids: scene viewer `src/platform/scene_view.cpp` (orbit over the items' median, stand-in lights, portal culling off
+  while the eye is in no room; TOT_VIEW_ZOOM), TOT_WINDOW_PNG(_AT). Levels draw textured, nothing refused.
+- Next: the level's own lights and camera (rest of WorldLoad, WorldLoadAnm), the remaining nudlist pairs (8013B024 view
+  test, 80143F1C render records, 80122B98), then gameplay; later the shared start-up launcher with a game choice.
