@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/CLAUDE.md
+!/README.md
 !/decomp/
 /decomp/*
 !/decomp/build_lsw.bat

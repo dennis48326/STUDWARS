@@ -1,7 +1,7 @@
 # Stud Wars: LEGO Star Wars: The Video Game (GameCube) on Windows
 
 Stud Wars is the port's name (since 2026-12-14; it was LSW). The executable is `StudWars.exe`, its
-settings `studwars.ini` (an old `studwars.ini` is read when that is missing). Code, CMake target and test
+settings `studwars.ini` (an old `lsw.ini` is read when that is missing). Code, CMake target and test
 switches keep `lsw` / `LSW_`; the memory card stays in `%APPDATA%\LSW`.
 
 A port of the GameCube game (GL5E4F) built from its decompilation (`decomp/`), on
