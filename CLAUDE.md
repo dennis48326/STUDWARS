@@ -1842,3 +1842,7 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
 - Part 566 (2026-12-14): the character table's draw callback (char +0x1C, run by 800AA92C after each creature's draw)
   ported: R2-D2 / R4-P17 800FEA64 (R2D2THRUSTER effect 10 at locators 2 / 3 in state 0, "R2Thrust", "R2Move") and
   Jango Fett 800FCC00 (JANGOTHRUSTER 0x19 at locators 7 / 8 while flying, "JgThrust"). CreatureDraw split (draw_one).
+- Part 567 (2026-12-15): turret bolts were invisible (Kamino_C's forcefield turrets). blasts.cpp's 8000EFE0 was a
+  4 x 4 product; the original multiplies the 3 x 3 parts and sets row 3 to (0, 0, 0, 1), so a bolt spawned with a
+  positioned matrix (turrets 8013FCA0) was drawn at twice its position. Kamino_C's dark start (camera rail
+  sock_cam_05 from x 22.4, outside the hall's window) is as on the GameCube (user: Dolphin does it too).

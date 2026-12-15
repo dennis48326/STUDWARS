@@ -20637,3 +20637,24 @@ level tables.
 Checks: Retake_D with LSW_PLAYER1=A and A held: R2D2THRUSTER from both locators (0.2-0.3 above the floor) through the
 jump and hover; the window shot shows white-blue jets under him. Kamino_F with LSW_PLAYER1=7, jump twice and hold:
 JANGOTHRUSTER from both nozzles while he hovers (566 calls). Boot check 5 passed.
+
+## Stage 6 part 567: turret bolts drawn at twice their position (8000EFE0) (2026-12-15)
+
+Report (user, F9 on Kamino_C): (1) walking toward the camera at the start the view goes dark; (2) the two ceiling
+turrets at the forcefield fire bolts that can't be seen, though the saber deflects them.
+
+(1) Not a port bug. The camera is in mode 1 on sock 5, whose camera rail sock_cam_05 starts at x 22.42 while the
+player rail (sock_a / b_05) starts at 24.83: walking back slides the camera out through the hall's end window into
+the rainy exterior (rain, outer wall and pipes modelled). The user confirmed Dolphin shows the same.
+
+(2) 800B6D94 (BlastSpawn) copies the caller's whole matrix to +0x84 and builds the draw matrix +0x44 =
+8000DD40(0x4000) x it by 8000EFE0; 800B7F70 then adds the bolt's position (8000DEF0, an add). 8000EFE0 (paired
+singles) multiplies the 3 x 3 parts only and ends by storing DAT_8018F1EC (0) at +0x30 / +0x34 / +0x38 and
+DAT_8018F1F0 (1) at +0x3C. blasts.cpp's copy was a full 4 x 4 product, so the draw matrix kept the caller's
+translation. Characters pass rotation-only matrices (no change), but the turrets (8013FCA0) pass their special's
+matrix with its position: the bolt drew at about twice its world position (turret at x 40.35 -> drawn at 80.99),
+out of view. Its collisions use +0x10 (the real position), hence deflectable. Fixed: blasts.cpp mtx_mul = the 3 x 3
+product, row 3 (0, 0, 0, 1) (as nuanim.cpp's mul33).
+
+Check (turrets forced on with a temporary hook, removed): bolts spawn at (40.35 1.04 -0.74) and the window shows them
+flying down the hall at Obi-Wan. Boot check 5 passed.

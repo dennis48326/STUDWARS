@@ -89,10 +89,13 @@ void mtx_rot_y(float m[4][4], std::uint32_t a) {
   m[0][2] = -s;
   m[2][0] = s;
 }
-void mtx_mul(float out[4][4], const float a[4][4], const float b[4][4]) {  // 8000EFE0: a x b
-  float r[4][4];
-  for (int i = 0; i < 4; ++i)
-    for (int j = 0; j < 4; ++j) r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
+// 8000EFE0: out = a x b over the 3x3 parts (paired singles); rows 0..2's 4th words 0, then row 3 = (0, 0, 0, 1)
+// (DAT_8018F1EC / F0 stored at +0x30..+0x3C). The translations are dropped: 800B7F70 adds the bolt's position.
+void mtx_mul(float out[4][4], const float a[4][4], const float b[4][4]) {
+  float r[4][4] = {};
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 3; ++j) r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j];
+  r[3][3] = 1.0f;
   std::memcpy(out, r, sizeof r);
 }
 
