@@ -1,0 +1,76 @@
+name: Feature request
+description: Suggest something new for Stud Wars, such as a PC option, a graphics upgrade or a convenience.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea.
+
+        Stud Wars aims to play exactly like the GameCube game. New features are PC additions, so they are
+        normally **options you can switch off**, and the original behaviour stays the default.
+        Examples: widescreen, higher frame rates, skipping cutscenes.
+
+        If something the GameCube game has is missing or behaves differently, that's a bug: please use the
+        **Bug report** form instead.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and how you'd use it.
+      placeholder: An option to show the stud counter all the time, instead of only when collecting studs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What problem does it solve, or what would it make better?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Graphics
+        - Sound or music
+        - Controls or gamepads
+        - Display, window or performance
+        - Menus, options or saves
+        - Gameplay change
+        - Launcher
+        - Building or tools
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: changes_game
+    attributes:
+      label: Does it change how the game plays?
+      description: Anything that changes gameplay should be off by default, so the original stays the default.
+      options:
+        - "No: it only changes how things look, sound or are set up"
+        - "Yes: it changes gameplay (it should be an option)"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Examples or references
+      description: Other ports, games or mods that do something similar, mock-ups or screenshots.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+    validations:
+      required: false
