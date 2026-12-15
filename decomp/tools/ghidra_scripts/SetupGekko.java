@@ -1,4 +1,4 @@
-// Pre-analysis setup for the LEGO Star Wars main.elf:
+// Pre-analysis setup for a Nu2 GameCube main.elf (LEGO Star Wars, TOT):
 // sets the small-data base registers (r2, r13) over all code so the decompiler resolves
 // r2/r13-relative globals, and creates functions at every symbol from stage 1.
 // @category GameCube
@@ -13,7 +13,11 @@ import java.math.BigInteger;
 public class SetupGekko extends GhidraScript {
     @Override
     public void run() throws Exception {
-        long r13 = 0x8040FA40L, r2 = 0x8041FA40L;
+        // NU_R2 / NU_R13 (hex) from the environment: TOT's values; LSW1's by default
+        String e2 = System.getenv("NU_R2"), e13 = System.getenv("NU_R13");
+        long r13 = e13 != null ? Long.parseLong(e13, 16) : 0x8040FA40L;
+        long r2 = e2 != null ? Long.parseLong(e2, 16) : 0x8041FA40L;
+        println(String.format("r2 = %08X, r13 = %08X", r2, r13));
         ProgramContext ctx = currentProgram.getProgramContext();
         Register R13 = currentProgram.getRegister("r13");
         Register R2 = currentProgram.getRegister("r2");

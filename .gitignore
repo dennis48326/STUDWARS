@@ -28,7 +28,10 @@
 !/tot/
 /tot/*
 !/tot/CLAUDE.md
-!/tot/run_stage1.bat
+!/tot/*.bat
+!/tot/analysis/
+/tot/analysis/*
+!/tot/analysis/manual_names.tsv
 !/tot/tools/
 !/tot/docs/
 /tot/docs/*
