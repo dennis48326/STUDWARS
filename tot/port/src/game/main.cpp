@@ -2,6 +2,9 @@
 // is not ported yet, so the run shows empty frames until it ends.
 #include "game/main.hpp"
 
+#include "game/music.hpp"
+#include "game/world.hpp"
+
 #include "game/boot_checks.hpp"
 #include "game/chapter.hpp"
 #include "game/gamedata.hpp"
@@ -12,9 +15,11 @@
 
 namespace tot {
 
+int g_worldPreloaded = -1;  // DAT_80400D4C: the level a world already holds (streaming), -1 none
 int g_level = -1;      // DAT_80400D34: the level to play (-1 at power-on: the titles)
 int g_area = -1;       // DAT_80400D58: its area
 int g_lastArea = -1;   // DAT_80404248
+int g_musicTitles = -1, g_musicEndCredits[3] = {-1, -1, -1};
 
 namespace {
 
@@ -26,10 +31,14 @@ void GameInit() {  // 8010A434
 
 void ListsInit() {  // 80035C74
   stub_hit(0x800A5F64);
-  stub_hit(0x80035C74, "character / unlock lists (the character table is not loaded)");
+  stub_hit(0x80035C74, "character / unlock lists (80227578)");
   ChapterInfoLoad();  // 800AD48C
-  // Status levels (flags 0x40) and the one after each get the "wstatusscreen" music (80068A70: not ported).
-  stub_hit(0x80068A70, "music id by name (audio\\music.txt not loaded)");
+  // Levels flagged 0x40 and the status level 0xB3 get the status screen music ("wstatusscreen" + 1).
+  bool prev = false;
+  for (int i = 0; i < kLevelCount; ++i) {
+    if (prev || (Level(i).flags() & 0x40)) put_be16(Level(i).raw + 0x2C, std::uint16_t(MusicIndex("statusscreen")));
+    prev = i + 1 == kLevelStatus;
+  }
 }
 
 }  // namespace
@@ -38,9 +47,14 @@ int GameMain(const GameMainOptions& opt) {  // 80004218
   for (std::uint32_t a : {0x801C6334u, 0x801C248Cu, 0x801197A4u}) stub_hit(a);
   GameInit();  // 8010A434
   for (std::uint32_t a : {0x801B5A14u, 0x8015FA88u, 0x8011AD2Cu, 0x8001D4C8u}) stub_hit(a);
-  stub_hit(0x800667E4, "audio\\music.txt");
+  MusicListLoad("audio\\music.txt");  // 800667E4 (DAT_80404244)
+  stub_hit(0x801889C4, "music player set-up (MusicSetTable in LSW1)");
   stub_hit(0x80186F18, "Audio\\Audio.cfg");
-  stub_hit(0x801B326C, "APICharacterSysInit (240 characters)");
+  g_musicTitles = MusicIndex("titles");             // DAT_8022E3C8
+  g_musicEndCredits[0] = MusicIndex("Ep4_EndCredits");  // DAT_80401420
+  g_musicEndCredits[1] = MusicIndex("Ep5_EndCredits");  // DAT_80401422
+  g_musicEndCredits[2] = MusicIndex("Ep6_EndCredits");  // DAT_80401424
+  stub_hit(0x801B326C, "APICharacterSysInit: the system record (the character table 8022250C itself is static data)");
   for (std::uint32_t a : {0x801B0FE8u, 0x800F29B4u, 0x800F0A84u}) stub_hit(a);
   ListsInit();  // 80035C74
   if (!RunBootChecks()) std::fprintf(stderr, "[tot] boot checks failed (continuing)\n");  // (PC tooling)
@@ -51,9 +65,17 @@ int GameMain(const GameMainOptions& opt) {  // 80004218
   g_area = Level(g_level).area();
   std::fprintf(stderr, "[tot] start level %d %s (area %d %s)\n", g_level, Level(g_level).name, g_area,
                g_area >= 0 ? Area(g_area).name : "none");
-  // The level loop ("NewLevel": 800052F4 / 800052A8) and its mode loop ("NewMode") are not ported: the level
-  // load is the first thing to port next.
-  stub_hit(0x800052F4, "NewLevel: level load not ported");
+  // The level loop ("NewLevel": 800052F4 / 800052A8), as far as ported: the world load. 800363F8 (chapter
+  // characters), 80035FD8 and the rest are not ported yet.
+  stub_hit(0x800363F8, "NewLevel: 800363F8 (chapter characters, camera, ...)");
+  if (g_worldPreloaded == -1 || g_worldPreloaded != g_level) {  // DAT_80400D4C: a level streamed in ahead
+    g_levelToLoad = g_level;
+    g_loadAbort = 0;
+    LevelStart();  // 8010A8B4(0)
+  }
+  g_worldPreloaded = -1;
+  g_worldCur = g_worldNext;
+  stub_hit(0x80037E74, "NewLevel: WorldLoadAnm and the mode loop");
   for (long f = 0; opt.frames < 0 || f < opt.frames; ++f)
     if (!PcFrameBoundary()) break;
   return 0;

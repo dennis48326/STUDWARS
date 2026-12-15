@@ -23,5 +23,9 @@ per-part cycle and memory-card safety are the same as LSW1's (`..\CLAUDE.md`).
   episodes are at 8022F1A0, list +4, count +0x11). main 80004218 -> GameInit 8010A434 -> GameDataInit 8001C890 (episode,
   area and level passes) -> 80035C74 -> ChapterInfoLoad 800AD48C; start level 0xB1 titles or `--level`. Boot checks
   5 / 5. NuGScnRead = 80140B20. `decomp/tools/find_refs.py` takes NU_DOL=<main.dol> for TOT.
-- Next: the level loop (NewLevel 800052F4 onward: level load, NuGScnRead, the new blocks 3ALA / 2OND), the music list
-  and the character table; later the shared start-up launcher with a game choice.
+- Level load 1 (2026-12-15; `docs/stage3.md`): music list (MusicListLoad 800667E4, nufpar), character table 8022250C,
+  world records 8031FBC8 / 80321680, LevelStart 8010A8B4 -> WorldInit 80036D58 -> WorldLoad 80037388 (config text,
+  its settings, the scene via 8013FF10 -> NuGScnRead 80140B20 walking every block; block contents are stubs).
+  Boot checks 8 / 8.
+- Next: NuGScnRead's blocks (textures 0TST, materials 00SM, the display scene PSID, the new 3ALA), then the rest of
+  WorldLoad and WorldLoadAnm; later the shared start-up launcher with a game choice.

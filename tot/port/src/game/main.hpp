@@ -8,6 +8,7 @@ struct GameMainOptions {
 };
 
 extern int g_level, g_area, g_lastArea;
+extern int g_musicTitles, g_musicEndCredits[3];  // (music list indices)
 
 int GameMain(const GameMainOptions& opt);  // 80004218
 int LevelByName(const char* name);

@@ -52,6 +52,18 @@ struct EpisodeEntry {
   int area(int k) const { return std::int8_t(raw[4 + k]); }
 };
 
+// 8022250C: the character table, 0xF0 entries x 0x48 (APICharacterSysInit 801B326C keeps its address at the
+// character system's +0x20 and the count 0xF0 at +0x00).
+struct CharEntry {
+  int index;
+  const char* dir;   // +0x08
+  const char* name;  // +0x0C
+  std::uint8_t raw[0x48];
+  std::uint32_t flags() const { return be32(raw + 4); }  // +0x04 (0x2000 tested by 80035C74)
+};
+constexpr int kCharCount = 0xF0;
+CharEntry& Character(int index);
+
 constexpr int kLevelCount = 0xB4, kAreaCount = 0x1D, kEpisodeCount = 3;
 constexpr int kLevelTitles = 0xB1, kLevelCredits = 0xB2, kLevelStatus = 0xB3;
 constexpr int kAreaBonus = 0x1B, kAreaMap = 0x1C;

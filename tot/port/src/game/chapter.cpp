@@ -2,6 +2,7 @@
 // (LSW1 had no chapter files). Called from 80035C74 at boot.
 #include "game/chapter.hpp"
 
+#include "game/music.hpp"
 #include "game/tables.hpp"
 #include "nu2/nufile.hpp"
 #include "nu2/nustring.hpp"
@@ -11,21 +12,18 @@
 
 namespace tot {
 
+char g_text[0x11800 + 1];  // DAT_8033E9D4: the chapter / level config text
+
 namespace {
 
 constexpr int kBufSize = 0x11800;
-char g_buf[kBufSize + 1];  // DAT_8033E9D4
+char* const g_buf = g_text;
 
-// 80068A70 (music id by name in the music list from audio\music.txt): not ported yet.
-int music_id(const char* name) {
-  stub_hit(0x80068A70, "music id by name (audio\\music.txt not loaded)");
-  return -1;
-}
 
-// The character table's index by name (APICharacterSysInit's 240 records of 0x48 bytes, name at +0x0C): not
-// loaded yet, so no name is found.
+// The character table's index by name (the table 8022250C, 0xF0 entries, name at +0x0C; first equal, case-folded).
 int character_index(const char* name) {
-  stub_hit(0x800AD48C, "character table not loaded: chapter characters are not matched");
+  for (int i = 0; i < kCharCount; ++i)
+    if (!NuStrICmp(name, Character(i).name)) return i;
   return -1;
 }
 
@@ -131,7 +129,7 @@ void ChapterInfoLoad() {  // 800AD48C
     if (const char* at = NuStrIStr(g_buf, "music=\"")) {
       char name[0x40];
       if (read_name(at + std::strlen("music=\""), name) > 0) {
-        const int id = music_id(name);
+        const int id = MusicIndex(name, -1);  // 80068A70
         put_be16(ar.raw + 0x68, std::uint16_t(id));
         if (id != -1)
           for (int k = 0; k < ar.level_count(); ++k) {

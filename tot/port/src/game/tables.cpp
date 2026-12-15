@@ -22,8 +22,15 @@ EpisodeEntry g_episodes[kEpisodeCount] = {
 };
 #undef E
 
+#define C(i, d, n, ...) CharEntry{i, d, n, __VA_ARGS__},
+CharEntry g_chars[kCharCount] = {
+#include "char_table.inc"
+};
+#undef C
+
 }  // namespace
 
+CharEntry& Character(int index) { return g_chars[index]; }
 LevelEntry& Level(int index) { return g_levels[index]; }
 AreaEntry& Area(int index) { return g_areas[index]; }
 EpisodeEntry& Episode(int index) { return g_episodes[index]; }

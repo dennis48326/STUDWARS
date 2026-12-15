@@ -69,9 +69,27 @@ renamed (namespace `tot`), nothing compiles from `decomp/port`.
   (comment stripping, characters_start / end, story_coins=, freeplay_coins=, timetrial_time=, music=). Then the start
   level (0xB1 titles, or `--level <index | name>`) and its area; "NewLevel" is the first unported step, so a window
   run shows empty frames.
-- Logged as unported: the save / card / sound parts of GameDataInit, the music list (audio\music.txt; music ids by
-  name 80068A70), the character table (APICharacterSysInit: chapter characters are not matched yet), the level loop.
+- Logged as unported: the save / card / sound parts of GameDataInit, the level loop past the world load.
+- Music list (`src/game/music.cpp` = MusicListLoad 800667E4 over nufpar 80115EC0 / 801150CC / 801156F4): "music" /
+  "cutscene" names give two streams each (`audio\_music\<n>_L` / `_R`, or `_cutscenes`), quiactpair / quiambpair
+  lists; MusicIndex 80068A70 = first path containing the name (case-folded). Chapter music= and the status screen
+  music (levels flagged 0x40 and 0xB3) use it.
+- Character table 8022250C (0xF0 x 0x48; +8 dir, +0xC name: `char_table.inc`): chapter resident names matched by
+  NuStrICmp (APICharacterSysInit 801B326C only records the table).
+- Level load (2026-12-15): `src/game/world.cpp`. Two world records 8031FBC8 / 80321680 (0x1AB8 bytes; the next level
+  loads into the other one unless the area has flag 8). LevelStart 8010A8B4 -> WorldInit 80036D58 (level / area /
+  episode / save slot, "levels\<dir>\<name>") -> WorldLoad 80037388: LevelLoadConfigText 8009DFF8 (<path>.txt, or
+  levels\status\status.txt; comments removed into the shared text buffer 8033E9D4), 8009E150 (mipmapmode=,
+  fix_strobing_anims, max_ter_groups=, max_ter_platforms= into the level entry), the scene (flag 4): <path>.gsc, or
+  titles / status scenes by language, through 8013FF10 (extension -> "csc", 80116CA8) -> NuGScnRead 80140B20
+  (`src/nu2/nugscn.cpp`, memory file + block reader 801113F0 / 801148D4 in `numemfile.cpp`). Blocks kept so far:
+  LBTN names, HNIB / 0NIB, SDNB (both forms), PSID offset, 3ALA library count; the rest are named stubs (0TST
+  textures 80140108, 00SM 8013EF60, 0TSS 8013F9AC, 0SAT 8013F0A4, DINI 80135768, PSID's display scene 80140254, LBAI
+  8013F2E4, TROP 8013F7A0, PSBA / ONYD / TDKN 80119804, BILA NuGScnReadAnims). 2OND has no case in TOT's reader.
+  WorldLoad past the scene (80036FA4 onward: effects, AI, terrain, creatures, ...) is not ported.
 - `src/nu2`: NuFileLoadBuffer 80110E90 over the disc, nustring (80117208 / 8011710C / 801174E8: identical to LSW1's).
 - Boot checks (`[check] N passed`): disc GL7E64; 177 levels in an area with slots pointing back; 27 areas in an
   episode, list counts sum 177; every chapter file present read (+ BlockadeRunner's coins / time); a scene file's
-  02UN v2 container.
+  02UN v2 container; chapter residents (225; BlockadeRunner 12, first RebelScum); the music list (336 streams, 28 / 45
+  pairs, BlockadeRunner = Qui_BR_Tantive); BlockadeRunner_A's scene walked block by block to its last byte (12 blocks,
+  2058080 bytes, 100 library animations). 8 / 8.

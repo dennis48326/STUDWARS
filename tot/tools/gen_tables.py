@@ -1,6 +1,6 @@
-"""Generate tot/port/src/game/{level,area,episode}_table.inc from main.dol (checked in; rerun if the tables change).
+"""Generate tot/port/src/game/{level,area,episode,char}_table.inc from main.dol (checked in; rerun if the tables change).
 
-Levels 802290A4 (180 x 0x78), areas 8022E504 (29 x 0x6C), episodes 8022F1A0 (3 x 0x18): every entry's bytes as in
+Levels 802290A4 (180 x 0x78), areas 8022E504 (29 x 0x6C), episodes 8022F1A0 (3 x 0x18), characters 8022250C (240 x 0x48): every entry's bytes as in
 the DOL (big-endian), with its pointer fields as strings / lists. Usage: python gen_tables.py <main.dol> <port dir>
 """
 import os
@@ -55,7 +55,13 @@ def main():
         w.write(head + "// E(index, the entry's bytes (0x18): +0x04 area indices (ending at 0xFF), +0x11 count (run time))\n")
         for i in range(3):
             w.write(f"E({i}, {raw(rd(0x8022F1A0 + i * 0x18, 0x18))})\n")
-    print("gen_tables: 180 levels, 29 areas, 3 episodes")
+    with open(os.path.join(out, "char_table.inc"), "w", newline="\n") as w:
+        w.write(head + "// C(index, dir (+0x08), name (+0x0C), the entry's bytes (0x48))\n")
+        for i in range(0xF0):
+            b = rd(0x8022250C + i * 0x48, 0x48)
+            p = struct.unpack(">2I", b[8:16])
+            w.write(f"C({i}, {cstr(p[0])}, {cstr(p[1])}, {raw(b)})\n")
+    print("gen_tables: 180 levels, 29 areas, 3 episodes, 240 characters")
 
 
 if __name__ == "__main__":
