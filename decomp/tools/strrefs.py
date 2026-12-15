@@ -12,7 +12,7 @@ from dol import Dol
 from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 from capstone.ppc import PPC_OP_REG, PPC_OP_IMM, PPC_OP_MEM
 
-R2, R13 = 0x8041FA40, 0x8040FA40
+R2, R13 = int(os.environ.get("NU_R2", "8041FA40"), 16), int(os.environ.get("NU_R13", "8040FA40"), 16)  # (LSW1 defaults)
 
 
 def string_at(d, addr):

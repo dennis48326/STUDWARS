@@ -6,6 +6,8 @@ Decompile the GameCube version (GL5E4F) and turn it into a native Windows applic
 ## What's in this folder
 - `LEGO Star Wars - The Video Game (USA).iso` (~1.46 GB): the disc image.
 - `decomp/`: tools, analysis, docs (and later the Ghidra project and `decomp/port`).
+- `LEGO Star Wars II - The Original Trilogy (USA).iso` + `tot/`: the second game (GL7E64), a separate project with its
+  own `tot/CLAUDE.md` (stage 1 done 2026-12-15).
 
 ## Background
 - Gekko PowerPC, big-endian: every function becomes real C before it runs on Windows; every data file needs byte swapping.

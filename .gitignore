@@ -25,6 +25,14 @@
 !/decomp/port/cmake/
 !/decomp/port/CMakeLists.txt
 !/decomp/port/README.md
+!/tot/
+/tot/*
+!/tot/CLAUDE.md
+!/tot/run_stage1.bat
+!/tot/tools/
+!/tot/docs/
+/tot/docs/*
+!/tot/docs/*.md
 *.bak*
 __pycache__/
 *.pyc
