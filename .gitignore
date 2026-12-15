@@ -5,6 +5,7 @@
 !/CLAUDE.md
 !/README.md
 !/LICENSE
+!/.github/
 !/decomp/
 /decomp/*
 !/decomp/build_lsw.bat

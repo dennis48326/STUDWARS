@@ -1,0 +1,119 @@
+name: Bug report
+description: Something in Stud Wars behaves differently from the GameCube game, looks wrong, or crashes.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The more of this you can fill in, the faster the problem can be found.
+
+        **Tip:** when something goes wrong in play, press **F9**. It marks the moment in the play log and saves a
+        screenshot beside it (`decomp\playlogs\play-<date>-<time>.txt` and `..._mark<n>.png`). Attaching both
+        is the most useful thing you can do.
+
+        Please don't attach or link the game's files or disc image.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead (or what the GameCube game does there).
+      placeholder: After using the Force to build the staircase, the AI partners stay at the bottom instead of climbing it.
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      description: Episode, chapter / level name, and roughly where (or the menu / screen).
+      placeholder: Episode I, Chapter 5 "Retake Theed Palace", the circular staircase
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How to get there and make it happen. Say if it happens every time or only sometimes.
+      placeholder: |
+        1. Start Retake Theed Palace from the hub.
+        2. Build the staircase with the Force.
+        3. Walk up it; the partners stay below.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Gameplay / AI
+        - Graphics
+        - Sound or music
+        - Controls
+        - Menus, saving or loading
+        - Crash or freeze
+        - Launcher or options (F1)
+        - Building from source
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Play log and screenshots
+      description: |
+        Drag the play log (`decomp\playlogs\play-...txt`) and any F9 screenshots here. For a crash, the end of the
+        play log has the crash report.
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Stud Wars version
+      description: The commit you built (run `git log --oneline -1` in the repository folder), or the date you downloaded it.
+      placeholder: "6349250"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: region
+    attributes:
+      label: Disc region
+      options:
+        - USA (GL5E4F)
+        - Europe (GL5P4F)
+        - Other / not sure
+    validations:
+      required: false
+
+  - type: input
+    id: system
+    attributes:
+      label: PC
+      description: Windows version, graphics card, and the graphics API from the F1 options (Auto, Direct3D 12, Direct3D 11 or Vulkan).
+      placeholder: Windows 11, NVIDIA RTX 3070, Direct3D 12
+    validations:
+      required: false
+
+  - type: dropdown
+    id: input
+    attributes:
+      label: Controls used
+      multiple: true
+      options:
+        - Keyboard
+        - Gamepad
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Options you changed (widescreen, frame rate above 60, skip cutscenes...), or a save file that shows the problem.
+    validations:
+      required: false
